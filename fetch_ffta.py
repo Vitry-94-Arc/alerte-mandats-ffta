@@ -1,5 +1,6 @@
 import json
 import math
+import os
 import re
 import time
 from urllib.parse import urljoin
@@ -9,12 +10,13 @@ from bs4 import BeautifulSoup
 
 BASE_URL = "https://www.ffta.fr/competitions"
 OUT_FILE = "mandats-ffta.json"
-MAX_PAGES = 5  # Augmente ce nombre pour récupérer plus de concours
+MAX_PAGES = int(os.getenv("FFTA_MAX_PAGES", "40"))
 
 VITRY_LAT, VITRY_LON = 48.7872, 2.3900
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; MandatsFetcher/1.0; +https://www.ffta.fr)"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept-Language": "fr-FR,fr;q=0.9,en;q=0.8",
 }
 
 MOIS_FR = {
@@ -49,6 +51,9 @@ def parse_date_iso(text):
     m = re.search(r"(\d{2})/(\d{2})/(\d{4})", t)
     if m:
         return f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+    m = re.search(r"\b(20\d{2}-\d{2}-\d{2})\b", t)
+    if m:
+        return m.group(1)
     return ""
 
 
@@ -68,7 +73,7 @@ def detect_discipline(text):
         return "Fédéral"
     if re.search(r"\b25\s*m\b", t):
         return "25m"
-    if re.search(r"\b(?:2\s*x\s*)?18\s*m\b|salle", t):
+    if re.search(r"\b(?:2\s*x\s*)?18\s*m\b|salle|en\s+salle", t):
         return "18m"
     return ""
 
@@ -94,15 +99,61 @@ def geocode_city(ville, cp, cache):
     return None, None
 
 
-def scrape_page(page_num, geo_cache):
-    params = {"page": page_num} if page_num > 0 else {}
-    res = requests.get(BASE_URL, params=params, headers=HEADERS, timeout=20)
+def extract_cards(soup):
+    selectors = [
+        "article",
+        ".views-row",
+        ".competition-card",
+        ".node--type-competition",
+        "table tbody tr",
+    ]
+    for sel in selectors:
+        found = soup.select(sel)
+        if len(found) >= 3:
+            return found
+    return soup.select("article, .views-row, .competition-card, .node--type-competition")
+
+
+def fetch_page_html(session, param_name, page_num):
+    params = {} if page_num == 0 else {param_name: page_num}
+    res = session.get(BASE_URL, params=params, headers=HEADERS, timeout=20)
     res.raise_for_status()
-    soup = BeautifulSoup(res.text, "html.parser")
+    return res.text
+
+
+def detect_pagination_param(session):
+    base_html = fetch_page_html(session, "page", 0)
+    base_soup = BeautifulSoup(base_html, "html.parser")
+    base_sigs = {
+        " ".join(c.get_text(" ", strip=True).split())[:120]
+        for c in extract_cards(base_soup)
+    }
+
+    for candidate in ("page", "p", "paged"):
+        for start_val in (1, 2):
+            try:
+                html = fetch_page_html(session, candidate, start_val)
+                soup = BeautifulSoup(html, "html.parser")
+                sigs = {
+                    " ".join(c.get_text(" ", strip=True).split())[:120]
+                    for c in extract_cards(soup)
+                }
+                if sigs and sigs != base_sigs:
+                    print(f"Pagination détectée : ?{candidate}=N")
+                    return candidate, base_html
+            except Exception:
+                continue
+
+    print("Pagination non détectée (ou page unique) : utilisation de ?page=N")
+    return "page", base_html
+
+
+def parse_html(html, geo_cache, stats):
+    soup = BeautifulSoup(html, "html.parser")
+    cards = extract_cards(soup)
+    stats["raw_cards"] += len(cards)
 
     items = []
-    # Sélection large des blocs de compétition (à ajuster selon le HTML exact renvoyé par ffta.fr)
-    cards = soup.select("article, .views-row, .competition-card, .node--type-competition")
     for card in cards:
         raw_text = " ".join(card.get_text(" ", strip=True).split())
         if len(raw_text) < 15:
@@ -130,14 +181,21 @@ def scrape_page(page_num, geo_cache):
         a_mandat = bool(pdf_link)
         mandat_url = urljoin(BASE_URL, pdf_link["href"]) if pdf_link else url
 
-        if not (date_iso and ville and discipline):
+        if not date_iso:
+            stats["missing_date"] += 1
+            continue
+        if not ville:
+            stats["missing_ville"] += 1
+            continue
+        if not discipline:
+            stats["missing_discipline"] += 1
             continue
 
         lat, lon = geocode_city(ville, cp, geo_cache) if cp else (None, None)
         dist = haversine_km(VITRY_LAT, VITRY_LON, lat, lon) if lat is not None else None
 
         items.append({
-            "id": f"ffta-{date_iso}-{cp}-{re.sub(r'[^a-z0-9]+', '-', ville.lower()).strip('-')}",
+            "id": f"ffta-{date_iso}-{cp}-{re.sub(r'[^a-z0-9]+', '-', ville.lower()).strip('-')}-{re.sub(r'[^a-z0-9]+', '-', titre.lower())[:24]}",
             "titre": titre,
             "ville": ville,
             "cp": cp,
@@ -153,19 +211,29 @@ def scrape_page(page_num, geo_cache):
 
 
 def main():
+    session = requests.Session()
     geo_cache = {}
+    stats = {"raw_cards": 0, "missing_date": 0, "missing_ville": 0, "missing_discipline": 0}
     all_items = []
     seen = set()
 
+    param_name, first_html = detect_pagination_param(session)
+
     for page in range(MAX_PAGES):
         try:
-            page_items = scrape_page(page, geo_cache)
-            print(f"Page {page + 1}: {len(page_items)} concours complets trouvés")
+            html = first_html if page == 0 else fetch_page_html(session, param_name, page)
+            page_items = parse_html(html, geo_cache, stats)
+            new_count = 0
             for item in page_items:
                 if item["id"] not in seen:
                     seen.add(item["id"])
                     all_items.append(item)
-            time.sleep(1)  # Pause courtoise
+                    new_count += 1
+            print(f"Page {page + 1}: {len(page_items)} complets ({new_count} nouveaux)")
+            if page > 0 and new_count == 0:
+                print("Arrêt anticipé : aucun nouveau concours sur cette page.")
+                break
+            time.sleep(0.8)
         except Exception as e:
             print(f"Erreur page {page + 1}: {e}")
             break
@@ -173,7 +241,11 @@ def main():
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         json.dump(all_items, f, ensure_ascii=False, indent=2)
 
-    print(f"Terminé : {len(all_items)} concours écrits dans {OUT_FILE}")
+    print(
+        f"Terminé : {len(all_items)} concours écrits dans {OUT_FILE} "
+        f"(blocs vus={stats['raw_cards']}, sans date={stats['missing_date']}, "
+        f"sans ville={stats['missing_ville']}, sans discipline={stats['missing_discipline']})"
+    )
 
 
 if __name__ == "__main__":
