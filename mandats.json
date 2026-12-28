@@ -1,21 +1,5 @@
 [
   {
-    "id": "12c8292a64863353",
-    "source": "FFTA Officiel (p.1)",
-    "infos": "Tir à 18m | Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111c33651aeefd.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "02 janvier 2027",
-    "date_iso": "2027-01-02",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "FFTA Officiel (p.1)",
-      "CR Bretagne"
-    ]
-  },
-  {
     "id": "16b2b13573ee0c6995712b08b3310df8",
     "source": "FFTA Officiel (p.1)",
     "infos": "Tir à 18m | Individuel | 🧭 76.3 km de Vitry",
@@ -29,6 +13,22 @@
     "distance_vitry_km": 76.3,
     "sources": [
       "FFTA Officiel (p.1)"
+    ]
+  },
+  {
+    "id": "24f97e6c5961e3ef",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111c33651aeefd.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "28/12/2026 14:24",
+    "sources": [
+      "FFTA Officiel (p.1)",
+      "CR Bretagne"
     ]
   },
   {
@@ -96,50 +96,19 @@
     ]
   },
   {
-    "id": "4916ca71031748022332719948e23716",
-    "source": "FFTA Officiel (p.1)",
-    "infos": "Tir à 18m | Individuel | 🧭 76.3 km de Vitry",
+    "id": "5a43f60d475c8e69",
+    "source": "CR Bretagne",
+    "infos": "Individuel | PARA",
     "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11206d35db1685.pdf",
-    "cp": "60200",
-    "ville": "Compiegne",
+    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-PORDIC-12-et-13-decembre-2026.pdf",
+    "cp": "",
+    "ville": "",
     "date_concours": "03 janvier 2027",
     "date_iso": "2027-01-03",
-    "date_ajout": "28/12/2026 14:05",
-    "distance_vitry_km": 76.3,
+    "date_ajout": "28/12/2026 15:44",
     "sources": [
-      "FFTA Officiel (p.1)"
-    ]
-  },
-  {
-    "id": "4931de6f86f2cc2d96a33c4fbd8b720c",
-    "source": "FFTA Officiel (p.1)",
-    "infos": "Tir à 18m | Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1120e8d2fe4e01.pdf",
-    "cp": "33021",
-    "ville": "Les Archers D",
-    "date_concours": "Du 02 au 03 janvier 2027",
-    "date_iso": "2027-01-03",
-    "date_ajout": "28/12/2026 14:05",
-    "sources": [
-      "FFTA Officiel (p.1)"
-    ]
-  },
-  {
-    "id": "7dd731c9d0ed380cffab95e60fbe7e74",
-    "source": "FFTA Officiel (p.1)",
-    "infos": "Tir à 18m | Individuel | 🧭 236.3 km de Vitry",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11237ce453ef65.pdf",
-    "cp": "53170",
-    "ville": "Meslay du Maine",
-    "date_concours": "03 janvier 2027",
-    "date_iso": "2027-01-03",
-    "date_ajout": "28/12/2026 14:05",
-    "distance_vitry_km": 236.3,
-    "sources": [
-      "FFTA Officiel (p.1)"
+      "FFTA Officiel (p.1)",
+      "CR Bretagne"
     ]
   },
   {
@@ -204,44 +173,16 @@
     ]
   },
   {
-    "id": "a5ef91f13a8dd6db",
-    "source": "FFTA Officiel (p.1)",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111cd88c0a466.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "03 janvier 2027",
-    "date_iso": "2027-01-03",
-    "date_ajout": "28/12/2026 15:44"
-  },
-  {
-    "id": "b0c5199e4b6ae33f4aba613ed8016bdc",
-    "source": "FFTA Officiel (p.1)",
-    "infos": "Tir à 18m | Individuel | 🧭 12.3 km de Vitry",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f6828f6bcb.pdf",
-    "cp": "91210",
-    "ville": "Draveil",
-    "date_concours": "Du 1er au 03 janvier 2027",
-    "date_iso": "2027-01-03",
-    "date_ajout": "28/12/2026 14:05",
-    "distance_vitry_km": 12.3,
-    "sources": [
-      "FFTA Officiel (p.1)"
-    ]
-  },
-  {
     "id": "e6e0898908ea4de3",
     "source": "FFTA Officiel (p.1)",
     "infos": "Para-tir à l'arc à 18m | Individuel",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11224e341e8949.pdf",
-    "cp": "",
-    "ville": "",
+    "cp": "33021",
+    "ville": "Les Archers D",
     "date_concours": "Du 02 au 03 janvier 2027",
     "date_iso": "2027-01-03",
-    "date_ajout": "28/12/2026 15:31",
+    "date_ajout": "28/12/2026 14:05",
     "sources": [
       "FFTA Officiel (p.1)"
     ]
@@ -262,28 +203,43 @@
     ]
   },
   {
-    "id": "ef9214b1ddcfa733",
-    "source": "CD 34 (Hérault)",
-    "infos": "– 2x18m en salle",
-    "a_mandat": true,
-    "url": "https://www.cd34tirarc.com/wp-content/uploads/2025/12/2026-01-03-Mandat-Bessan-salle.pdf",
+    "id": "e04cf99c74876db3",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Tir à 18m | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/26829",
     "cp": "",
     "ville": "",
-    "date_concours": "Du 03 au 04 janvier 2027",
-    "date_iso": "2027-01-04",
-    "date_ajout": "28/12/2026 15:45"
+    "date_concours": "06 janvier 2027",
+    "date_iso": "2027-01-06",
+    "date_ajout": "28/12/2026 15:58"
   },
   {
-    "id": "0ce23cff3c4256f4218f38499be36b7c",
-    "source": "FFTA Officiel (p.2)",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f01e26aac9a.pdf",
+    "id": "4644f159130a50a1",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/26831",
     "cp": "",
     "ville": "",
-    "date_concours": "09 janvier 2027",
-    "date_iso": "2027-01-09",
-    "date_ajout": "28/12/2026 14:06",
+    "date_concours": "07 janvier 2027",
+    "date_iso": "2027-01-07",
+    "date_ajout": "28/12/2026 15:58",
+    "sources": [
+      "FFTA Officiel (p.1)"
+    ]
+  },
+  {
+    "id": "cf0baa96a43abb01",
+    "source": "FFTA Officiel (p.2)",
+    "infos": "Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/26833",
+    "cp": "",
+    "ville": "",
+    "date_concours": "08 janvier 2027",
+    "date_iso": "2027-01-08",
+    "date_ajout": "28/12/2026 15:58",
     "sources": [
       "FFTA Officiel (p.2)"
     ]
@@ -314,26 +270,9 @@
     "date_ajout": "28/12/2026 14:06"
   },
   {
-    "id": "5b44f50f03f83b30",
-    "source": "FFTA Officiel (p.1)",
-    "infos": "Tir à 18m | Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1123a67dc1b.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 08 au 09 janvier 2027",
-    "date_iso": "2027-01-09",
-    "date_ajout": "28/12/2026 15:31",
-    "sources": [
-      "FFTA Officiel (p.1)",
-      "FFTA Officiel (p.2)",
-      "FFTA Officiel (p.3)"
-    ]
-  },
-  {
     "id": "6aa6e5de1e047096",
     "source": "CR Grand Est",
-    "infos": "",
+    "infos": "CONCOURS AMICAL 2027",
     "a_mandat": true,
     "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027109.pdf",
     "cp": "",
@@ -370,24 +309,9 @@
     ]
   },
   {
-    "id": "7c11e50b710c7d35d51df730fbb9a639",
-    "source": "FFTA Officiel (p.2)",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111c6743e02793.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "09 janvier 2027",
-    "date_iso": "2027-01-09",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "FFTA Officiel (p.2)"
-    ]
-  },
-  {
     "id": "7da1417aedb4f924",
     "source": "CR Grand Est",
-    "infos": "",
+    "infos": "CONCOURS SPECIAL FEMMES OU HOMMES DEGUISES",
     "a_mandat": true,
     "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027111.pdf",
     "cp": "",
@@ -395,6 +319,26 @@
     "date_concours": "09 janvier 2027",
     "date_iso": "2027-01-09",
     "date_ajout": "28/12/2026 14:06"
+  },
+  {
+    "id": "982f34f67d65072f",
+    "source": "FFTA Officiel (p.4)",
+    "infos": "Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1123a67dc1b.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "09 janvier 2027",
+    "date_iso": "2027-01-09",
+    "date_ajout": "28/12/2026 14:06",
+    "sources": [
+      "FFTA Officiel (p.2)",
+      "FFTA Officiel (p.1)",
+      "FFTA Officiel (p.3)",
+      "FFTA Officiel (p.4)",
+      "FFTA Officiel (p.5)",
+      "FFTA Officiel (p.6)"
+    ]
   },
   {
     "id": "a9cdcf781dcc2a43f9add592de90acfa",
@@ -409,21 +353,6 @@
     "date_ajout": "28/12/2026 14:05",
     "sources": [
       "FFTA Officiel (p.1)"
-    ]
-  },
-  {
-    "id": "b072a2e32d34801ea96feed1ce20d365",
-    "source": "FFTA Officiel (p.3)",
-    "infos": "Tir à 18m | Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1125202f4c57f.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "09 janvier 2027",
-    "date_iso": "2027-01-09",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "FFTA Officiel (p.3)"
     ]
   },
   {
@@ -451,6 +380,34 @@
     "date_iso": "2027-01-09",
     "date_ajout": "28/12/2026 14:06",
     "distance_vitry_km": 430.5
+  },
+  {
+    "id": "c458f5816992f212",
+    "source": "FFTA Officiel (p.6)",
+    "infos": "Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1121ab039f5578.pdf",
+    "cp": "43000",
+    "ville": "Debutant À Espaly-Saint-Marcel",
+    "date_concours": "09 janvier 2027",
+    "date_iso": "2027-01-09",
+    "date_ajout": "28/12/2026 15:59"
+  },
+  {
+    "id": "c716d62b9d9f3544",
+    "source": "FFTA Officiel (p.5)",
+    "infos": "Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111bc5b11de781.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "09 janvier 2027",
+    "date_iso": "2027-01-09",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.5)",
+      "FFTA Officiel (p.6)"
+    ]
   },
   {
     "id": "d7ff0b12c310cdcb90eccf14f779f91f",
@@ -483,29 +440,16 @@
   {
     "id": "0309f3f524ea8e8a",
     "source": "CD 83 (Var)",
-    "infos": "",
+    "infos": "pdf",
     "a_mandat": true,
     "url": "https://www.cdar83.fr/documents/mandat-championnat-du-var-salle-910-janvier-2027-au-muy-469303",
     "cp": "",
     "ville": "",
     "date_concours": "10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:07"
-  },
-  {
-    "id": "04e37776fc4b47f70f0c5c2a2e45e519",
-    "source": "FFTA Officiel (p.2)",
-    "infos": "Individuel | 🧭 370.7 km de Vitry",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f7044fb6140.pdf",
-    "cp": "85000",
-    "ville": "À Saint Gervais",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 370.7,
+    "date_ajout": "28/12/2026 14:07",
     "sources": [
-      "FFTA Officiel (p.2)"
+      "CD 83 (Var)"
     ]
   },
   {
@@ -514,48 +458,6 @@
     "infos": "TIR A 18M LA FERTE SAINT AUBIN à LA FERTE SAINT AUBIN | Para-tir à l'arc à 18m | Individuel",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11239d818b2a35.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:44",
-    "sources": [
-      "FFTA Officiel (p.2)"
-    ]
-  },
-  {
-    "id": "063f6f58cf1a8624",
-    "source": "CR Grand Est",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027106.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06"
-  },
-  {
-    "id": "070a6da6de7a9fbf9aef1028a7354a1a",
-    "source": "FFTA Officiel (p.3)",
-    "infos": "Tir à 18m | Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111b3602353f21.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "FFTA Officiel (p.3)"
-    ]
-  },
-  {
-    "id": "1177fff99b9c05ffa22cbf0d22aebd53",
-    "source": "FFTA Officiel (p.2)",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111fce4aa9e17.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "Du 09 au 10 janvier 2027",
@@ -590,7 +492,8 @@
     "date_ajout": "28/12/2026 14:06",
     "distance_vitry_km": 246.0,
     "sources": [
-      "FFTA Officiel (p.3)"
+      "FFTA Officiel (p.3)",
+      "FFTA Officiel (p.2)"
     ]
   },
   {
@@ -606,7 +509,8 @@
     "date_ajout": "28/12/2026 14:06",
     "distance_vitry_km": 337.6,
     "sources": [
-      "FFTA Officiel (p.2)"
+      "FFTA Officiel (p.2)",
+      "FFTA Officiel (p.3)"
     ]
   },
   {
@@ -666,22 +570,6 @@
     "distance_vitry_km": 479.2
   },
   {
-    "id": "3c85a276ddfa6dc6",
-    "source": "FFTA Officiel (p.3)",
-    "infos": "Tir à 18m | Individuel | 🧭 108.2 km de Vitry",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11186da3ca0acf.pdf",
-    "cp": "27190",
-    "ville": "Conches en Ouche",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 108.2,
-    "sources": [
-      "FFTA Officiel (p.3)"
-    ]
-  },
-  {
     "id": "3cc87a45f3f60295",
     "source": "FFTA Officiel (p.3)",
     "infos": "Para-tir à l'arc à 18m | Individuel | 🧭 2.6 km de Vitry",
@@ -737,7 +625,7 @@
   {
     "id": "4d73166f3d7c460f",
     "source": "CR Grand Est",
-    "infos": "",
+    "infos": "CONCOURS ANNUEL 2027",
     "a_mandat": true,
     "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027114.pdf",
     "cp": "",
@@ -773,21 +661,6 @@
     "distance_vitry_km": 495.8
   },
   {
-    "id": "6c65aa9b9fb223a1c8f92fad410cb7d5",
-    "source": "FFTA Officiel (p.2)",
-    "infos": "Tir à 18m | Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f2b6486c22e.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 08 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "FFTA Officiel (p.2)"
-    ]
-  },
-  {
     "id": "7c11c19364dda021",
     "source": "CR Grand Est",
     "infos": "SALLE SAINTE MENEHOULD",
@@ -800,20 +673,33 @@
     "date_ajout": "28/12/2026 14:06"
   },
   {
-    "id": "7d99ad5960f8e21fd3bd9c2611df599e",
+    "id": "7f565113ee10c2fa",
     "source": "FFTA Officiel (p.2)",
-    "infos": "Tir à 18m | Individuel | 🧭 640.8 km de Vitry",
+    "infos": "Individuel",
     "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1122a00450d2f7.pdf",
-    "cp": "64300",
-    "ville": "Laà-Mondrans Buvette",
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f7044fb6140.pdf",
+    "cp": "",
+    "ville": "",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 640.8,
+    "date_ajout": "28/12/2026 15:58",
     "sources": [
-      "FFTA Officiel (p.2)"
+      "FFTA Officiel (p.2)",
+      "FFTA Officiel (p.6)",
+      "FFTA Officiel (p.7)"
     ]
+  },
+  {
+    "id": "7f640bc3f4d97438",
+    "source": "FFTA Officiel (p.4)",
+    "infos": "3D INDOOR à L HAY LES ROSES | Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111977c10c758.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 09 au 10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 15:59"
   },
   {
     "id": "904d71a5354ee8a2",
@@ -825,53 +711,9 @@
     "ville": "",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
-    "id": "9916658e98bac5c9",
-    "source": "FFTA Officiel (p.2)",
-    "infos": "Tir à 18m | Individuel | 🧭 505.7 km de Vitry",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111d83c2b1cbf9.pdf",
-    "cp": "47200",
-    "ville": "Marmande",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 505.7,
-    "sources": [
-      "FFTA Officiel (p.2)",
-      "FFTA Officiel (p.3)"
-    ]
-  },
-  {
-    "id": "9de61df66d2021be",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Para-tir à l'arc à 18m | TIR À 18M VICHY + CRJ | Individuel Para-tir à l'arc à 18m 2027",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/1120eff3c2b125.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
+    "date_ajout": "28/12/2026 15:45",
     "sources": [
       "CR Auvergne-Rhône-Alpes"
-    ]
-  },
-  {
-    "id": "9fc13c36ae4226956321a3fd47592a70",
-    "source": "FFTA Officiel (p.2)",
-    "infos": "TIR A 18M LA FERTE SAINT AUBIN à LA FERTE SAINT AUBIN | Tir à 18m | Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11239d8456502a.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "FFTA Officiel (p.2)"
     ]
   },
   {
@@ -885,19 +727,11 @@
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
     "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 430.5
-  },
-  {
-    "id": "a3c26329b7b8f7c7",
-    "source": "FFTA Officiel (p.2)",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111fce4aa9e17.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:44"
+    "distance_vitry_km": 430.5,
+    "sources": [
+      "CR Auvergne-Rhône-Alpes",
+      "FFTA Officiel (p.5)"
+    ]
   },
   {
     "id": "c958f2526c936712dc328017ed17d258",
@@ -916,6 +750,22 @@
     ]
   },
   {
+    "id": "ccdba66835ce732c",
+    "source": "FFTA Officiel (p.6)",
+    "infos": "CHAMPIONNAT DEPARTEMENTAL SALLE 2X18M à LE MONASTERE | Tir à 18m | Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111bc3442b951e.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 09 au 10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 15:58",
+    "sources": [
+      "FFTA Officiel (p.1)",
+      "FFTA Officiel (p.6)"
+    ]
+  },
+  {
     "id": "d43b920701aa7f3d",
     "source": "CD 34 (Hérault)",
     "infos": "– 2x18m en salle",
@@ -925,7 +775,26 @@
     "ville": "",
     "date_concours": "10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06"
+    "date_ajout": "28/12/2026 14:06",
+    "sources": [
+      "CR Grand Est",
+      "CD 34 (Hérault)"
+    ]
+  },
+  {
+    "id": "d81835609e41f8ab",
+    "source": "FFTA Officiel (p.5)",
+    "infos": "SALLE 2027 + CRJ à ST PRIEST | Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1122626141306e.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 09 au 10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.5)"
+    ]
   },
   {
     "id": "d8668cd54fb8fe36",
@@ -940,7 +809,11 @@
     "date_ajout": "28/12/2026 14:06",
     "sources": [
       "FFTA Officiel (p.3)",
-      "FFTA Officiel (p.2)"
+      "FFTA Officiel (p.2)",
+      "FFTA Officiel (p.4)",
+      "FFTA Officiel (p.5)",
+      "FFTA Officiel (p.6)",
+      "FFTA Officiel (p.7)"
     ]
   },
   {
@@ -956,20 +829,16 @@
     "date_ajout": "28/12/2026 15:45"
   },
   {
-    "id": "f53f4e108f5f42f6668f46d20d6e72d4",
-    "source": "FFTA Officiel (p.2)",
-    "infos": "Tir à 18m | Individuel | 🧭 556.1 km de Vitry",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11229cff9daab.pdf",
-    "cp": "40600",
-    "ville": "Biscarrosse",
+    "id": "589a094a2c966b7a",
+    "source": "FFTA Officiel (p.4)",
+    "infos": "CONCOURS SALLE JANVIER à LA FLECHE | Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/26595",
+    "cp": "",
+    "ville": "",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 556.1,
-    "sources": [
-      "FFTA Officiel (p.2)"
-    ]
+    "date_ajout": "28/12/2026 15:59"
   },
   {
     "id": "4a5b7a70379c85d5",
@@ -994,6 +863,48 @@
     "date_concours": "13 janvier 2027",
     "date_iso": "2027-01-13",
     "date_ajout": "28/12/2026 14:06"
+  },
+  {
+    "id": "8e3d0b84913a90d4",
+    "source": "FFTA Officiel (p.7)",
+    "infos": "Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1124eff29ca77b.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "13 janvier 2027",
+    "date_iso": "2027-01-13",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.7)"
+    ]
+  },
+  {
+    "id": "8e2f741eb1e6adc3",
+    "source": "FFTA Officiel (p.7)",
+    "infos": "Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/27944",
+    "cp": "",
+    "ville": "",
+    "date_concours": "15 janvier 2027",
+    "date_iso": "2027-01-15",
+    "date_ajout": "28/12/2026 15:59"
+  },
+  {
+    "id": "d96e93d3fa8cfab5",
+    "source": "FFTA Officiel (p.7)",
+    "infos": "Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/26846",
+    "cp": "",
+    "ville": "",
+    "date_concours": "15 janvier 2027",
+    "date_iso": "2027-01-15",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.7)"
+    ]
   },
   {
     "id": "0b7792da443c969a",
@@ -1050,6 +961,23 @@
     ]
   },
   {
+    "id": "3ec7816c56d4ac4a",
+    "source": "FFTA Officiel (p.10)",
+    "infos": "Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111fdd15e1296.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "16 janvier 2027",
+    "date_iso": "2027-01-16",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.9)",
+      "FFTA Officiel (p.10)",
+      "FFTA Officiel (p.11)"
+    ]
+  },
+  {
     "id": "534214e3b15aac2a",
     "source": "CD 28 (Eure-et-Loir)",
     "infos": "SALLE",
@@ -1079,7 +1007,7 @@
   {
     "id": "ad6417a9e50fe3c6",
     "source": "CR Grand Est",
-    "infos": "",
+    "infos": "CONCOURS SELECTIF CREUTZWALD",
     "a_mandat": true,
     "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027997.pdf",
     "cp": "",
@@ -1089,33 +1017,27 @@
     "date_ajout": "28/12/2026 15:45"
   },
   {
-    "id": "b3a8bed27f33f2d1",
-    "source": "CR Grand Est",
-    "infos": "TOURNOI DÉBUTANTS JEUNES ET ADULTES",
+    "id": "ed9da590900bd2a4",
+    "source": "FFTA Officiel (p.8)",
+    "infos": "Para-tir à l'arc à 18m | Individuel",
     "a_mandat": true,
-    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027126.pdf",
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11255613ba468b.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "16 janvier 2027",
     "date_iso": "2027-01-16",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
-    "id": "b9e40a49b1f4a693",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Individuel Loisirs confirmé 2027",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/112367f1dc2ffd.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "16 janvier 2027",
-    "date_iso": "2027-01-16",
-    "date_ajout": "28/12/2026 15:45"
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.8)",
+      "FFTA Officiel (p.9)",
+      "FFTA Officiel (p.10)",
+      "FFTA Officiel (p.11)"
+    ]
   },
   {
     "id": "0af40e6d623954c7",
     "source": "CR Grand Est",
-    "infos": "",
+    "infos": "CHALLENGE DE LA NOUVELLE ANNÉE",
     "a_mandat": true,
     "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027120.pdf",
     "cp": "",
@@ -1123,6 +1045,27 @@
     "date_concours": "Du 16 au 17 janvier 2027",
     "date_iso": "2027-01-17",
     "date_ajout": "28/12/2026 14:06"
+  },
+  {
+    "id": "0d3fcb3b4f8c6cc6",
+    "source": "FFTA Officiel (p.9)",
+    "infos": "DÉPARTEMENTAL ADULTES EN SALLE à LE MANS | Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1122f5b41eb906.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 16 au 17 janvier 2027",
+    "date_iso": "2027-01-17",
+    "date_ajout": "28/12/2026 14:06",
+    "sources": [
+      "CR Grand Est",
+      "FFTA Officiel (p.7)",
+      "FFTA Officiel (p.8)",
+      "FFTA Officiel (p.9)",
+      "FFTA Officiel (p.10)",
+      "FFTA Officiel (p.11)",
+      "FFTA Officiel (p.12)"
+    ]
   },
   {
     "id": "114371e34e29023f3ea5cfe2710c1331",
@@ -1136,7 +1079,10 @@
     "date_iso": "2027-01-17",
     "date_ajout": "28/12/2026 14:06",
     "sources": [
-      "CR Grand Est"
+      "CR Grand Est",
+      "FFTA Officiel (p.8)",
+      "FFTA Officiel (p.9)",
+      "FFTA Officiel (p.11)"
     ]
   },
   {
@@ -1200,6 +1146,18 @@
     ]
   },
   {
+    "id": "3baf0afabb211804",
+    "source": "FFTA Officiel (p.12)",
+    "infos": "CONCOURS SALLE 2X18M à L'ISLE-JOURDAIN | Tir à 18m | Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1123b3e463d0e2.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "17 janvier 2027",
+    "date_iso": "2027-01-17",
+    "date_ajout": "28/12/2026 15:59"
+  },
+  {
     "id": "3f278567d00aa542",
     "source": "CR Grand Est",
     "infos": "SALLE ECLARON - CD52",
@@ -1212,16 +1170,20 @@
     "date_ajout": "28/12/2026 14:06"
   },
   {
-    "id": "45871d29f71db4a6",
-    "source": "CR Grand Est",
-    "infos": "TIR EN SALLE DE VAGNEY",
+    "id": "4f33a490291c6478",
+    "source": "FFTA Officiel (p.11)",
+    "infos": "TIR 18M 2027 à ST RAPHAEL | Para-tir à l'arc à 18m | Individuel",
     "a_mandat": true,
-    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027130.pdf",
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11228775c03040.pdf",
     "cp": "",
     "ville": "",
-    "date_concours": "17 janvier 2027",
+    "date_concours": "Du 16 au 17 janvier 2027",
     "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 15:45"
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.9)",
+      "FFTA Officiel (p.11)"
+    ]
   },
   {
     "id": "5283bb132cfbfe08bde3f6a9f8e3d0f7",
@@ -1232,21 +1194,6 @@
     "cp": "",
     "ville": "",
     "date_concours": "Du 16 au 17 janvier 2027",
-    "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
-  },
-  {
-    "id": "588ff003ded680d403ca82703601ec3b",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Individuel Loisirs débutants 2027",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/1123c9647e0a9.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "17 janvier 2027",
     "date_iso": "2027-01-17",
     "date_ajout": "28/12/2026 14:06",
     "sources": [
@@ -1269,22 +1216,6 @@
     ]
   },
   {
-    "id": "6af6001546029cf1",
-    "source": "CR Grand Est",
-    "infos": "CONCOURS INDIVIDUEL",
-    "a_mandat": true,
-    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027127.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "17 janvier 2027",
-    "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est",
-      "CR Bretagne"
-    ]
-  },
-  {
     "id": "732059e59d30eefe93721ed606a5536c",
     "source": "CR Auvergne-Rhône-Alpes",
     "infos": "Individuel Loisirs débutants et confirmés 2027",
@@ -1300,18 +1231,31 @@
     ]
   },
   {
-    "id": "925d79eb84549b3e",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "id": "8b5ffb4b4413c769",
+    "source": "FFTA Officiel (p.7)",
+    "infos": "Individuel",
     "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/111eb545d1d90c.pdf",
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1124393541a983.pdf",
+    "cp": "33460",
+    "ville": "Arsac",
+    "date_concours": "Du 16 au 17 janvier 2027",
+    "date_iso": "2027-01-17",
+    "date_ajout": "28/12/2026 15:59"
+  },
+  {
+    "id": "a01f7ff6a755b756",
+    "source": "FFTA Officiel (p.11)",
+    "infos": "Uniquement équipe",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11254765163813.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "17 janvier 2027",
     "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 15:45",
+    "date_ajout": "28/12/2026 15:59",
     "sources": [
-      "CR Auvergne-Rhône-Alpes"
+      "FFTA Officiel (p.11)",
+      "FFTA Officiel (p.12)"
     ]
   },
   {
@@ -1342,18 +1286,6 @@
     "date_ajout": "28/12/2026 14:06"
   },
   {
-    "id": "b219e25f34e6a968",
-    "source": "CR Grand Est",
-    "infos": "CONCOURS EN SALLE - VERTUS",
-    "a_mandat": true,
-    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027119.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 16 au 17 janvier 2027",
-    "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
     "id": "c33ba5517fbb27eed702c6bef6093630",
     "source": "CR Auvergne-Rhône-Alpes",
     "infos": "Para-tir à l'arc à 18m | Individuel Para-tir à l'arc à 18m 2027",
@@ -1369,28 +1301,22 @@
     ]
   },
   {
-    "id": "c6f194f573d81706",
-    "source": "CR Grand Est",
-    "infos": "TIR EN SALLE 18M",
+    "id": "d4e1fa435b7ad8ae",
+    "source": "FFTA Officiel (p.9)",
+    "infos": "Tir à 18m | Individuel",
     "a_mandat": true,
-    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027128.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "17 janvier 2027",
-    "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
-    "id": "daa7bb27a9a9d416",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Para-tir à l'arc à 18m | Individuel Para-tir à l'arc à 18m 2027",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/112367f2ecbd93.pdf",
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11218b44592701.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "Du 16 au 17 janvier 2027",
     "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 15:45"
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.9)",
+      "FFTA Officiel (p.10)",
+      "FFTA Officiel (p.11)",
+      "FFTA Officiel (p.12)"
+    ]
   },
   {
     "id": "db448685a9d91e1c8366b4be960de7f4",
@@ -1408,21 +1334,9 @@
     ]
   },
   {
-    "id": "de4a59419f69537b",
-    "source": "CR Grand Est",
-    "infos": "CHAMPIONNAT CD57 JEUNES",
-    "a_mandat": true,
-    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027118.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "17 janvier 2027",
-    "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
     "id": "f20e23bb2a202271",
     "source": "CD 83 (Var)",
-    "infos": "",
+    "infos": "pdf",
     "a_mandat": true,
     "url": "https://www.cdar83.fr/documents/mandat-tir-en-salle-st-raphael-1617-janvier2027-470164",
     "cp": "",
@@ -1432,16 +1346,97 @@
     "date_ajout": "28/12/2026 15:45"
   },
   {
-    "id": "fcdf1e638a5d3482",
-    "source": "CR Grand Est",
-    "infos": "3D INDOOR AMICAL",
-    "a_mandat": true,
-    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027998.pdf",
+    "id": "2b9d5f7e7a70f753",
+    "source": "FFTA Officiel (p.11)",
+    "infos": "Tir 3d | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/index.php/epreuve/29612",
     "cp": "",
     "ville": "",
     "date_concours": "Du 16 au 17 janvier 2027",
     "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 15:45"
+    "date_ajout": "28/12/2026 15:59"
+  },
+  {
+    "id": "6891eeea7c35f775",
+    "source": "FFTA Officiel (p.8)",
+    "infos": "TIR SALLE LA ROCHELLE à LA ROCHELLE | Tir à 18m | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/25728",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 16 au 17 janvier 2027",
+    "date_iso": "2027-01-17",
+    "date_ajout": "28/12/2026 15:59"
+  },
+  {
+    "id": "71d559c5f3f7bdb2",
+    "source": "FFTA Officiel (p.9)",
+    "infos": "CD JEUNES à LE PLESSIS ROBINSON | Tir à 18m | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/26423",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 16 au 17 janvier 2027",
+    "date_iso": "2027-01-17",
+    "date_ajout": "28/12/2026 15:59"
+  },
+  {
+    "id": "37b4a638eabefa50",
+    "source": "FFTA Officiel (p.12)",
+    "infos": "Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/28054",
+    "cp": "",
+    "ville": "",
+    "date_concours": "18 janvier 2027",
+    "date_iso": "2027-01-18",
+    "date_ajout": "28/12/2026 15:59"
+  },
+  {
+    "id": "8bcfbedf3707feee",
+    "source": "FFTA Officiel (p.12)",
+    "infos": "Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11251ec4f88eea.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "20 janvier 2027",
+    "date_iso": "2027-01-20",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.12)"
+    ]
+  },
+  {
+    "id": "1e354a52b3ac56f9",
+    "source": "FFTA Officiel (p.12)",
+    "infos": "Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/25481",
+    "cp": "",
+    "ville": "",
+    "date_concours": "22 janvier 2027",
+    "date_iso": "2027-01-22",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.12)"
+    ]
+  },
+  {
+    "id": "9b9841cd3cb956d6",
+    "source": "FFTA Officiel (p.12)",
+    "infos": "Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/28816",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 20 au 22 janvier 2027",
+    "date_iso": "2027-01-22",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.12)"
+    ]
   },
   {
     "id": "4b727e6048cc03f0",
@@ -1520,9 +1515,24 @@
     "date_ajout": "28/12/2026 14:06"
   },
   {
+    "id": "86c9eda167e95d06",
+    "source": "FFTA Officiel (p.12)",
+    "infos": "Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/25536",
+    "cp": "",
+    "ville": "",
+    "date_concours": "23 janvier 2027",
+    "date_iso": "2027-01-23",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.12)"
+    ]
+  },
+  {
     "id": "194c6d62244957a1",
     "source": "CR Grand Est",
-    "infos": "",
+    "infos": "CHAMPIONNAT DÉPARTEMENTAL 68",
     "a_mandat": true,
     "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027138.pdf",
     "cp": "",
@@ -1534,7 +1544,7 @@
   {
     "id": "46d4668c247af788",
     "source": "CD 83 (Var)",
-    "infos": "",
+    "infos": "pdf",
     "a_mandat": true,
     "url": "https://www.cdar83.fr/documents/mandat-sanary-2324-janvier-2027-471264",
     "cp": "",
@@ -1589,18 +1599,6 @@
     ]
   },
   {
-    "id": "c31b05298cdc54c1",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Tir à 18m | 2 X 18M DE ST-PAUL-TROIS-CHATEAUX | Individuel Tir à 18m 2027",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/1124f014e55478.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 23 au 24 janvier 2027",
-    "date_iso": "2027-01-24",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
     "id": "c3d4d8070c610036",
     "source": "CR Grand Est",
     "infos": "CONCOURS TIR A 18M - CD 67 JEUNES | 🧭 389.7 km de Vitry",
@@ -1612,6 +1610,21 @@
     "date_iso": "2027-01-24",
     "date_ajout": "28/12/2026 14:06",
     "distance_vitry_km": 389.7
+  },
+  {
+    "id": "29d1ba4ae3cbe9a7",
+    "source": "FFTA Officiel (p.12)",
+    "infos": "Tir à 18m | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/25568",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 23 au 24 janvier 2027",
+    "date_iso": "2027-01-24",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.12)"
+    ]
   },
   {
     "id": "6aa27217f499346040b7ce5ba0b9e3a2",
@@ -1629,21 +1642,9 @@
     ]
   },
   {
-    "id": "a694939ca10ac501",
-    "source": "CD 34 (Hérault)",
-    "infos": "– 2x18m en salle – Championnat départemental",
-    "a_mandat": true,
-    "url": "https://www.cd34tirarc.com/wp-content/uploads/2025/12/2026-01-24-Mandat-Frontignan-salle.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 24 au 25 janvier 2027",
-    "date_iso": "2027-01-25",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
     "id": "220b6b115e464091",
     "source": "CD 83 (Var)",
-    "infos": "",
+    "infos": "pdf",
     "a_mandat": true,
     "url": "https://www.cdar83.fr/documents/mandat-championnat-departemental-salle-jeunes-brignoles-30012027-469654",
     "cp": "",
@@ -1668,18 +1669,6 @@
     ]
   },
   {
-    "id": "ce155345931f1a6b",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Individuel Loisirs débutants 2027 | Rencontre jeunes débutants",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/1123e555ed7521.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "30 janvier 2027",
-    "date_iso": "2027-01-30",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
     "id": "0a65db48506c62fdef3f7dfbfa14dd4d",
     "source": "CR Auvergne-Rhône-Alpes",
     "infos": "Para-tir à l'arc à 18m | CHAMPIONNAT DEPARTEMENTAL JEUNES + CRJ | Individuel Para-tir à l'arc à 18m 2027",
@@ -1697,7 +1686,7 @@
   {
     "id": "0d3011fff43d6013",
     "source": "CD 95 (Val-d'Oise)",
-    "infos": "",
+    "infos": "PG – Marly la Ville 30-31/01 & 01/02/2026 –",
     "a_mandat": true,
     "url": "https://www.arccd95.fr/wp-content/uploads/2025/12/260130-Mandat-PG-MarlyLaVille.pdf",
     "cp": "",
@@ -1705,21 +1694,6 @@
     "date_concours": "Du 30 au 31 janvier 2027",
     "date_iso": "2027-01-31",
     "date_ajout": "28/12/2026 14:07"
-  },
-  {
-    "id": "240d5af5d3219285",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Para-tir à l'arc à 18m | CONCOURS 2X18M INDIVIDUEL | Individuel Para-tir à l'arc à 18m 2027",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/112253e1a10078.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 30 au 31 janvier 2027",
-    "date_iso": "2027-01-31",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
   },
   {
     "id": "714ebafa64f09c63f12bfd836ced5fd1",
@@ -1764,16 +1738,19 @@
     ]
   },
   {
-    "id": "b7e55e224b7cec01",
-    "source": "CD 34 (Hérault)",
-    "infos": "– 2x18m en salle – Plus | amical par équipe",
+    "id": "dd308b5fe2c4500f",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à 18m | CONCOURS 2X18M INDIVIDUEL | Individuel Tir à 18m 2027",
     "a_mandat": true,
-    "url": "https://www.cd34tirarc.com/wp-content/uploads/2026/01/2026-01-31-Mandat-Le-Cres-salle.pdf",
+    "url": "http://extranet.ffta.fr/medias/documents_epreuves/112253d30d124b.pdf",
     "cp": "",
     "ville": "",
-    "date_concours": "31 janvier 2027",
+    "date_concours": "Du 30 au 31 janvier 2027",
     "date_iso": "2027-01-31",
-    "date_ajout": "28/12/2026 15:45"
+    "date_ajout": "28/12/2026 16:00",
+    "sources": [
+      "CR Auvergne-Rhône-Alpes"
+    ]
   },
   {
     "id": "e28feaee00b7c80e",
@@ -1789,18 +1766,6 @@
     "sources": [
       "CR Grand Est"
     ]
-  },
-  {
-    "id": "ee5e8d2babac1043",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Para-tir à l'arc à 18m | Individuel Para-tir à l'arc à 18m 2027",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/11263c522aaf5b.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 30 au 31 janvier 2027",
-    "date_iso": "2027-01-31",
-    "date_ajout": "28/12/2026 15:02"
   },
   {
     "id": "68e3886ccc312775",
@@ -1830,21 +1795,9 @@
     ]
   },
   {
-    "id": "92876eb0eb1d68ab",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Tir à 18m | Uniquement Equipe Tir à 18m",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/11269491397874.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "06 février 2027",
-    "date_iso": "2027-02-06",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
     "id": "653c57bbb8536130",
     "source": "CR Grand Est",
-    "infos": "",
+    "infos": "CR ADULTES 2027",
     "a_mandat": true,
     "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027995.pdf",
     "cp": "",
@@ -1864,21 +1817,6 @@
     "date_concours": "07 février 2027",
     "date_iso": "2027-02-07",
     "date_ajout": "28/12/2026 14:06"
-  },
-  {
-    "id": "7f6dd6e00fb07d7f",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Tir à 18m | CONCOURS SALLE LA MURE | Individuel Tir à 18m 2027",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/11221903f8d92d.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 06 au 07 février 2027",
-    "date_iso": "2027-02-07",
-    "date_ajout": "28/12/2026 15:32",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
   },
   {
     "id": "810d0944b08b2e5b68189a309b4c7653",
@@ -1913,7 +1851,7 @@
   {
     "id": "dfceef2207eeb401",
     "source": "CD 83 (Var)",
-    "infos": "",
+    "infos": "pdf",
     "a_mandat": true,
     "url": "https://www.cdar83.fr/documents/mandat-trophee-departemental-des-mixtes-0702-471294",
     "cp": "",
@@ -1974,16 +1912,20 @@
     ]
   },
   {
-    "id": "ce31d0f4ed7e6616",
-    "source": "CD 34 (Hérault)",
-    "infos": ") – 2x18m en salle – Championnat régional adulte CL/BB",
+    "id": "73e961e72a3526f495b70d8c2541a638",
+    "source": "CD 95 (Val-d'Oise)",
+    "infos": "Campagne –",
     "a_mandat": true,
-    "url": "https://www.cd34tirarc.com/wp-content/uploads/2026/01/championnat-regional-2026.pdf",
+    "url": "https://www.arccd95.fr/wp-content/uploads/2025/10/260315-Mandat-Campagne-Viarmes.pdf",
     "cp": "",
     "ville": "",
-    "date_concours": "Du 14 au 15 février 2027",
-    "date_iso": "2027-02-15",
-    "date_ajout": "28/12/2026 15:45"
+    "date_concours": "27 mars 2027",
+    "date_iso": "2027-03-27",
+    "date_ajout": "28/12/2026 14:06",
+    "sources": [
+      "CD 28 (Eure-et-Loir)",
+      "CD 95 (Val-d'Oise)"
+    ]
   },
   {
     "id": "7dfc76f2232832e17c8ffe244e04457a",
@@ -2003,24 +1945,9 @@
     ]
   },
   {
-    "id": "b65b3bdd547cbaaa7070dae328038b5e",
-    "source": "CD 28 (Eure-et-Loir)",
-    "infos": "Campagne",
-    "a_mandat": true,
-    "url": "https://www.archers28.fr/files/2027/campagne/mandats/mdt_campagne_voves.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "27 mars 2027",
-    "date_iso": "2027-03-27",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CD 28 (Eure-et-Loir)"
-    ]
-  },
-  {
-    "id": "ea3b0feda9d84640c71612095510a96d",
+    "id": "b86c9b23cff183b7",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Tir en Campagne | Individuel Tir en Campagne 2027 | 🧭 336.3 km de Vitry",
+    "infos": "Tir en Campagne | TIR CAMPAGNE AUX GARNIERS | Individuel Tir en Campagne 2027 | 🧭 336.3 km de Vitry",
     "a_mandat": false,
     "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
     "cp": "63300",
@@ -2049,18 +1976,6 @@
     ]
   },
   {
-    "id": "13021124c6b0d8c5",
-    "source": "CD 34 (Hérault)",
-    "infos": "– Nature",
-    "a_mandat": true,
-    "url": "https://www.cd34tirarc.com/wp-content/uploads/2026/03/2026-04-12-Mandat-Lunel-nature.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "12 avril 2027",
-    "date_iso": "2027-04-12",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
     "id": "849e65de6b56e21d",
     "source": "CD 62 (Pas-de-Calais)",
     "infos": "Championnat départemental Nature 2025",
@@ -2086,18 +2001,6 @@
     "sources": [
       "CD 62 (Pas-de-Calais)"
     ]
-  },
-  {
-    "id": "ad8d87e3684c05ca",
-    "source": "CD 62 (Pas-de-Calais)",
-    "infos": "Championnat départemental campagne 2025",
-    "a_mandat": true,
-    "url": "https://cdta62.fr/download-category/mandats/",
-    "cp": "",
-    "ville": "",
-    "date_concours": "20 avril 2027",
-    "date_iso": "2027-04-20",
-    "date_ajout": "28/12/2026 15:45"
   },
   {
     "id": "81d7330cd9beb25e",
@@ -2139,18 +2042,6 @@
     "sources": [
       "CD 34 (Hérault)"
     ]
-  },
-  {
-    "id": "e5689cfa82a0761f",
-    "source": "CD 34 (Hérault)",
-    "infos": "– TAE",
-    "a_mandat": true,
-    "url": "https://www.cd34tirarc.com/wp-content/uploads/2026/04/2026-05-03-Mandat-Lattes-TAE.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "03 mai 2027",
-    "date_iso": "2027-05-03",
-    "date_ajout": "28/12/2026 15:45"
   },
   {
     "id": "0b85f6362534e7c9",
@@ -2242,14 +2133,17 @@
   {
     "id": "00c198c9b531af24",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "16 & 17",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-SAINT-QUAY-PORTRIEUX-16-et-17-janvier-2027.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24"
+    "date_ajout": "28/12/2026 14:24",
+    "sources": [
+      "CR Bretagne"
+    ]
   },
   {
     "id": "01870361f5a430e02647f57d4bf9ce4a",
@@ -2272,21 +2166,6 @@
     "infos": "",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-MUEL-13-et-14-novembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
-  },
-  {
-    "id": "042956680c8f883112f2871de4bedd20",
-    "source": "CR Bretagne",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/09/Mandat-TIRA18M-SAINT-JOUAN-DES-GUERETS-24-et-25-octobre-2026.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "",
@@ -2347,21 +2226,6 @@
     ]
   },
   {
-    "id": "146aa0b8fb5796ba21789006fc444e38",
-    "source": "CR Bretagne",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-TINTENIAC-20-decembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
-  },
-  {
     "id": "14bd73b48504dda4b7fea8346e9e2d51",
     "source": "CR Bretagne",
     "infos": "",
@@ -2403,7 +2267,7 @@
   {
     "id": "181340281c1c664a",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "3 & 4",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/09/Mandat-TIRA18M-ARZAL-3-et-4-octobre-2026.pdf",
     "cp": "",
@@ -2415,14 +2279,17 @@
   {
     "id": "1ab8421f4e61d951",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "9 & 10",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-VITRE-9-et-10-janvier-2027.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24"
+    "date_ajout": "28/12/2026 14:24",
+    "sources": [
+      "CR Bretagne"
+    ]
   },
   {
     "id": "1c90b4fc46b83de0",
@@ -2493,7 +2360,7 @@
   {
     "id": "29edb7f5687609bf",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "6",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-DOMLOUP-6-janvier-2027.pdf",
     "cp": "",
@@ -2542,33 +2409,6 @@
     ]
   },
   {
-    "id": "3d81bc5fb77b55c8",
-    "source": "CR Bretagne",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-LORIENT-9-et-10-janvier-2027.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
-    "id": "4083a7a1ebc403f4e5a348729fde38c3",
-    "source": "CR Bretagne",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-KERVIGNAC-28-et-29-novembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
-  },
-  {
     "id": "428cf89ef0d56eb8aa7b5e196cd820fe",
     "source": "CR Bretagne",
     "infos": "",
@@ -2586,7 +2426,7 @@
   {
     "id": "43e00890c0834fde",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "3 & 4",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/08/Mandat-TIRA18M-PLEUMELEUC-3-et-4-octobre-2026.pdf",
     "cp": "",
@@ -2608,28 +2448,31 @@
     "date_ajout": "28/12/2026 15:45"
   },
   {
-    "id": "46324767c5cfe39d",
-    "source": "CR Bretagne",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-PLOUMILLIAU-9-et-10-janvier-2027.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
     "id": "4743ea3509691d47",
     "source": "FFTA Officiel (p.2)",
-    "infos": "",
+    "infos": "Santé et tir à l'arc en compétition",
     "a_mandat": true,
     "url": "https://www.ffta.fr/vie-sportive/sante-et-tir-larc-en-competition/les-recommandations-medicales",
     "cp": "",
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:23"
+    "date_ajout": "28/12/2026 14:23",
+    "sources": [
+      "FFTA Officiel (p.2)",
+      "FFTA Officiel (p.1)",
+      "CD 34 (Hérault)",
+      "FFTA Officiel (p.3)",
+      "FFTA Officiel (p.4)",
+      "FFTA Officiel (p.5)",
+      "FFTA Officiel (p.6)",
+      "FFTA Officiel (p.7)",
+      "FFTA Officiel (p.8)",
+      "FFTA Officiel (p.9)",
+      "FFTA Officiel (p.10)",
+      "FFTA Officiel (p.11)",
+      "FFTA Officiel (p.12)"
+    ]
   },
   {
     "id": "481c59db5906edb9",
@@ -2655,21 +2498,6 @@
     "date_concours": ""
   },
   {
-    "id": "4a7a2aa28c42091117141a20c42e618d",
-    "source": "CR Bretagne",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-PLOUNEOUR-22-novembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
-  },
-  {
     "id": "4be57cdea67e91451b7a96887cef8f65",
     "source": "CD 34 (Hérault)",
     "infos": "",
@@ -2687,14 +2515,17 @@
   {
     "id": "4d05047b2f327a4f",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "23 au 25",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-PLOURIN-LES-MORLAIX-23-au-25-octobre-2026.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 15:03"
+    "date_ajout": "28/12/2026 15:03",
+    "sources": [
+      "CR Bretagne"
+    ]
   },
   {
     "id": "4dd63ab615889652cd6d2cb93f51c263",
@@ -2729,7 +2560,7 @@
   {
     "id": "517e13c3d0bf4d5a",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "12 & 13",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-REDON-12-et-13-decembre-2026.pdf",
     "cp": "",
@@ -2756,7 +2587,7 @@
   {
     "id": "5562371a00ac646f",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "5 & 6",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-QUEVEN-5-et-6-decembre-2026.pdf",
     "cp": "",
@@ -2831,36 +2662,6 @@
     "date_ajout": "28/12/2026 15:03"
   },
   {
-    "id": "700603403fffda9ca3b8136a18e738c7",
-    "source": "CR Bretagne",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-LIFFRE-11-au-13-decembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
-  },
-  {
-    "id": "73e961e72a3526f495b70d8c2541a638",
-    "source": "CD 95 (Val-d'Oise)",
-    "infos": "Campagne –",
-    "a_mandat": true,
-    "url": "https://www.arccd95.fr/wp-content/uploads/2025/10/260315-Mandat-Campagne-Viarmes.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CD 95 (Val-d'Oise)"
-    ]
-  },
-  {
     "id": "76d54243c3d6bd19",
     "source": "CR Nouvelle-Aquitaine",
     "infos": "",
@@ -2875,7 +2676,7 @@
   {
     "id": "7b586bfeb80d942f",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "2 & 3",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-TINTENIAC-2-et-3-janvier-2027.pdf",
     "cp": "",
@@ -2902,33 +2703,6 @@
     "infos": "",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-LA-VRAIE-CROIX-7-et-8-novembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
-  },
-  {
-    "id": "7ea66a47cb5a0965",
-    "source": "FFTA Officiel (p.1)",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://www.ffta.fr/vie-sportive/sante-et-tir-larc-en-competition/les-recommandations-medicales",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:44"
-  },
-  {
-    "id": "811111191a32e9c9c6afaa06dc91cec7",
-    "source": "CR Bretagne",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-SAINT-AUBIN-DU-CORMIER-19-et-20-decembre-2026.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "",
@@ -2983,7 +2757,7 @@
   {
     "id": "89c29197b4d1ad97",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "19 et 20",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-PLOUGASNOU-19-et-20-decembre-2026.pdf",
     "cp": "",
@@ -2993,21 +2767,9 @@
     "date_ajout": "28/12/2026 14:24"
   },
   {
-    "id": "8a6898739875efe2",
-    "source": "CR Bretagne",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-BADEN-16-et-17-janvier-2027.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24"
-  },
-  {
     "id": "8e5e0df7bbfe44a4",
     "source": "CD 95 (Val-d'Oise)",
-    "infos": "",
+    "infos": "Prix Généraux-IdF-2025/2026 –",
     "a_mandat": true,
     "url": "https://www.arccd95.fr/wp-content/uploads/2025/09/250901-Mandat_PG_2025-26.pdf",
     "cp": "",
@@ -3029,24 +2791,9 @@
     "date_ajout": "28/12/2026 15:45"
   },
   {
-    "id": "93f3630c290a5937f600e434d4fd26e8",
-    "source": "CR Bretagne",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-SAINT-JACQUES-DE-LA-LANDES-14-et-15-novembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
-  },
-  {
     "id": "947d7ec98ad4d79d",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "9",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-FOUGERES-9-janvier-2027.pdf",
     "cp": "",
@@ -3073,7 +2820,7 @@
   {
     "id": "993b90f6c6f2cda3",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "7",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-RENNES-7-janvier-2027.pdf",
     "cp": "",
@@ -3085,7 +2832,7 @@
   {
     "id": "a218d725e26a14f9",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "22",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-TINTENIAC-22-novembre-2026.pdf",
     "cp": "",
@@ -3097,7 +2844,7 @@
   {
     "id": "a5f92361f4403930",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "20",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18-LAILLE-20-janvier-2026.pdf",
     "cp": "",
@@ -3117,21 +2864,6 @@
     "date_concours": "",
     "date_iso": "",
     "date_ajout": "28/12/2026 14:24"
-  },
-  {
-    "id": "abaf907be9aa8549d5e393b2d99d8018",
-    "source": "CR Bretagne",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-CESSON-SEVIGNE-14-et-15-novembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
   },
   {
     "id": "af70708cfc6f5d0dc04d09fb4e44f1b2",
@@ -3191,30 +2923,6 @@
     ]
   },
   {
-    "id": "b374b50eb2ba0e62",
-    "source": "CD 95 (Val-d'Oise)",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://www.arccd95.fr/wp-content/uploads/2026/01/260220-Mandat-PG-Mery.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
-    "id": "b5060a9260166832",
-    "source": "CR Bretagne",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-SAINT-RENAN-16-et-17-janvier-2027.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24"
-  },
-  {
     "id": "b716b564b3e541f1f73577922a4e3319",
     "source": "CD 95 (Val-d'Oise)",
     "infos": "Salle –",
@@ -3228,18 +2936,6 @@
     "sources": [
       "CD 95 (Val-d'Oise)"
     ]
-  },
-  {
-    "id": "b73acbd700ca32b9",
-    "source": "CD 83 (Var)",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://www.cdar83.fr/documents/mandat-tournoi-poussins-28-novembres-lorgues-464642",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:45"
   },
   {
     "id": "b92baaff6ffbef92",
@@ -3256,7 +2952,7 @@
   {
     "id": "bb878871c3c92ff8",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "14 & 15",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-SAINT-AVE-14-et-15-novembre-2026.pdf",
     "cp": "",
@@ -3266,21 +2962,9 @@
     "date_ajout": "28/12/2026 15:45"
   },
   {
-    "id": "be3fcc9c9dc05a2d",
-    "source": "CR Bretagne",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-VANNES-23-et-24-janvier-2027.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
     "id": "c2fdd4c4714c379e",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "7 & 8",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-LA-VRAIE-CROIX-7-et-8-novembre-2026.pdf",
     "cp": "",
@@ -3292,7 +2976,7 @@
   {
     "id": "c50bd04f58d614ec",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "2 & 3",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-CHATEAUNEUF-DU-FAOU-2-et-3-janvier-2027.pdf",
     "cp": "",
@@ -3304,21 +2988,9 @@
   {
     "id": "c6240447b95744ce",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "13 & 14",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-MUEL-13-et-14-novembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
-    "id": "caab1e4e478e8842",
-    "source": "CD 34 (Hérault)",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://www.cd34tirarc.com/mandats-des-concours/",
     "cp": "",
     "ville": "",
     "date_concours": "",
@@ -3338,36 +3010,9 @@
     "date_ajout": "28/12/2026 14:24"
   },
   {
-    "id": "d1e7ba63f826721dc592f4f0377acb27",
-    "source": "CR Bretagne",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-PLOUMILLIAU-15-novembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
-  },
-  {
-    "id": "d22d5084b2de066e",
-    "source": "CR Bretagne",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-LAMBALLE-9-et-10-janvier-2027.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
     "id": "d29a6eab0aad6313",
     "source": "CD 94 (Val-de-Marne)",
-    "infos": "",
+    "infos": "Documents de référence",
     "a_mandat": true,
     "url": "https://arc-cd94.fr/wp-content/uploads/2024/01/Tableau-des-subventions-CD-pour-les-departementaux.pdf",
     "cp": "",
@@ -3379,7 +3024,7 @@
   {
     "id": "da32d58bf0f9576e",
     "source": "CD 95 (Val-d'Oise)",
-    "infos": "",
+    "infos": "P.G. – Marly la Ville 06_07/12/2025 –",
     "a_mandat": true,
     "url": "https://www.arccd95.fr/wp-content/uploads/2025/10/251207-Mandat-PG-Marly-la-ville.pdf",
     "cp": "",
@@ -3387,18 +3032,6 @@
     "date_concours": "",
     "date_iso": "",
     "date_ajout": "28/12/2026 15:03"
-  },
-  {
-    "id": "dbbc19c8a1ebdb2e",
-    "source": "FFTA Officiel (p.3)",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://www.ffta.fr/vie-sportive/sante-et-tir-larc-en-competition/les-recommandations-medicales",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:44"
   },
   {
     "id": "e575ab84ac29fd06",
@@ -3418,7 +3051,7 @@
   {
     "id": "e75bfaa26054c8f0",
     "source": "CD 95 (Val-d'Oise)",
-    "infos": "",
+    "infos": "Débutants – Saint Brice sous Foret 21_22/03/2026 –",
     "a_mandat": true,
     "url": "https://www.arccd95.fr/wp-content/uploads/2026/01/260322-Mandat-Debutants-SaintBrice.pdf",
     "cp": "",
@@ -3443,59 +3076,11 @@
     ]
   },
   {
-    "id": "ed4efb0f11c71bd0",
-    "source": "CD 92 (Hauts-de-Seine)",
-    "infos": "Championnat Départemental Beursault | Challenge Mixte par Equipe | Pré-inscription Championnat Départemental salle",
-    "a_mandat": true,
-    "url": "https://www.tiralarc92.com/en-savoir-plus/mandats-et-resultats-78700",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
-    "id": "ef6d16bab7f149d7",
-    "source": "CR Bretagne",
-    "infos": "FITA SALLE TARGET | Individuel",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-RIEC-SUR-BELON-20-decembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
     "id": "f16c66c20f599b70",
     "source": "CR Bretagne",
-    "infos": "",
+    "infos": "6",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-TINTENIAC-6-decembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
-    "id": "fd3941d32d1d0906",
-    "source": "CD 95 (Val-d'Oise)",
-    "infos": "Beursault –",
-    "a_mandat": true,
-    "url": "https://www.arccd95.fr/wp-content/uploads/2026/02/260329-Mandat-CD-beursault-Montmorency.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:45"
-  },
-  {
-    "id": "fd7c8aa95ad27839",
-    "source": "CR Bretagne",
-    "infos": "",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-BOHARS-9-et-10-janvier-2027.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "",
