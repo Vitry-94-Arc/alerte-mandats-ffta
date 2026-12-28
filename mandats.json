@@ -399,14 +399,15 @@
   {
     "id": "c458f5816992f212",
     "source": "FFTA Officiel (p.6)",
-    "infos": "Individuel",
+    "infos": "Individuel | 🧭 430.6 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1121ab039f5578.pdf",
     "cp": "43000",
     "ville": "Debutant À Espaly-Saint-Marcel",
     "date_concours": "09 janvier 2027",
     "date_iso": "2027-01-09",
-    "date_ajout": "28/12/2026 15:59"
+    "date_ajout": "28/12/2026 15:59",
+    "distance_vitry_km": 430.6
   },
   {
     "id": "d7ff0b12c310cdcb90eccf14f779f91f",
@@ -588,7 +589,7 @@
     "ville": "",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:58",
+    "date_ajout": "28/12/2026 14:06",
     "sources": [
       "FFTA Officiel (p.2)",
       "FFTA Officiel (p.3)",
@@ -809,18 +810,6 @@
     ]
   },
   {
-    "id": "d8668cd54fb8fe36",
-    "source": "FFTA Officiel (p.2)",
-    "infos": "Para-tir à l'arc à 18m | Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f2b7d9c159.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 08 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06"
-  },
-  {
     "id": "e7772b50a59092fc",
     "source": "CR Grand Est",
     "infos": "TIR EN SALLE",
@@ -924,21 +913,6 @@
     "date_ajout": "28/12/2026 16:19"
   },
   {
-    "id": "acdcdca1e4d48251",
-    "source": "FFTA Officiel (p.7)",
-    "infos": "Tir à 18m | Individuel",
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26845",
-    "cp": "",
-    "ville": "",
-    "date_concours": "15 janvier 2027",
-    "date_iso": "2027-01-15",
-    "date_ajout": "28/12/2026 15:59",
-    "sources": [
-      "FFTA Officiel (p.7)"
-    ]
-  },
-  {
     "id": "d96e93d3fa8cfab5",
     "source": "FFTA Officiel (p.7)",
     "infos": "Para-tir à l'arc à 18m | Individuel",
@@ -948,7 +922,10 @@
     "ville": "",
     "date_concours": "15 janvier 2027",
     "date_iso": "2027-01-15",
-    "date_ajout": "28/12/2026 15:59"
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.7)"
+    ]
   },
   {
     "id": "0b7792da443c969a",
@@ -1077,18 +1054,6 @@
     "date_concours": "16 janvier 2027",
     "date_iso": "2027-01-16",
     "date_ajout": "28/12/2026 15:45"
-  },
-  {
-    "id": "ed9da590900bd2a4",
-    "source": "FFTA Officiel (p.8)",
-    "infos": "Para-tir à l'arc à 18m | Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11255613ba468b.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "16 janvier 2027",
-    "date_iso": "2027-01-16",
-    "date_ajout": "28/12/2026 15:59"
   },
   {
     "id": "0af40e6d623954c7",
@@ -1287,14 +1252,15 @@
   {
     "id": "8b5ffb4b4413c769",
     "source": "FFTA Officiel (p.7)",
-    "infos": "Individuel",
+    "infos": "Individuel | 🧭 483.5 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1124393541a983.pdf",
     "cp": "33460",
     "ville": "Arsac",
     "date_concours": "Du 16 au 17 janvier 2027",
     "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 15:59"
+    "date_ajout": "28/12/2026 15:59",
+    "distance_vitry_km": 483.5
   },
   {
     "id": "a01f7ff6a755b756",
@@ -1475,7 +1441,10 @@
     "ville": "",
     "date_concours": "Du 20 au 22 janvier 2027",
     "date_iso": "2027-01-22",
-    "date_ajout": "28/12/2026 15:59"
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.12)"
+    ]
   },
   {
     "id": "ca949d4e7cdd83c9",
@@ -1488,21 +1457,6 @@
     "date_concours": "22 janvier 2027",
     "date_iso": "2027-01-22",
     "date_ajout": "28/12/2026 16:19"
-  },
-  {
-    "id": "f5ffeb0d347ede6a",
-    "source": "FFTA Officiel (p.12)",
-    "infos": "Para-tir à l'arc à 18m | Individuel",
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26857",
-    "cp": "",
-    "ville": "",
-    "date_concours": "22 janvier 2027",
-    "date_iso": "2027-01-22",
-    "date_ajout": "28/12/2026 15:59",
-    "sources": [
-      "FFTA Officiel (p.12)"
-    ]
   },
   {
     "id": "4b727e6048cc03f0",
