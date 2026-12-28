@@ -34,5 +34,5 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add mandats_vus.json
+          git add mandats_vus.json mandats.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "Update mandats_vus" && git push)
