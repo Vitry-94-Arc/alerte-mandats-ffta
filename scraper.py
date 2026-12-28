@@ -26,6 +26,7 @@ VITRY_LAT = 48.7872
 VITRY_LON = 2.3900
 FICHIER_GEOCACHE = "geocache_vitry.json"
 MAX_APPELS_GEOCODAGE_PAR_RUN = 120
+PAGES_FFTA_MAX = 12
 
 # ==========================================
 # 2. LISTE DES SITES DE COMITÉS RÉGIONAUX (CR) & DÉPARTEMENTAUX (CD)
@@ -275,6 +276,7 @@ def nettoyer_infos_affichage(infos):
 
     segments = [s.strip() for s in re.split(r"\s*\|\s*", infos) if s.strip()]
     gardes = []
+    repli = ""
 
     for seg in segments:
         s_min = seg.lower()
@@ -300,8 +302,10 @@ def nettoyer_infos_affichage(infos):
         ):
             if seg.lower() not in [g.lower() for g in gardes]:
                 gardes.append(seg)
+        elif not repli and len(seg) <= 90:
+            repli = seg
 
-    resultat = " | ".join(gardes) if gardes else ""
+    resultat = " | ".join(gardes) if gardes else repli
     if dist_tag:
         return f"{resultat} | {dist_tag}" if resultat else dist_tag
     return resultat
@@ -636,6 +640,12 @@ def est_entree_agregat_ou_incomplete(item):
 
     cp = (item.get("cp") or "").strip()
     ville = (item.get("ville") or "").strip()
+    source_min = (item.get("source") or "").lower()
+    date_iso = (item.get("date_iso") or "").strip()
+
+    if source_min.startswith("ffta") and date_iso:
+        return False
+
     if not item.get("a_mandat") and not cp and not ville:
         return True
 
@@ -787,7 +797,8 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
             re.I,
         )
 
-        if not ((date_fr and a_mot_cle) or (lien_mandat and a_mot_cle)):
+        est_ffta = source_nom.lower().startswith("ffta")
+        if not ((date_fr and a_mot_cle) or (lien_mandat and a_mot_cle) or (est_ffta and date_fr and len(infos) >= 35)):
             continue
 
         cp, ville = extraire_lieu_depuis_texte(infos)
@@ -856,7 +867,7 @@ def main():
     tous_les_resultats = []
 
     pages_dynamiques = []
-    for num_page in range(3):
+    for num_page in range(PAGES_FFTA_MAX):
         url_ffta = f"https://www.ffta.fr/competitions?sort_by=start&sort_order=ASC&page={num_page}"
         if DEPARTEMENTS:
             url_ffta += "&" + "&".join([f"dep[]={d}" for d in DEPARTEMENTS])
