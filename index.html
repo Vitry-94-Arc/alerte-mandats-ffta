@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TenTenTen — Concours &amp; Alertes Mandat</title>
+  <title>Concours &amp; Alertes Mandat</title>
   <style>
     :root {
       --bg: #0b1017;
@@ -247,6 +247,21 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+    .source-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .source-badge.ffta {
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+    }
     .title {
       margin: 0 0 10px;
       font-size: 1.03rem;
@@ -315,7 +330,6 @@
         <button id="notifBtn" type="button">🔔 Notifications</button>
         <button id="simBtn" type="button" title="Simule l'arrivée d'un mandat sur un concours suivi">⚡ Tester alerte</button>
         <button id="exportBtn" type="button">⬇️ Export alertes</button>
-        <a class="btn" href="https://tententen-archery.com/competitions" target="_blank" rel="noopener">TenTenTen</a>
       </div>
     </div>
   </header>
@@ -329,17 +343,17 @@
     <section class="filters">
       <div class="filters-row">
         <input id="search" type="search" placeholder="Rechercher un club, une ville, une région, une date..." />
-        <select id="regionFilter">
+        <select id="regionFilter" aria-label="Filtrer par région">
           <option value="">Toutes régions</option>
         </select>
-        <select id="rayonFilter">
+        <select id="rayonFilter" aria-label="Filtrer par distance">
           <option value="">Toutes distances</option>
           <option value="50">≤ 50 km</option>
           <option value="100">≤ 100 km</option>
           <option value="200">≤ 200 km</option>
           <option value="350">≤ 350 km</option>
         </select>
-        <select id="sortBy">
+        <select id="sortBy" aria-label="Trier les concours">
           <option value="date">Tri : Date</option>
           <option value="distance">Tri : Distance</option>
         </select>
@@ -365,6 +379,10 @@
     const STORAGE_KEY = "ttt_mandat_alerts_v1";
     const VITRY_LAT = 48.7872;
     const VITRY_LON = 2.3900;
+    const DATA_FILES = [
+      { url: "./mandats.json", defaultSource: "TenTenTen" },
+      { url: "./mandats-ffta.json", defaultSource: "FFTA" }
+    ];
 
     const UNKNOWN_RE = /^(?:à\s*confirmer|a\s*confirmer|nc|n\/?a|ind[ée]termin[ée]|non\s*pr[ée]cis[ée]|ville\s*[àa]\s*pr[ée]ciser|france)$/i;
 
@@ -436,7 +454,7 @@
 
     const DEMO_ITEMS = [
       {
-        id: "demo-1",
+        id: "ttt-1",
         titre: "Concours en salle 2×18m",
         ville: "Vitry-sur-Seine",
         cp: "94400",
@@ -449,20 +467,33 @@
         source: "TenTenTen"
       },
       {
-        id: "demo-2",
-        titre: "Sélectif Salle 18m",
-        ville: "Fontainebleau",
-        cp: "77300",
-        date_concours: "24 janvier 2027",
-        date_iso: "2027-01-24",
+        id: "ffta-1",
+        titre: "Draveil Salle",
+        ville: "Draveil",
+        cp: "91210",
+        date_concours: "02 janvier 2027",
+        date_iso: "2027-01-02",
         discipline: "18m",
-        distance_vitry_km: 56,
+        distance_vitry_km: 16,
         a_mandat: true,
-        url: "https://tententen-archery.com/competitions",
-        source: "TenTenTen"
+        url: "https://www.ffta.fr/competitions",
+        source: "FFTA"
       },
       {
-        id: "demo-3",
+        id: "ffta-2",
+        titre: "Concours 2×18m Valide + Para",
+        ville: "Châteaubriant",
+        cp: "44110",
+        date_concours: "09 janvier 2027",
+        date_iso: "2027-01-09",
+        discipline: "18m",
+        distance_vitry_km: 332,
+        a_mandat: true,
+        url: "https://www.ffta.fr/competitions",
+        source: "FFTA"
+      },
+      {
+        id: "ttt-2",
         titre: "Concours 3D en forêt",
         ville: "Rambouillet",
         cp: "78120",
@@ -475,30 +506,17 @@
         source: "TenTenTen"
       },
       {
-        id: "demo-4",
-        titre: "Parcours Nature",
-        ville: "Chartres",
-        cp: "28000",
-        date_concours: "21 février 2027",
-        date_iso: "2027-02-21",
+        id: "ffta-3",
+        titre: "Tir Nature à Pujaut",
+        ville: "Pujaut",
+        cp: "30131",
+        date_concours: "28 février 2027",
+        date_iso: "2027-02-28",
         discipline: "Nature",
-        distance_vitry_km: 84,
+        distance_vitry_km: 685,
         a_mandat: false,
-        url: "https://tententen-archery.com/competitions",
-        source: "TenTenTen"
-      },
-      {
-        id: "demo-5",
-        titre: "Tir Campagne des Archers",
-        ville: "Nantes",
-        cp: "44000",
-        date_concours: "07 mars 2027",
-        date_iso: "2027-03-07",
-        discipline: "Campagne",
-        distance_vitry_km: 382,
-        a_mandat: false,
-        url: "https://tententen-archery.com/competitions",
-        source: "TenTenTen"
+        url: "https://www.ffta.fr/competitions",
+        source: "FFTA"
       }
     ];
 
@@ -520,6 +538,13 @@
 
     function saveAlerts() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state.alerts));
+    }
+
+    function normalizeSource(item, fallback = "TenTenTen") {
+      const raw = String(item.source || fallback).trim().toLowerCase();
+      if (raw.includes("ffta") || raw.includes("fédération") || raw.includes("federation")) return "FFTA";
+      if (raw.includes("tententen")) return "TenTenTen";
+      return String(item.source || fallback).trim() || fallback;
     }
 
     function getDep(item) {
@@ -658,9 +683,9 @@
       const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//TenTenTen Alertes//FR",
+        "PRODID:-//Alertes Mandats//FR",
         "BEGIN:VEVENT",
-        `UID:${escapeIcs(item.id)}@tententen-alertes`,
+        `UID:${escapeIcs(item.id)}@mandats-alertes`,
         `DTSTAMP:${nowUtc}`,
         `DTSTART;VALUE=DATE:${range.start}`,
         `DTEND;VALUE=DATE:${range.end}`,
@@ -773,7 +798,7 @@
 
         if (q) {
           const displayTitle = getDisplayTitle(item);
-          const blob = `${displayTitle} ${item.date_concours || ""} ${item.date_iso || ""} ${formatVilleRegionDep(item)} ${disc}`.toLowerCase();
+          const blob = `${displayTitle} ${item.source || ""} ${item.date_concours || ""} ${item.date_iso || ""} ${formatVilleRegionDep(item)} ${disc}`.toLowerCase();
           if (!blob.includes(q)) return false;
         }
         return true;
@@ -808,6 +833,8 @@
         const hasDate = Boolean(toIcsDateRange(item.date_iso));
         const displayTitle = getDisplayTitle(item);
         const titleHtml = displayTitle ? `<h2 class="title">${escapeHtml(displayTitle)}</h2>` : "";
+        const src = item.source || "TenTenTen";
+        const srcClass = src === "FFTA" ? "source-badge ffta" : "source-badge";
 
         const alertClass = watched ? (isReady ? "alert-ready" : "alert-on") : "";
         const alertText = watched
@@ -824,6 +851,7 @@
                   <span class="date-pill">📅 ${escapeHtml(dateLabel)}</span>
                   <span class="disc-badge">${escapeHtml(disc)}</span>
                 </div>
+                <span class="${srcClass}">${escapeHtml(src)}</span>
               </div>
               ${titleHtml}
               <ul class="specs">
@@ -850,16 +878,38 @@
       });
     }
 
+    async function loadSources() {
+      const merged = [];
+      for (const file of DATA_FILES) {
+        try {
+          const res = await fetch(`${file.url}?t=${Date.now()}`);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (!Array.isArray(data)) continue;
+          for (const entry of data) {
+            const source = normalizeSource(entry, file.defaultSource);
+            merged.push({
+              ...entry,
+              source,
+              id: entry.id || `${source.toLowerCase()}-${entry.date_iso || ""}-${entry.ville || ""}-${entry.titre || ""}`
+            });
+          }
+        } catch {}
+      }
+
+      if (!merged.length) return DEMO_ITEMS;
+
+      const seen = new Map();
+      for (const item of merged) {
+        const key = `${item.source}|${item.date_iso || ""}|${String(item.ville || "").toLowerCase()}|${String(item.titre || "").toLowerCase()}`;
+        if (!seen.has(key)) seen.set(key, item);
+      }
+      return [...seen.values()];
+    }
+
     async function init() {
       renderPills();
-      let rawItems = DEMO_ITEMS;
-      try {
-        const res = await fetch("./mandats.json?t=" + Date.now());
-        if (!res.ok) throw new Error("no json");
-        const data = await res.json();
-        if (Array.isArray(data) && data.length) rawItems = data;
-      } catch {}
-
+      const rawItems = await loadSources();
       state.items = rawItems.filter(item => !isDocNoise(item) && isCompleteResult(item));
 
       const regions = [...new Set(state.items.map(getRegion).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
