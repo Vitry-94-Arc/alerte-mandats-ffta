@@ -217,18 +217,35 @@
     }
     .card-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       margin-bottom: 10px;
     }
+    .head-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .date-pill {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #e0f2fe;
+      background: rgba(2, 132, 199, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
     .disc-badge {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       color: var(--disc-color);
       background: var(--disc-bg);
       border: 1px solid var(--disc-border);
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -269,6 +286,10 @@
     .specs .val {
       color: var(--text);
       font-weight: 600;
+    }
+    .specs .val.date-val {
+      color: #7dd3fc;
+      font-weight: 800;
     }
     .specs .val.disc-val {
       color: var(--disc-color);
@@ -327,7 +348,7 @@
 
     <section class="filters">
       <div class="filters-row">
-        <input id="search" type="search" placeholder="Rechercher un club, une ville, un département, une région..." />
+        <input id="search" type="search" placeholder="Rechercher un club, une ville, une région, une date..." />
         <select id="regionFilter">
           <option value="">Toutes régions</option>
         </select>
@@ -626,287 +647,4 @@
       if (!range) return;
 
       const disc = detectDiscipline(item);
-      const location = formatVilleRegionDep(item);
-      const summary = `${item.titre || item.infos || "Concours Tir à l'Arc"} (${disc})`;
-      const descLines = [
-        `Discipline : ${disc}`,
-        `Lieu : ${location}`,
-        `Statut mandat : ${item.a_mandat ? "Disponible" : "En attente"}`,
-        `Source : ${item.source || "TenTenTen"}`,
-        item.url ? `Lien : ${item.url}` : ""
-      ].filter(Boolean);
-
-      const nowUtc = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//TenTenTen Alertes//FR",
-        "BEGIN:VEVENT",
-        `UID:${escapeIcs(item.id)}@tententen-alertes`,
-        `DTSTAMP:${nowUtc}`,
-        `DTSTART;VALUE=DATE:${range.start}`,
-        `DTEND;VALUE=DATE:${range.end}`,
-        `SUMMARY:${escapeIcs(summary)}`,
-        `LOCATION:${escapeIcs(location)}`,
-        `DESCRIPTION:${escapeIcs(descLines.join("\n"))}`,
-        item.url ? `URL:${escapeIcs(item.url)}` : "",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].filter(Boolean).join("\r\n");
-
-      const slug = String(item.ville || item.id)
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `concours-${slug || "mandat"}.ics`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function showBanner(msg) {
-      document.getElementById("alertBannerText").textContent = msg;
-      document.getElementById("alertBanner").classList.add("show");
-    }
-
-    function checkAvailableAlerts() {
-      const newly = [];
-      for (const item of state.items) {
-        const entry = state.alerts[item.id];
-        if (entry && item.a_mandat && !entry.notified) {
-          entry.notified = true;
-          newly.push(item);
-        }
-      }
-      if (newly.length) {
-        saveAlerts();
-        const names = newly.map(x => x.ville || x.titre).slice(0, 3).join(", ");
-        showBanner(`🔔 Mandat disponible sur ${newly.length} concours suivi(s) : ${names}`);
-        if ("Notification" in window && Notification.permission === "granted") {
-          new Notification("Mandat tir à l'arc disponible", { body: names });
-        }
-      }
-    }
-
-    async function toggleAlert(id) {
-      const item = state.items.find(x => x.id === id);
-      if (!item) return;
-      if (state.alerts[id]) {
-        delete state.alerts[id];
-      } else {
-        if ("Notification" in window && Notification.permission === "default") {
-          try { await Notification.requestPermission(); } catch {}
-        }
-        state.alerts[id] = {
-          savedAt: new Date().toISOString(),
-          notified: Boolean(item.a_mandat)
-        };
-      }
-      saveAlerts();
-      render();
-    }
-
-    function renderPills() {
-      const box = document.getElementById("disciplinePills");
-      box.innerHTML = DISCIPLINES.map(d => {
-        const theme = d === "Toutes"
-          ? { color: "#bae6fd", bg: "rgba(56, 189, 248, 0.16)", border: "#38bdf8" }
-          : getDisciplineTheme(d);
-        const active = state.discipline === d;
-        const style = active
-          ? `style="--disc-color:${theme.color};--disc-bg:${theme.bg};--disc-border:${theme.border};"`
-          : `style="border-left:3px solid ${theme.color};"`;
-        return `<button class="pill ${active ? "active" : ""}" data-disc="${escapeHtml(d)}" type="button" ${style}>${escapeHtml(d)}</button>`;
-      }).join("");
-      box.querySelectorAll("[data-disc]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.discipline = btn.dataset.disc;
-          renderPills();
-          render();
-        });
-      });
-    }
-
-    function render() {
-      const q = document.getElementById("search").value.trim().toLowerCase();
-      const region = document.getElementById("regionFilter").value;
-      const rayon = parseFloat(document.getElementById("rayonFilter").value || "0");
-      const sortBy = document.getElementById("sortBy").value;
-
-      const alertCount = Object.keys(state.alerts).length;
-      document.getElementById("watchlistTab").textContent = `Mes alertes (${alertCount})`;
-
-      let list = state.items.filter(item => {
-        if (isDocNoise(item) || !isCompleteResult(item)) return false;
-        const watched = Boolean(state.alerts[item.id]);
-        if (state.tab === "ready" && !item.a_mandat) return false;
-        if (state.tab === "pending" && item.a_mandat) return false;
-        if (state.tab === "watchlist" && !watched) return false;
-
-        const disc = detectDiscipline(item);
-        if (state.discipline !== "Toutes" && disc !== state.discipline) return false;
-        if (region && getRegion(item) !== region) return false;
-
-        const dist = getDistanceVitry(item);
-        if (rayon > 0 && (typeof dist !== "number" || dist > rayon)) return false;
-
-        if (q) {
-          const blob = `${item.titre || ""} ${formatVilleRegionDep(item)} ${disc} ${item.infos || ""}`.toLowerCase();
-          if (!blob.includes(q)) return false;
-        }
-        return true;
-      });
-
-      list.sort((a, b) => {
-        if (sortBy === "distance") {
-          return (getDistanceVitry(a) ?? 999999) - (getDistanceVitry(b) ?? 999999);
-        }
-        return (a.date_iso || "9999-12-31").localeCompare(b.date_iso || "9999-12-31");
-      });
-
-      const readyCount = list.filter(x => x.a_mandat).length;
-      document.getElementById("stats").textContent =
-        `${list.length} concours complets · ${readyCount} avec mandat`;
-
-      const grid = document.getElementById("grid");
-      if (!list.length) {
-        grid.innerHTML = `<div class="empty">Aucun concours complet pour ces critères.</div>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(item => {
-        const watched = Boolean(state.alerts[item.id]);
-        const isReady = Boolean(item.a_mandat);
-        const disc = detectDiscipline(item);
-        const theme = getDisciplineTheme(disc);
-        const lieu = formatVilleRegionDep(item);
-        const dist = getDistanceVitry(item);
-        const distText = typeof dist === "number" ? `${dist} km de Vitry-sur-Seine` : "Distance non renseignée";
-        const hasDate = Boolean(toIcsDateRange(item.date_iso));
-
-        const alertClass = watched ? (isReady ? "alert-ready" : "alert-on") : "";
-        const alertText = watched
-          ? (isReady ? "✅ Mandat dispo" : "🔔 Alerte active")
-          : "🔔 Alerte mandat";
-
-        const cardStyle = `--disc-color:${theme.color};--disc-bg:${theme.bg};--disc-border:${theme.border};`;
-
-        return `
-          <article class="card ${isReady && watched ? "ready" : ""}" style="${cardStyle}">
-            <div>
-              <div class="card-head">
-                <span class="disc-badge">${escapeHtml(disc)}</span>
-                <span class="status-tag ${isReady ? "ok" : "wait"}">${isReady ? "Mandat PDF" : "Sans mandat"}</span>
-              </div>
-              <h2 class="title">${escapeHtml(item.titre || item.infos || "Concours Tir à l'Arc")}</h2>
-              <ul class="specs">
-                <li><span class="label">Date</span><span class="val">${escapeHtml(item.date_concours || item.date_iso)}</span></li>
-                <li><span class="label">Ville</span><span class="val">${escapeHtml(lieu)}</span></li>
-                <li><span class="label">Discipline</span><span class="val disc-val">${escapeHtml(disc)}</span></li>
-                <li><span class="label">Distance</span><span class="val">${escapeHtml(distText)}</span></li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <button class="${alertClass}" data-alert="${escapeHtml(item.id)}" type="button">${alertText}</button>
-              <div class="card-actions">
-                <button data-ics="${escapeHtml(item.id)}" type="button" ${hasDate ? "" : "disabled"} title="Ajouter à l'agenda (.ics)">📅 .ics</button>
-                ${item.url ? `<a class="btn primary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${isReady ? "Voir mandat" : "Fiche"}</a>` : ""}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      grid.querySelectorAll("[data-alert]").forEach(btn => {
-        btn.addEventListener("click", () => toggleAlert(btn.dataset.alert));
-      });
-      grid.querySelectorAll("[data-ics]").forEach(btn => {
-        btn.addEventListener("click", () => downloadIcs(btn.dataset.ics));
-      });
-    }
-
-    async function init() {
-      renderPills();
-      let rawItems = DEMO_ITEMS;
-      try {
-        const res = await fetch("./mandats.json?t=" + Date.now());
-        if (!res.ok) throw new Error("no json");
-        const data = await res.json();
-        if (Array.isArray(data) && data.length) rawItems = data;
-      } catch {}
-
-      state.items = rawItems.filter(item => !isDocNoise(item) && isCompleteResult(item));
-
-      const regions = [...new Set(state.items.map(getRegion).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
-      const regionSelect = document.getElementById("regionFilter");
-      regions.forEach(r => {
-        const opt = document.createElement("option");
-        opt.value = r;
-        opt.textContent = r;
-        regionSelect.appendChild(opt);
-      });
-
-      ["search", "regionFilter", "rayonFilter", "sortBy"].forEach(id => {
-        document.getElementById(id).addEventListener("input", render);
-        document.getElementById(id).addEventListener("change", render);
-      });
-
-      document.querySelectorAll(".tab").forEach(tab => {
-        tab.addEventListener("click", () => {
-          document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-          tab.classList.add("active");
-          state.tab = tab.dataset.tab;
-          render();
-        });
-      });
-
-      document.getElementById("notifBtn").addEventListener("click", async () => {
-        if (!("Notification" in window)) return;
-        const perm = await Notification.requestPermission();
-        document.getElementById("notifBtn").textContent =
-          perm === "granted" ? "🔔 Notifications ON" : "🔕 Refusées";
-      });
-
-      document.getElementById("simBtn").addEventListener("click", () => {
-        const target = state.items.find(x => !x.a_mandat) || state.items[0];
-        if (!target) return;
-        target.a_mandat = true;
-        state.alerts[target.id] = { savedAt: new Date().toISOString(), notified: false };
-        saveAlerts();
-        checkAvailableAlerts();
-        render();
-      });
-
-      document.getElementById("exportBtn").addEventListener("click", () => {
-        const ids = Object.keys(state.alerts);
-        const selected = state.items.filter(x => ids.includes(x.id));
-        const blob = new Blob([JSON.stringify(selected, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "alertes-mandats.json";
-        a.click();
-        URL.revokeObjectURL(url);
-      });
-
-      document.getElementById("clearAlertsBtn").addEventListener("click", () => {
-        state.alerts = {};
-        saveAlerts();
-        render();
-      });
-
-      document.getElementById("dismissBannerBtn").addEventListener("click", () => {
-        document.getElementById("alertBanner").classList.remove("show");
-      });
-
-      checkAvailableAlerts();
-      render();
-    }
-
-    init();
-  </script>
-</body>
-</html>
+      const location
