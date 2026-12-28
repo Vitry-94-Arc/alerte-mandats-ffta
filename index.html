@@ -121,7 +121,8 @@
     }
     .infos {
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
+      font-weight: 500;
       word-break: break-word;
     }
     .card-bottom {
@@ -157,7 +158,7 @@
 
   <main class="container">
     <section class="controls">
-      <input id="search" type="search" placeholder="Recherche (ville, club, 18m, 3D...)" />
+      <input id="search" type="search" placeholder="Recherche (ville, 18m, 3D...)" />
       <select id="depFilter">
         <option value="">Tous départements</option>
       </select>
@@ -196,6 +197,31 @@
       if (/^(97|98)\d{3}$/.test(cp)) return cp.slice(0, 3);
       if (/^(2A|2B|\d{2})\d{3}$/i.test(cp)) return cp.slice(0, 2).toUpperCase();
       return "";
+    }
+
+    function nettoyerInfos(infos) {
+      if (!infos) return "";
+      const segments = infos
+        .replace(/\s*\|\s*🧭\s*\d+(?:\.\d+)?\s*km de Vitry/gi, "")
+        .split(/\s*\|\s*/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const gardes = [];
+      for (const seg of segments) {
+        const s = seg.toLowerCase();
+        if (/^(mail|site|mandat|d[ée]tail|t[ée]l[ée]charger|horaires?)\b/.test(s)) continue;
+        if (/\b(km de vitry|cie d'arc|compagnie d'arc|archers d[e']|club)\b/.test(s)) continue;
+        if (/\b\d{5}\b/.test(seg)) continue;
+        if (/\b(?:le\s+)?\d{1,2}(?:er)?\s+(?:janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[ûu]t|septembre|octobre|novembre|d[ée]cembre)\s+\d{4}\b/.test(s)) continue;
+        if (/^\([^)]+\)$/.test(seg)) continue;
+        if (/\s+[àa]\s+[A-ZÀ-Ÿ]{3,}/.test(seg)) continue;
+
+        if (/\b(tir\s*[àa]\s*18\s*m|18\s*m|25\s*m|3\s*d|nature|campagne|beursault|tae|fita|f[ée]d[ée]ral|salle|ext[ée]rieur|individuel|[ée]quipe|double|mixte|jeunes|para)\b/.test(s)) {
+          if (!gardes.some(g => g.toLowerCase() === s)) gardes.push(seg);
+        }
+      }
+      return gardes.join(" | ");
     }
 
     function escapeHtml(s) {
@@ -255,9 +281,7 @@
           ? it.sources.join(" · ")
           : (it.source || "");
 
-        const infosPropres = (it.infos || "")
-          .replace(/\s*\|\s*🧭\s*\d+(?:\.\d+)?\s*km de Vitry/gi, "")
-          .trim();
+        const infosPropres = nettoyerInfos(it.infos);
 
         return `
           <article class="card">
@@ -269,7 +293,7 @@
               </div>
             </div>
             <div class="lieu">${lieuText}</div>
-            <div class="infos">${escapeHtml(infosPropres)}</div>
+            ${infosPropres ? `<div class="infos">${escapeHtml(infosPropres)}</div>` : ""}
             <div class="card-bottom">
               <span>Source : ${escapeHtml(sources)}</span>
               ${it.url ? `<a class="btn" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">Ouvrir</a>` : ""}
