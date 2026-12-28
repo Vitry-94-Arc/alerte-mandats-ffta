@@ -5,6 +5,7 @@ from datetime import datetime
 from urllib.parse import quote, urljoin
 import requests
 from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
 
 # ==========================================
 # 1. CONFIGURATION DES FILTRES
@@ -20,13 +21,11 @@ SITES_COMITES = [
     {"nom": "CR Île-de-France", "url": "https://tiralarcidf.com"},
     {"nom": "CR Auvergne-Rhône-Alpes", "url": "https://tirarc-auvergnerhonealpes.fr"},
     {"nom": "CR Hauts-de-France", "url": "https://arc-hauts-de-france.com"},
-    {"nom": "CR Grand Est", "url": "https://tiralarc-grand-est.fr"},
     {"nom": "CD 28 (Eure-et-Loir)", "url": "https://archers28.fr"},
     {"nom": "CD 34 (Hérault)", "url": "https://cd34tirarc.com"},
     {"nom": "CD 35 (Ille-et-Vilaine)", "url": "https://cd35tiralarc.com"},
     {"nom": "CD 83 (Var)", "url": "https://cdar83.fr"},
     {"nom": "CD 94 (Val-de-Marne)", "url": "https://arc-cd94.fr"},
-    {"nom": "CD 95 (Val-d'Oise)", "url": "https://arccd95.fr"},
 ]
 
 WHATSAPP_PHONE = os.environ.get("WHATSAPP_PHONE")
@@ -50,6 +49,7 @@ def sauvegarder_json(chemin, donnees):
 
 def envoyer_whatsapp(message):
     if not WHATSAPP_PHONE or not WHATSAPP_APIKEY:
+        print(f"[SIMULATION WHATSAPP]\n{message}\n" + "-" * 40)
         return
     url = f"https://callmebot.com{WHATSAPP_PHONE}&text={quote(message)}&apikey={WHATSAPP_APIKEY}"
     try:
@@ -68,42 +68,57 @@ def correspond_aux_filtres(texte):
     return True
 
 
-def analyser_page(source_nom, url, params=None, appliquer_filtre_dep=True):
+def extraire_depuis_html(html, base_url, source_nom, appliquer_filtre_dep=True):
     trouvailles = []
-    try:
-        resp = requests.get(url, params=params, headers=HEADERS, timeout=20)
-        resp.raise_for_status()
-        soup = BeautifulSoup(resp.text, "html.parser")
+    soup = BeautifulSoup(html, "html.parser")
 
-        for lien in soup.find_all("a", href=True):
-            texte_lien = lien.get_text(strip=True)
-            href = lien["href"].strip()
-            est_mandat = "mandat" in texte_lien.lower() or (href.lower().endswith(".pdf") and "mandat" in href.lower())
-            if not est_mandat:
-                continue
+    for lien in soup.find_all("a", href=True):
+        texte_lien = lien.get_text(strip=True)
+        href = lien["href"].strip()
 
-            url_absolue = urljoin(url, href)
-            conteneur = (
-                lien.find_parent("tr")
-                or lien.find_parent("article")
-                or lien.find_parent("div", class_=re.compile(r"views-row|event|concours|card|item"))
-                or lien.parent
-            )
-            infos = " | ".join(conteneur.stripped_strings) if conteneur else texte_lien
-            infos = re.sub(r"\s+", " ", infos)[:240]
+        est_mandat = "mandat" in texte_lien.lower() or (
+            href.lower().endswith(".pdf") and "mandat" in href.lower()
+        )
+        if not est_mandat:
+            continue
 
-            if appliquer_filtre_dep and not correspond_aux_filtres(infos):
-                continue
+        url_absolue = urljoin(base_url, href)
+        conteneur = (
+            lien.find_parent("tr")
+            or lien.find_parent("article")
+            or lien.find_parent("li")
+            or lien.find_parent("div", class_=re.compile(r"views-row|event|concours|card|item|row"))
+            or lien.parent
+        )
+        infos = " | ".join(conteneur.stripped_strings) if conteneur else texte_lien
+        infos = re.sub(r"\s+", " ", infos)[:240]
 
-            trouvailles.append({
-                "source": source_nom,
-                "url": url_absolue,
-                "infos": infos,
-                "date_ajout": datetime.now().strftime("%d/%m/%Y %H:%M"),
-            })
-    except Exception as e:
-        print(f"[Erreur] {source_nom} : {e}")
+        if appliquer_filtre_dep and not correspond_aux_filtres(infos):
+            continue
+
+        trouvailles.append({
+            "source": source_nom,
+            "url": url_absolue,
+            "infos": infos,
+            "date_ajout": datetime.now().strftime("%d/%m/%Y %H:%M"),
+        })
     return trouvailles
+
+
+def scraper_avec_navigateur(url, source_nom, appliquer_filtre_dep=True):
+    """Charge la page dans Chromium pour exécuter le JavaScript (indispensable pour FFTA)."""
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            page = browser.new_page(user_agent=HEADERS["User-Agent"])
+            page.goto(url, wait_until="networkidle", timeout=35000)
+            page.wait_for_timeout(3000)  # Laisse le temps aux listes AJAX de s'afficher
+            html = page.content()
+            browser.close()
+        return extraire_depuis_html(html, url, source_nom, appliquer_filtre_dep)
+    except Exception as e:
+        print(f"[Erreur Navigateur] {source_nom} : {e}")
+        return []
 
 
 def main():
@@ -111,15 +126,35 @@ def main():
     liste_web = charger_json(FICHIER_WEB)
     tous_les_resultats = []
 
-    params_ffta = [("discipline", "All"), ("univers", "All"), ("sort_by", "start"), ("sort_order", "ASC")]
+    # 1. FFTA Officiel (via navigateur Chromium)
+    url_ffta = "https://www.ffta.fr/competitions"
     if DEPARTEMENTS:
-        params_ffta.extend([("dep[]", dep) for dep in DEPARTEMENTS])
-    tous_les_resultats.extend(analyser_page("FFTA Officiel", "https://ffta.fr", params=params_ffta, appliquer_filtre_dep=False))
-    tous_les_resultats.extend(analyser_page("Inscript'Arc", "https://inscriptarc.fr", appliquer_filtre_dep=True))
-    tous_les_resultats.extend(analyser_page("KiTirOu", "https://kitirou.com", appliquer_filtre_dep=True))
+        query_deps = "&".join([f"dep[]={d}" for d in DEPARTEMENTS])
+        url_ffta = f"{url_ffta}?{query_deps}"
+    tous_les_resultats.extend(scraper_avec_navigateur(url_ffta, "FFTA Officiel", appliquer_filtre_dep=False))
 
+    # 2. Inscript'Arc (via navigateur Chromium)
+    tous_les_resultats.extend(
+        scraper_avec_navigateur("https://www.inscriptarc.fr/competitions", "Inscript'Arc", appliquer_filtre_dep=True)
+    )
+
+    # 3. KiTirOu (via navigateur Chromium)
+    tous_les_resultats.extend(
+        scraper_avec_navigateur("https://kitirou.com/calendrier-ffta", "KiTirOu", appliquer_filtre_dep=True)
+    )
+
+    # 4. Sites des Comités Régionaux et Départementaux
     for site in SITES_COMITES:
-        tous_les_resultats.extend(analyser_page(site["nom"], site["url"], appliquer_filtre_dep=True))
+        try:
+            resp = requests.get(site["url"], headers=HEADERS, timeout=15)
+            if resp.ok:
+                tous_les_resultats.extend(
+                    extraire_depuis_html(resp.text, site["url"], site["nom"], appliquer_filtre_dep=True)
+                )
+        except Exception as e:
+            print(f"[Erreur] {site['nom']} : {e}")
+
+    print(f"Total brut trouvé avant dédoublonnage : {len(tous_les_resultats)}")
 
     nouveaux_items = []
     for item in tous_les_resultats:
@@ -137,9 +172,12 @@ def main():
             envoyer_whatsapp("\n".join(lignes))
 
         sauvegarder_json(FICHIER_MEMOIRE, mandats_vus)
-        sauvegarder_json(FICHIER_WEB, liste_web[:300])  # Garde les 300 derniers mandats sur le site
-        print(f"{len(nouveaux_items)} nouveau(x) mandat(s) ajouté(s).")
+        sauvegarder_json(FICHIER_WEB, liste_web[:300])
+        print(f"✅ {len(nouveaux_items)} nouveau(x) mandat(s) ajouté(s).")
     else:
+        # Crée mandats.json vide s'il n'existe pas encore pour éviter une erreur sur le site web
+        if not os.path.exists(FICHIER_WEB):
+            sauvegarder_json(FICHIER_WEB, [])
         print("Aucun nouveau mandat.")
 
 
