@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import re
@@ -68,117 +69,145 @@ def correspond_aux_filtres(texte):
     return True
 
 
-def extraire_depuis_html(html, base_url, source_nom, appliquer_filtre_dep=True):
+def generer_id(texte):
+    nettoye = re.sub(r"\W+", "", texte.lower())[:120]
+    return hashlib.md5(nettoye.encode("utf-8")).hexdigest()
+
+
+def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True):
+    """Extrait tous les blocs de compétitions, avec ou sans lien vers un mandat."""
     trouvailles = []
     soup = BeautifulSoup(html, "html.parser")
 
-    for lien in soup.find_all("a", href=True):
-        texte_lien = lien.get_text(strip=True)
-        href = lien["href"].strip()
+    # Cibler les conteneurs de lignes/cartes de compétitions
+    blocs = soup.select("tr, article, .views-row, .event-item, .concours-item, .card")
+    if not blocs:
+        blocs = soup.find_all(["li", "div"])
 
-        est_mandat = "mandat" in texte_lien.lower() or (
-            href.lower().endswith(".pdf") and "mandat" in href.lower()
-        )
-        if not est_mandat:
+    ids_locaux = set()
+
+    for bloc in blocs:
+        infos = " | ".join(bloc.stripped_strings)
+        infos = re.sub(r"\s+", " ", infos).strip()
+
+        # Ignorer les blocs trop courts (menus) ou trop longs (conteneurs globaux de page)
+        if len(infos) < 25 or len(infos) > 450:
             continue
 
-        url_absolue = urljoin(base_url, href)
-        conteneur = (
-            lien.find_parent("tr")
-            or lien.find_parent("article")
-            or lien.find_parent("li")
-            or lien.find_parent("div", class_=re.compile(r"views-row|event|concours|card|item|row"))
-            or lien.parent
-        )
-        infos = " | ".join(conteneur.stripped_strings) if conteneur else texte_lien
-        infos = re.sub(r"\s+", " ", infos)[:240]
+        # Vérifier que le bloc ressemble à un concours (contient une date ou un mot-clé de tir à l'arc)
+        a_date = re.search(r"\b\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{2,4})?\b|\b(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b", infos, re.I)
+        a_mot_cle = re.search(r"\b(18\s*m|3d|nature|campagne|tae|beursault|salle|ext[ée]rieur|f[ée]d[ée]ral|archers|tir|concours|championnat|mandat)\b", infos, re.I)
+        if not (a_date and a_mot_cle):
+            continue
 
         if appliquer_filtre_dep and not correspond_aux_filtres(infos):
             continue
 
+        # Chercher un lien Mandat/PDF en priorité, sinon un lien vers la fiche du concours
+        lien_mandat = None
+        lien_fiche = base_url
+
+        for a in bloc.find_all("a", href=True):
+            txt_a = a.get_text(strip=True).lower()
+            href = a["href"].strip()
+            if not href or href.startswith("#") or href.startswith("javascript:"):
+                continue
+            url_abs = urljoin(base_url, href)
+
+            if "mandat" in txt_a or (href.lower().endswith(".pdf") and "mandat" in href.lower()) or href.lower().endswith(".pdf"):
+                lien_mandat = url_abs
+                break
+            elif lien_fiche == base_url:
+                lien_fiche = url_abs
+
+        uid = generer_id(f"{source_nom}_{infos[:100]}")
+        if uid in ids_locaux:
+            continue
+        ids_locaux.add(uid)
+
         trouvailles.append({
+            "id": uid,
             "source": source_nom,
-            "url": url_absolue,
-            "infos": infos,
+            "infos": infos[:280],
+            "a_mandat": bool(lien_mandat),
+            "url": lien_mandat if lien_mandat else lien_fiche,
             "date_ajout": datetime.now().strftime("%d/%m/%Y %H:%M"),
         })
+
     return trouvailles
 
 
 def scraper_avec_navigateur(url, source_nom, appliquer_filtre_dep=True):
-    """Charge la page dans Chromium pour exécuter le JavaScript (indispensable pour FFTA)."""
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             page = browser.new_page(user_agent=HEADERS["User-Agent"])
             page.goto(url, wait_until="networkidle", timeout=35000)
-            page.wait_for_timeout(3000)  # Laisse le temps aux listes AJAX de s'afficher
+            page.wait_for_timeout(3000)
             html = page.content()
             browser.close()
-        return extraire_depuis_html(html, url, source_nom, appliquer_filtre_dep)
+        return extraire_tous_concours(html, url, source_nom, appliquer_filtre_dep)
     except Exception as e:
         print(f"[Erreur Navigateur] {source_nom} : {e}")
         return []
 
 
 def main():
-    mandats_vus = charger_json(FICHIER_MEMOIRE)
-    liste_web = charger_json(FICHIER_WEB)
+    mandats_notifies = set(charger_json(FICHIER_MEMOIRE))
+    anciens_concours = {c.get("id", c.get("url")): c for c in charger_json(FICHIER_WEB)}
     tous_les_resultats = []
 
-    # 1. FFTA Officiel (via navigateur Chromium)
-    url_ffta = "https://www.ffta.fr/competitions"
+    # 1. FFTA Officiel
+    url_ffta = "https://ffta.fr"
     if DEPARTEMENTS:
-        query_deps = "&".join([f"dep[]={d}" for d in DEPARTEMENTS])
-        url_ffta = f"{url_ffta}?{query_deps}"
+        url_ffta += "?" + "&".join([f"dep[]={d}" for d in DEPARTEMENTS])
     tous_les_resultats.extend(scraper_avec_navigateur(url_ffta, "FFTA Officiel", appliquer_filtre_dep=False))
 
-    # 2. Inscript'Arc (via navigateur Chromium)
-    tous_les_resultats.extend(
-        scraper_avec_navigateur("https://www.inscriptarc.fr/competitions", "Inscript'Arc", appliquer_filtre_dep=True)
-    )
+    # 2. Inscript'Arc
+    tous_les_resultats.extend(scraper_avec_navigateur("https://inscriptarc.fr", "Inscript'Arc", appliquer_filtre_dep=True))
 
-    # 3. KiTirOu (via navigateur Chromium)
-    tous_les_resultats.extend(
-        scraper_avec_navigateur("https://kitirou.com/calendrier-ffta", "KiTirOu", appliquer_filtre_dep=True)
-    )
+    # 3. KiTirOu
+    tous_les_resultats.extend(scraper_avec_navigateur("https://kitirou.com", "KiTirOu", appliquer_filtre_dep=True))
 
-    # 4. Sites des Comités Régionaux et Départementaux
+    # 4. Sites Comités
     for site in SITES_COMITES:
         try:
             resp = requests.get(site["url"], headers=HEADERS, timeout=15)
             if resp.ok:
-                tous_les_resultats.extend(
-                    extraire_depuis_html(resp.text, site["url"], site["nom"], appliquer_filtre_dep=True)
-                )
+                tous_les_resultats.extend(extraire_tous_concours(resp.text, site["url"], site["nom"], appliquer_filtre_dep=True))
         except Exception as e:
             print(f"[Erreur] {site['nom']} : {e}")
 
-    print(f"Total brut trouvé avant dédoublonnage : {len(tous_les_resultats)}")
+    nouvelles_alertes_whatsapp = []
 
-    nouveaux_items = []
     for item in tous_les_resultats:
-        if item["url"] not in mandats_vus:
-            mandats_vus.append(item["url"])
-            nouveaux_items.append(item)
-            liste_web.insert(0, item)
+        cid = item["id"]
+        # Mise à jour ou ajout dans la base web
+        if cid in anciens_concours:
+            # Conserver la date de première détection, mais mettre à jour le statut mandat/URL
+            item["date_ajout"] = anciens_concours[cid].get("date_ajout", item["date_ajout"])
+        anciens_concours[cid] = item
 
-    if nouveaux_items:
-        for i in range(0, len(nouveaux_items), 5):
-            lot = nouveaux_items[i:i + 5]
-            lignes = [f"🎯 *Nouveaux mandats tir à l'arc ({len(lot)})* :\n"]
+        # Déclencher une alerte WhatsApp uniquement si le mandat est disponible et pas encore notifié
+        if item["a_mandat"] and item["url"] not in mandats_notifies:
+            mandats_notifies.add(item["url"])
+            nouvelles_alertes_whatsapp.append(item)
+
+    if nouvelles_alertes_whatsapp:
+        for i in range(0, len(nouvelles_alertes_whatsapp), 5):
+            lot = nouvelles_alertes_whatsapp[i:i + 5]
+            lignes = [f"🎯 *Nouveaux mandats disponibles ({len(lot)})* :\n"]
             for it in lot:
                 lignes.append(f"• *{it['source']}* : {it['infos']}\n📄 {it['url']}\n")
             envoyer_whatsapp("\n".join(lignes))
 
-        sauvegarder_json(FICHIER_MEMOIRE, mandats_vus)
-        sauvegarder_json(FICHIER_WEB, liste_web[:300])
-        print(f"✅ {len(nouveaux_items)} nouveau(x) mandat(s) ajouté(s).")
-    else:
-        # Crée mandats.json vide s'il n'existe pas encore pour éviter une erreur sur le site web
-        if not os.path.exists(FICHIER_WEB):
-            sauvegarder_json(FICHIER_WEB, [])
-        print("Aucun nouveau mandat.")
+    # Sauvegarde pour le site web (trié : mandats disponibles en premier, puis plus récents)
+    liste_finale = list(anciens_concours.values())
+    liste_finale.sort(key=lambda x: (not x.get("a_mandat", False), x.get("date_ajout", "")), reverse=False)
+
+    sauvegarder_json(FICHIER_MEMOIRE, list(mandats_notifies))
+    sauvegarder_json(FICHIER_WEB, liste_finale[:600])
+    print(f"✅ Base web mise à jour : {len(liste_finale)} concours au total ({len(nouvelles_alertes_whatsapp)} nouveaux mandats).")
 
 
 if __name__ == "__main__":
