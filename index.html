@@ -18,8 +18,6 @@
       --ok-bg: rgba(34, 197, 94, 0.14);
       --warn: #f59e0b;
       --warn-bg: rgba(245, 158, 11, 0.15);
-      --wait: #64748b;
-      --wait-bg: rgba(100, 116, 139, 0.16);
       --disc-color: #38bdf8;
       --disc-bg: rgba(56, 189, 248, 0.14);
       --disc-border: rgba(56, 189, 248, 0.42);
@@ -249,15 +247,6 @@
       border-radius: 999px;
       white-space: nowrap;
     }
-    .status-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .status-tag.ok { background: var(--ok-bg); color: #86efac; }
-    .status-tag.wait { background: var(--wait-bg); color: #cbd5e1; }
     .title {
       margin: 0 0 10px;
       font-size: 1.03rem;
@@ -269,7 +258,7 @@
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 6px;
+      gap: 7px;
       font-size: 0.89rem;
     }
     .specs li {
@@ -277,23 +266,14 @@
       gap: 8px;
       align-items: baseline;
     }
-    .specs .label {
-      color: var(--muted);
-      min-width: 96px;
+    .specs .icon {
       flex-shrink: 0;
-      font-size: 0.82rem;
+      font-size: 0.95rem;
+      line-height: 1.2;
     }
     .specs .val {
       color: var(--text);
       font-weight: 600;
-    }
-    .specs .val.date-val {
-      color: #7dd3fc;
-      font-weight: 800;
-    }
-    .specs .val.disc-val {
-      color: var(--disc-color);
-      font-weight: 700;
     }
     .card-foot {
       display: flex;
@@ -844,14 +824,11 @@
                   <span class="date-pill">📅 ${escapeHtml(dateLabel)}</span>
                   <span class="disc-badge">${escapeHtml(disc)}</span>
                 </div>
-                <span class="status-tag ${isReady ? "ok" : "wait"}">${isReady ? "Mandat PDF" : "Sans mandat"}</span>
               </div>
               ${titleHtml}
               <ul class="specs">
-                <li><span class="label">Date</span><span class="val date-val">${escapeHtml(dateLabel)}</span></li>
-                <li><span class="label">Ville</span><span class="val">${escapeHtml(lieu)}</span></li>
-                <li><span class="label">Discipline</span><span class="val disc-val">${escapeHtml(disc)}</span></li>
-                <li><span class="label">Distance</span><span class="val">${escapeHtml(distText)}</span></li>
+                <li><span class="icon" aria-hidden="true">📍</span><span class="val">${escapeHtml(lieu)}</span></li>
+                <li><span class="icon" aria-hidden="true">🧭</span><span class="val">${escapeHtml(distText)}</span></li>
               </ul>
             </div>
             <div class="card-foot">
