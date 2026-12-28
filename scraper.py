@@ -125,10 +125,24 @@ DISCIPLINES_CANONIQUES = [
     ("federal", r"\bf[ée]d[ée]ral\b"),
 ]
 
+MOTS_EXCLUS_DOCUMENT = (
+    "règlement", "reglement", "réglement", "reglementation", "réglementation",
+    "statuts", "procès-verbal", "proces-verbal", "pv d'ag", "assemblée générale",
+    "assemblee generale", "compte-rendu", "compte rendu", "charte", "annuaire",
+    "tarif", "licence", "affiliation", "assurance", "certificat médical",
+    "certificat medical", "autorisation parentale", "calendrier général",
+    "calendrier general", "mode d'emploi", "guide ", "tutoriel", "formulaire"
+)
+
 TEXTES_INCONNUS_RE = re.compile(
     r"^(?:à\s*confirmer|a\s*confirmer|nc|n/?a|ind[ée]termin[ée]|non\s*pr[ée]cis[ée])$",
     re.I,
 )
+
+
+def est_document_non_concours(texte, url=""):
+    blob = f"{texte or ''} {url or ''}".lower()
+    return any(mot in blob for mot in MOTS_EXCLUS_DOCUMENT)
 
 
 def nettoyer_champ_inconnu(val):
@@ -623,6 +637,9 @@ def est_entree_agregat_ou_incomplete(item):
     infos = (item.get("infos") or "").strip()
     infos_min = infos.lower()
 
+    if est_document_non_concours(infos, item.get("url", "")):
+        return True
+
     if re.search(
         r"\b(tous les championnats|tous les concours|toutes les comp[ée]titions|calendrier g[ée]n[ée]ral|liste des mandats)\b",
         infos_min,
@@ -640,10 +657,9 @@ def est_entree_agregat_ou_incomplete(item):
 
     cp = (item.get("cp") or "").strip()
     ville = (item.get("ville") or "").strip()
-    source_min = (item.get("source") or "").lower()
     date_iso = (item.get("date_iso") or "").strip()
 
-    if source_min.startswith("ffta") and date_iso:
+    if date_iso:
         return False
 
     if not item.get("a_mandat") and not cp and not ville:
@@ -779,26 +795,35 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
                 continue
             url_abs = urljoin(base_url, href)
 
+            if est_document_non_concours(txt_a, url_abs):
+                continue
+
             if (
                 "mandat" in txt_a
-                or "télécharger" in txt_a
-                or "telecharger" in txt_a
-                or href.lower().endswith(".pdf")
+                or (
+                    href.lower().endswith(".pdf")
+                    and re.search(
+                        r"mandat|convoc|concours|tir|18\s*m|3\s*d|nature|campagne|tae|beursault",
+                        f"{txt_a} {href.lower()}",
+                    )
+                )
             ):
                 lien_mandat = url_abs
                 break
             if lien_fiche == base_url:
                 lien_fiche = url_abs
 
+        if est_document_non_concours(infos, lien_mandat or lien_fiche):
+            continue
+
         date_fr, date_iso = extraire_date_depuis_texte(infos)
         a_mot_cle = re.search(
-            r"\b(18\s*m|2x18|3d|nature|campagne|tae|beursault|salle|ext[ée]rieur|f[ée]d[ée]ral|archers|tir|concours|championnat|mandat|loisirs|jeunes|para)\b",
+            r"\b(18\s*m|2x18|25\s*m|3\s*d|nature|campagne|tae|fita|wa|beursault|salle|ext[ée]rieur|f[ée]d[ée]ral|archers|tir|concours|championnat|mandat|loisirs|jeunes|para|individuel)\b",
             infos,
             re.I,
         )
 
-        est_ffta = source_nom.lower().startswith("ffta")
-        if not ((date_fr and a_mot_cle) or (lien_mandat and a_mot_cle) or (est_ffta and date_fr and len(infos) >= 35)):
+        if not (date_fr or (lien_mandat and a_mot_cle)):
             continue
 
         cp, ville = extraire_lieu_depuis_texte(infos)
