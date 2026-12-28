@@ -20,6 +20,9 @@
       --warn-bg: rgba(245, 158, 11, 0.15);
       --wait: #64748b;
       --wait-bg: rgba(100, 116, 139, 0.16);
+      --disc-color: #38bdf8;
+      --disc-bg: rgba(56, 189, 248, 0.14);
+      --disc-border: rgba(56, 189, 248, 0.42);
     }
     * { box-sizing: border-box; }
     body {
@@ -166,9 +169,9 @@
       color: var(--muted);
     }
     .pill.active {
-      background: rgba(56, 189, 248, 0.16);
-      color: #bae6fd;
-      border-color: var(--accent);
+      background: var(--disc-bg);
+      color: var(--disc-color);
+      border-color: var(--disc-border);
     }
     .meta-bar {
       display: flex;
@@ -192,13 +195,14 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
       gap: 14px;
       padding-bottom: 48px;
     }
     .card {
-      background: var(--surface);
+      background: linear-gradient(180deg, var(--disc-bg) 0%, var(--surface) 42%, var(--surface) 100%);
       border: 1px solid var(--border);
+      border-left: 5px solid var(--disc-color);
       border-radius: 14px;
       padding: 16px;
       display: flex;
@@ -208,22 +212,24 @@
     }
     .card.ready {
       border-color: rgba(34, 197, 94, 0.65);
+      border-left-color: var(--disc-color);
       box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.2);
     }
     .card-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
+      margin-bottom: 10px;
     }
-    .date-tag {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 4px 9px;
-      border-radius: 8px;
+    .disc-badge {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--disc-color);
+      background: var(--disc-bg);
+      border: 1px solid var(--disc-border);
+      padding: 4px 10px;
+      border-radius: 999px;
       white-space: nowrap;
     }
     .status-tag {
@@ -236,27 +242,37 @@
     .status-tag.ok { background: var(--ok-bg); color: #86efac; }
     .status-tag.wait { background: var(--wait-bg); color: #cbd5e1; }
     .title {
-      margin: 8px 0 4px;
-      font-size: 1.05rem;
+      margin: 0 0 10px;
+      font-size: 1.03rem;
       font-weight: 700;
+      color: var(--text);
     }
-    .place {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
+    .specs {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
       gap: 6px;
-      margin-top: 10px;
+      font-size: 0.89rem;
     }
-    .tag {
-      font-size: 0.76rem;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
+    .specs li {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+    .specs .label {
+      color: var(--muted);
+      min-width: 96px;
+      flex-shrink: 0;
+      font-size: 0.82rem;
+    }
+    .specs .val {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .specs .val.disc-val {
+      color: var(--disc-color);
+      font-weight: 700;
     }
     .card-foot {
       display: flex;
@@ -291,7 +307,7 @@
         <div class="brand-badge">10</div>
         <div>
           <h1>Concours &amp; Alertes Mandat</h1>
-          <p>Vue inspirée TenTenTen · Surveillance locale des mandats</p>
+          <p>Vue inspirée TenTenTen · Distances calculées depuis Vitry-sur-Seine</p>
         </div>
       </div>
       <div class="top-actions">
@@ -311,7 +327,7 @@
 
     <section class="filters">
       <div class="filters-row">
-        <input id="search" type="search" placeholder="Rechercher un club, une ville, un département..." />
+        <input id="search" type="search" placeholder="Rechercher un club, une ville, un département, une région..." />
         <select id="depFilter">
           <option value="">Tous départements</option>
         </select>
@@ -346,407 +362,68 @@
 
   <script>
     const STORAGE_KEY = "ttt_mandat_alerts_v1";
-    const DISCIPLINES = ["Toutes", "18m", "25m", "3D", "Nature", "Campagne", "Beursault", "TAE"];
+    const VITRY_LAT = 48.7872;
+    const VITRY_LON = 2.3900;
 
-    const DEMO_ITEMS = [
-      {
-        id: "demo-1",
-        titre: "Concours en salle 2×18m",
-        ville: "Vitry-sur-Seine",
-        cp: "94400",
-        date_concours: "17 janvier 2027",
-        date_iso: "2027-01-17",
-        discipline: "18m",
-        distance_vitry_km: 0,
-        a_mandat: false,
-        url: "https://tententen-archery.com/competitions",
-        source: "TenTenTen"
-      },
-      {
-        id: "demo-2",
-        titre: "Sélectif Salle 18m",
-        ville: "Fontainebleau",
-        cp: "77300",
-        date_concours: "24 janvier 2027",
-        date_iso: "2027-01-24",
-        discipline: "18m",
-        distance_vitry_km: 56,
-        a_mandat: true,
-        url: "https://tententen-archery.com/competitions",
-        source: "TenTenTen"
-      },
-      {
-        id: "demo-3",
-        titre: "Concours 3D en forêt",
-        ville: "Rambouillet",
-        cp: "78120",
-        date_concours: "07 février 2027",
-        date_iso: "2027-02-07",
-        discipline: "3D",
-        distance_vitry_km: 48,
-        a_mandat: false,
-        url: "https://tententen-archery.com/competitions",
-        source: "TenTenTen"
-      },
-      {
-        id: "demo-4",
-        titre: "Parcours Nature",
-        ville: "Chartres",
-        cp: "28000",
-        date_concours: "21 février 2027",
-        date_iso: "2027-02-21",
-        discipline: "Nature",
-        distance_vitry_km: 84,
-        a_mandat: false,
-        url: "https://tententen-archery.com/competitions",
-        source: "TenTenTen"
-      }
-    ];
-
-    const state = {
-      items: [],
-      alerts: loadAlerts(),
-      tab: "all",
-      discipline: "Toutes"
+    const DISCIPLINE_THEMES = {
+      "18m":       { color: "#38bdf8", bg: "rgba(56, 189, 248, 0.16)",  border: "rgba(56, 189, 248, 0.45)" },
+      "25m":       { color: "#818cf8", bg: "rgba(129, 140, 248, 0.16)", border: "rgba(129, 140, 248, 0.45)" },
+      "3D":        { color: "#fb923c", bg: "rgba(251, 146, 60, 0.16)",  border: "rgba(251, 146, 60, 0.45)" },
+      "Nature":    { color: "#4ade80", bg: "rgba(74, 222, 128, 0.16)",  border: "rgba(74, 222, 128, 0.45)" },
+      "Campagne":  { color: "#facc15", bg: "rgba(250, 204, 21, 0.15)",  border: "rgba(250, 204, 21, 0.45)" },
+      "Beursault": { color: "#e879f9", bg: "rgba(232, 121, 249, 0.16)", border: "rgba(232, 121, 249, 0.45)" },
+      "TAE":       { color: "#f43f5e", bg: "rgba(244, 63, 94, 0.16)",   border: "rgba(244, 63, 94, 0.45)" },
+      "Fédéral":   { color: "#2dd4bf", bg: "rgba(45, 212, 191, 0.16)",  border: "rgba(45, 212, 191, 0.45)" }
     };
 
-    function loadAlerts() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        return parsed && typeof parsed === "object" ? parsed : {};
-      } catch {
-        return {};
-      }
-    }
+    const DISCIPLINES = ["Toutes", ...Object.keys(DISCIPLINE_THEMES)];
 
-    function saveAlerts() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.alerts));
-    }
+    const DEP_NAMES = {
+      "01": "Ain", "02": "Aisne", "03": "Allier", "04": "Alpes-de-Haute-Provence", "05": "Hautes-Alpes",
+      "06": "Alpes-Maritimes", "07": "Ardèche", "08": "Ardennes", "09": "Ariège", "10": "Aube",
+      "11": "Aude", "12": "Aveyron", "13": "Bouches-du-Rhône", "14": "Calvados", "15": "Cantal",
+      "16": "Charente", "17": "Charente-Maritime", "18": "Cher", "19": "Corrèze", "2A": "Corse-du-Sud",
+      "2B": "Haute-Corse", "21": "Côte-d'Or", "22": "Côtes-d'Armor", "23": "Creuse", "24": "Dordogne",
+      "25": "Doubs", "26": "Drôme", "27": "Eure", "28": "Eure-et-Loir", "29": "Finistère",
+      "30": "Gard", "31": "Haute-Garonne", "32": "Gers", "33": "Gironde", "34": "Hérault",
+      "35": "Ille-et-Vilaine", "36": "Indre", "37": "Indre-et-Loire", "38": "Isère", "39": "Jura",
+      "40": "Landes", "41": "Loir-et-Cher", "42": "Loire", "43": "Haute-Loire", "44": "Loire-Atlantique",
+      "45": "Loiret", "46": "Lot", "47": "Lot-et-Garonne", "48": "Lozère", "49": "Maine-et-Loire",
+      "50": "Manche", "51": "Marne", "52": "Haute-Marne", "53": "Mayenne", "54": "Meurthe-et-Moselle",
+      "55": "Meuse", "56": "Morbihan", "57": "Moselle", "58": "Nièvre", "59": "Nord",
+      "60": "Oise", "61": "Orne", "62": "Pas-de-Calais", "63": "Puy-de-Dôme", "64": "Pyrénées-Atlantiques",
+      "65": "Hautes-Pyrénées", "66": "Pyrénées-Orientales", "67": "Bas-Rhin", "68": "Haut-Rhin", "69": "Rhône",
+      "70": "Haute-Saône", "71": "Saône-et-Loire", "72": "Sarthe", "73": "Savoie", "74": "Haute-Savoie",
+      "75": "Paris", "76": "Seine-Maritime", "77": "Seine-et-Marne", "78": "Yvelines", "79": "Deux-Sèvres",
+      "80": "Somme", "81": "Tarn", "82": "Tarn-et-Garonne", "83": "Var", "84": "Vaucluse",
+      "85": "Vendée", "86": "Vienne", "87": "Haute-Vienne", "88": "Vosges", "89": "Yonne",
+      "90": "Territoire de Belfort", "91": "Essonne", "92": "Hauts-de-Seine", "93": "Seine-Saint-Denis",
+      "94": "Val-de-Marne", "95": "Val-d'Oise", "971": "Guadeloupe", "972": "Martinique",
+      "973": "Guyane", "974": "La Réunion", "976": "Mayotte"
+    };
 
-    function getDep(item) {
-      const cp = String(item.cp || "").trim();
-      if (/^(97|98)\d{3}$/.test(cp)) return cp.slice(0, 3);
-      if (/^(2A|2B|\d{2})\d{3}$/i.test(cp)) return cp.slice(0, 2).toUpperCase();
-      return "";
-    }
-
-    function detectDiscipline(item) {
-      if (item.discipline) return item.discipline;
-      const blob = `${item.titre || ""} ${item.infos || ""}`.toLowerCase();
-      if (/\b3\s*d\b/.test(blob)) return "3D";
-      if (/nature/.test(blob)) return "Nature";
-      if (/campagne/.test(blob)) return "Campagne";
-      if (/beursault/.test(blob)) return "Beursault";
-      if (/\b(tae|fita|wa)\b/.test(blob)) return "TAE";
-      if (/25\s*m/.test(blob)) return "25m";
-      return "18m";
-    }
-
-    function isDocNoise(item) {
-      const blob = `${item.titre || ""} ${item.infos || ""} ${item.url || ""}`.toLowerCase();
-      return /(r[èeé]glement|statuts|proc[èe]s-verbal|assembl[ée]e g[ée]n[ée]rale|charte|assurance)/.test(blob);
-    }
-
-    function escapeHtml(v) {
-      return String(v || "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
-
-    function escapeIcs(v) {
-      return String(v || "")
-        .replace(/\\/g, "\\\\")
-        .replace(/\n/g, "\\n")
-        .replace(/,/g, "\\,")
-        .replace(/;/g, "\\;");
-    }
-
-    function toIcsDateRange(dateIso) {
-      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateIso || "").trim());
-      if (!m) return null;
-      const y = Number(m[1]);
-      const mo = Number(m[2]) - 1;
-      const d = Number(m[3]);
-      const start = new Date(Date.UTC(y, mo, d));
-      if (Number.isNaN(start.getTime())) return null;
-      const end = new Date(Date.UTC(y, mo, d + 1));
-      const fmt = dt => dt.toISOString().slice(0, 10).replace(/-/g, "");
-      return { start: fmt(start), end: fmt(end) };
-    }
-
-    function downloadIcs(id) {
-      const item = state.items.find(x => x.id === id);
-      if (!item) return;
-      const range = toIcsDateRange(item.date_iso);
-      if (!range) return;
-
-      const disc = detectDiscipline(item);
-      const depCode = getDep(item);
-      const location = [item.ville, depCode ? `(${depCode})` : ""].filter(Boolean).join(" ") || "France";
-      const summary = `${item.titre || item.infos || "Concours Tir à l'Arc"} (${disc})`;
-      const descLines = [
-        `Discipline : ${disc}`,
-        `Statut mandat : ${item.a_mandat ? "Disponible" : "En attente"}`,
-        `Source : ${item.source || "TenTenTen"}`,
-        item.url ? `Lien : ${item.url}` : ""
-      ].filter(Boolean);
-
-      const nowUtc = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//TenTenTen Alertes//FR",
-        "BEGIN:VEVENT",
-        `UID:${escapeIcs(item.id)}@tententen-alertes`,
-        `DTSTAMP:${nowUtc}`,
-        `DTSTART;VALUE=DATE:${range.start}`,
-        `DTEND;VALUE=DATE:${range.end}`,
-        `SUMMARY:${escapeIcs(summary)}`,
-        `LOCATION:${escapeIcs(location)}`,
-        `DESCRIPTION:${escapeIcs(descLines.join("\n"))}`,
-        item.url ? `URL:${escapeIcs(item.url)}` : "",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].filter(Boolean).join("\r\n");
-
-      const slug = String(item.ville || item.id)
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "");
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `concours-${slug || "mandat"}.ics`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function showBanner(msg) {
-      document.getElementById("alertBannerText").textContent = msg;
-      document.getElementById("alertBanner").classList.add("show");
-    }
-
-    function checkAvailableAlerts() {
-      const newly = [];
-      for (const item of state.items) {
-        const entry = state.alerts[item.id];
-        if (entry && item.a_mandat && !entry.notified) {
-          entry.notified = true;
-          newly.push(item);
-        }
-      }
-      if (newly.length) {
-        saveAlerts();
-        const names = newly.map(x => x.ville || x.titre).slice(0, 3).join(", ");
-        showBanner(`🔔 Mandat disponible sur ${newly.length} concours suivi(s) : ${names}`);
-        if ("Notification" in window && Notification.permission === "granted") {
-          new Notification("Mandat tir à l'arc disponible", { body: names });
-        }
-      }
-    }
-
-    async function toggleAlert(id) {
-      const item = state.items.find(x => x.id === id);
-      if (!item) return;
-      if (state.alerts[id]) {
-        delete state.alerts[id];
-      } else {
-        if ("Notification" in window && Notification.permission === "default") {
-          try { await Notification.requestPermission(); } catch {}
-        }
-        state.alerts[id] = {
-          savedAt: new Date().toISOString(),
-          notified: Boolean(item.a_mandat)
-        };
-      }
-      saveAlerts();
-      render();
-    }
-
-    function renderPills() {
-      const box = document.getElementById("disciplinePills");
-      box.innerHTML = DISCIPLINES.map(d =>
-        `<button class="pill ${state.discipline === d ? "active" : ""}" data-disc="${d}" type="button">${d}</button>`
-      ).join("");
-      box.querySelectorAll("[data-disc]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.discipline = btn.dataset.disc;
-          renderPills();
-          render();
-        });
-      });
-    }
-
-    function render() {
-      const q = document.getElementById("search").value.trim().toLowerCase();
-      const dep = document.getElementById("depFilter").value;
-      const rayon = parseFloat(document.getElementById("rayonFilter").value || "0");
-      const sortBy = document.getElementById("sortBy").value;
-
-      const alertCount = Object.keys(state.alerts).length;
-      document.getElementById("watchlistTab").textContent = `Mes alertes (${alertCount})`;
-
-      let list = state.items.filter(item => {
-        if (isDocNoise(item)) return false;
-        const watched = Boolean(state.alerts[item.id]);
-        if (state.tab === "ready" && !item.a_mandat) return false;
-        if (state.tab === "pending" && item.a_mandat) return false;
-        if (state.tab === "watchlist" && !watched) return false;
-
-        const disc = detectDiscipline(item);
-        if (state.discipline !== "Toutes" && disc !== state.discipline) return false;
-        if (dep && getDep(item) !== dep) return false;
-        if (rayon > 0 && (typeof item.distance_vitry_km !== "number" || item.distance_vitry_km > rayon)) return false;
-
-        if (q) {
-          const blob = `${item.titre || ""} ${item.ville || ""} ${item.cp || ""} ${item.infos || ""}`.toLowerCase();
-          if (!blob.includes(q)) return false;
-        }
-        return true;
-      });
-
-      list.sort((a, b) => {
-        if (sortBy === "distance") {
-          return (a.distance_vitry_km ?? 999999) - (b.distance_vitry_km ?? 999999);
-        }
-        return (a.date_iso || "9999-12-31").localeCompare(b.date_iso || "9999-12-31");
-      });
-
-      const readyCount = list.filter(x => x.a_mandat).length;
-      document.getElementById("stats").textContent =
-        `${list.length} concours · ${readyCount} avec mandat`;
-
-      const grid = document.getElementById("grid");
-      if (!list.length) {
-        grid.innerHTML = `<div class="empty">Aucun concours pour ces critères.</div>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(item => {
-        const watched = Boolean(state.alerts[item.id]);
-        const isReady = Boolean(item.a_mandat);
-        const depCode = getDep(item);
-        const disc = detectDiscipline(item);
-        const hasDate = Boolean(toIcsDateRange(item.date_iso));
-
-        const alertClass = watched ? (isReady ? "alert-ready" : "alert-on") : "";
-        const alertText = watched
-          ? (isReady ? "✅ Mandat dispo" : "🔔 Alerte active")
-          : "🔔 Alerte mandat";
-
-        return `
-          <article class="card ${isReady && watched ? "ready" : ""}">
-            <div>
-              <div class="card-head">
-                <span class="date-tag">📅 ${escapeHtml(item.date_concours || item.date_iso || "Date à confirmer")}</span>
-                <span class="status-tag ${isReady ? "ok" : "wait"}">${isReady ? "Mandat PDF" : "Sans mandat"}</span>
-              </div>
-              <h2 class="title">${escapeHtml(item.titre || item.infos || "Concours Tir à l'Arc")}</h2>
-              <div class="place">📍 ${escapeHtml(item.ville || "France")}${depCode ? ` (${escapeHtml(depCode)})` : ""}</div>
-              <div class="tags">
-                <span class="tag">${escapeHtml(disc)}</span>
-                ${typeof item.distance_vitry_km === "number" ? `<span class="tag">🧭 ${item.distance_vitry_km} km</span>` : ""}
-                <span class="tag">${escapeHtml(item.source || "TenTenTen")}</span>
-              </div>
-            </div>
-            <div class="card-foot">
-              <button class="${alertClass}" data-alert="${escapeHtml(item.id)}" type="button">${alertText}</button>
-              <div class="card-actions">
-                <button data-ics="${escapeHtml(item.id)}" type="button" ${hasDate ? "" : "disabled"} title="Ajouter à l'agenda (.ics)">📅 .ics</button>
-                ${item.url ? `<a class="btn primary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${isReady ? "Voir mandat" : "Fiche"}</a>` : ""}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      grid.querySelectorAll("[data-alert]").forEach(btn => {
-        btn.addEventListener("click", () => toggleAlert(btn.dataset.alert));
-      });
-      grid.querySelectorAll("[data-ics]").forEach(btn => {
-        btn.addEventListener("click", () => downloadIcs(btn.dataset.ics));
-      });
-    }
-
-    async function init() {
-      renderPills();
-      try {
-        const res = await fetch("./mandats.json?t=" + Date.now());
-        if (!res.ok) throw new Error("no json");
-        const data = await res.json();
-        state.items = Array.isArray(data) && data.length ? data : DEMO_ITEMS;
-      } catch {
-        state.items = DEMO_ITEMS;
-      }
-
-      const deps = [...new Set(state.items.map(getDep).filter(Boolean))].sort();
-      const depSelect = document.getElementById("depFilter");
-      deps.forEach(d => {
-        const opt = document.createElement("option");
-        opt.value = d;
-        opt.textContent = `Département ${d}`;
-        depSelect.appendChild(opt);
-      });
-
-      ["search", "depFilter", "rayonFilter", "sortBy"].forEach(id => {
-        document.getElementById(id).addEventListener("input", render);
-        document.getElementById(id).addEventListener("change", render);
-      });
-
-      document.querySelectorAll(".tab").forEach(tab => {
-        tab.addEventListener("click", () => {
-          document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
-          tab.classList.add("active");
-          state.tab = tab.dataset.tab;
-          render();
-        });
-      });
-
-      document.getElementById("notifBtn").addEventListener("click", async () => {
-        if (!("Notification" in window)) return;
-        const perm = await Notification.requestPermission();
-        document.getElementById("notifBtn").textContent =
-          perm === "granted" ? "🔔 Notifications ON" : "🔕 Refusées";
-      });
-
-      document.getElementById("simBtn").addEventListener("click", () => {
-        const target = state.items.find(x => !x.a_mandat) || state.items[0];
-        if (!target) return;
-        target.a_mandat = true;
-        state.alerts[target.id] = { savedAt: new Date().toISOString(), notified: false };
-        saveAlerts();
-        checkAvailableAlerts();
-        render();
-      });
-
-      document.getElementById("exportBtn").addEventListener("click", () => {
-        const ids = Object.keys(state.alerts);
-        const selected = state.items.filter(x => ids.includes(x.id));
-        const blob = new Blob([JSON.stringify(selected, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "alertes-mandats.json";
-        a.click();
-        URL.revokeObjectURL(url);
-      });
-
-      document.getElementById("clearAlertsBtn").addEventListener("click", () => {
-        state.alerts = {};
-        saveAlerts();
-        render();
-      });
-
-      document.getElementById("dismissBannerBtn").addEventListener("click", () => {
-        document.getElementById("alertBanner").classList.remove("show");
-      });
-
-      checkAvailableAlerts();
-      render();
-    }
-
-    init();
-  </script>
-</body>
-</html>
+    const DEP_TO_REGION = {
+      "01": "Auvergne-Rhône-Alpes", "03": "Auvergne-Rhône-Alpes", "07": "Auvergne-Rhône-Alpes",
+      "15": "Auvergne-Rhône-Alpes", "26": "Auvergne-Rhône-Alpes", "38": "Auvergne-Rhône-Alpes",
+      "42": "Auvergne-Rhône-Alpes", "43": "Auvergne-Rhône-Alpes", "63": "Auvergne-Rhône-Alpes",
+      "69": "Auvergne-Rhône-Alpes", "73": "Auvergne-Rhône-Alpes", "74": "Auvergne-Rhône-Alpes",
+      "21": "Bourgogne-Franche-Comté", "25": "Bourgogne-Franche-Comté", "39": "Bourgogne-Franche-Comté",
+      "58": "Bourgogne-Franche-Comté", "70": "Bourgogne-Franche-Comté", "71": "Bourgogne-Franche-Comté",
+      "89": "Bourgogne-Franche-Comté", "90": "Bourgogne-Franche-Comté",
+      "22": "Bretagne", "29": "Bretagne", "35": "Bretagne", "56": "Bretagne",
+      "18": "Centre-Val de Loire", "28": "Centre-Val de Loire", "36": "Centre-Val de Loire",
+      "37": "Centre-Val de Loire", "41": "Centre-Val de Loire", "45": "Centre-Val de Loire",
+      "2A": "Corse", "2B": "Corse",
+      "08": "Grand Est", "10": "Grand Est", "51": "Grand Est", "52": "Grand Est",
+      "54": "Grand Est", "55": "Grand Est", "57": "Grand Est", "67": "Grand Est", "68": "Grand Est", "88": "Grand Est",
+      "02": "Hauts-de-France", "59": "Hauts-de-France", "60": "Hauts-de-France", "62": "Hauts-de-France", "80": "Hauts-de-France",
+      "75": "Île-de-France", "77": "Île-de-France", "78": "Île-de-France", "91": "Île-de-France",
+      "92": "Île-de-France", "93": "Île-de-France", "94": "Île-de-France", "95": "Île-de-France",
+      "14": "Normandie", "27": "Normandie", "50": "Normandie", "61": "Normandie", "76": "Normandie",
+      "16": "Nouvelle-Aquitaine", "17": "Nouvelle-Aquitaine", "19": "Nouvelle-Aquitaine", "23": "Nouvelle-Aquitaine",
+      "24": "Nouvelle-Aquitaine", "33": "Nouvelle-Aquitaine", "40": "Nouvelle-Aquitaine", "47": "Nouvelle-Aquitaine",
+      "64": "Nouvelle-Aquitaine", "79": "Nouvelle-Aquitaine", "86": "Nouvelle-Aquitaine", "87": "Nouvelle-Aquitaine",
+      "09": "Occitanie", "11": "Occitanie", "12": "Occitanie", "30": "Occitanie", "31": "Occitanie",
+      "32": "Occitanie", "34": "Occitanie", "46": "Occitanie", "48": "Occitanie", "65": "Occitanie", "66": "Occitanie", "81": "Occitanie", "82": "Occitanie",
+      "44": "Pays de la Loire", "49": "Pays de la Loire", "53": "Pays de la Loire", "72": "Pays de la Loire", "85": "Pays de la Loire",
+      "04": "Provence-Alpes-Côte d'Azur", "05": "Provence-Alpes-Côte d'Azur", "06": "Provence-Alpes-Côte d'Azur",
