@@ -37,7 +37,7 @@
   <div class="container">
     <header>
       <h1>🎯 Calendrier & Mandats Tir à l'Arc</h1>
-      <p>Concours à venir uniquement • Dates harmonisées • Mise à jour toutes les 30 minutes</p>
+      <p>Concours à venir uniquement • Lieux extraits des mandats PDF • Mise à jour toutes les 30 minutes</p>
     </header>
 
     <div class="filtres">
@@ -153,7 +153,6 @@
         const a = parseInt(anStr, 10);
         return a < 100 ? 2000 + a : a;
       }
-      // Si l'année n'est pas écrite : si on est en fin d'année (oct-déc) et le concours est en janv-mai, c'est l'année suivante
       if (moisCourant >= 10 && moisNum <= 5) {
         return anCourant + 1;
       }
@@ -168,7 +167,6 @@
     }
 
     function analyserDateConcours(texte) {
-      // 1. Format plage numérique : ex "12 au 14/01/2027" ou "12-13/02/2027"
       const plageNum = texte.match(/\b(\d{1,2})\s*(?:au|et|-)\s*(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b/i);
       if (plageNum) {
         const j1 = parseInt(plageNum[1], 10);
@@ -183,7 +181,6 @@
         return { libelle, dateFin: dFin, dateTri: dDebut.getTime() };
       }
 
-      // 2. Format numérique simple : ex "15/02/2027" ou "15-02-27"
       const num = texte.match(/\b(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b/);
       if (num) {
         const j = parseInt(num[1], 10);
@@ -196,7 +193,6 @@
         }
       }
 
-      // 3. Format textuel : ex "15 janvier 2027" ou "15-16 mars" ou "15 au 16 mars 2027"
       const txt = texte.match(/\b(\d{1,2})(?:\s*(?:au|et|-)\s*(\d{1,2}))?\s+(janvier|janv\.?|février|fevrier|févr\.?|mars|avril|avr\.?|mai|juin|juillet|juil\.?|août|aout|septembre|sept\.?|octobre|oct\.?|novembre|nov\.?|décembre|decembre|déc\.?)\s*(\d{4})?\b/i);
       if (txt) {
         const j1 = parseInt(txt[1], 10);
@@ -218,25 +214,27 @@
     }
 
     function extraireLieu(item) {
-      const texte = `${item.source} ${item.infos}`;
-      let codeDep = null;
-      let ville = null;
+      const texte = `${item.cp || ""} ${item.ville || ""} ${item.source} ${item.infos}`;
+      let codeDep = item.cp ? String(item.cp).slice(0, 2) : null;
+      let ville = item.ville || null;
 
-      const matchCPVille = item.infos.match(/\b(\d{2})\d{3}\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\s-]{2,32})/);
-      if (matchCPVille) {
-        codeDep = matchCPVille[1];
-        ville = matchCPVille[2].split('|')[0].trim();
-      } else {
-        const matchCP = texte.match(/\b(\d{2})\d{3}\b/);
-        if (matchCP) codeDep = matchCP[1];
-
-        const matchVilleDep = item.infos.match(/([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\s-]{2,30})\s*\((\d{2}|2A|2B)\)/);
-        if (matchVilleDep) {
-          ville = matchVilleDep[1].split('|').pop().trim();
-          codeDep = matchVilleDep[2].toUpperCase();
+      if (!ville || !codeDep) {
+        const matchCPVille = item.infos.match(/\b(\d{2})\d{3}\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\s-]{2,32})/);
+        if (matchCPVille) {
+          if (!codeDep) codeDep = matchCPVille[1];
+          if (!ville) ville = matchCPVille[2].split('|')[0].trim();
         } else {
-          const matchDep = texte.match(/(?:\(|CD\s*|dep\s*)(\d{2}|2A|2B)\b/i);
-          if (matchDep) codeDep = matchDep[1].toUpperCase();
+          const matchCP = texte.match(/\b(\d{2})\d{3}\b/);
+          if (matchCP && !codeDep) codeDep = matchCP[1];
+
+          const matchVilleDep = item.infos.match(/([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\s-]{2,30})\s*\((\d{2}|2A|2B)\)/);
+          if (matchVilleDep) {
+            if (!ville) ville = matchVilleDep[1].split('|').pop().trim();
+            if (!codeDep) codeDep = matchVilleDep[2].toUpperCase();
+          } else {
+            const matchDep = texte.match(/(?:\(|CD\s*|dep\s*)(\d{2}|2A|2B)\b/i);
+            if (matchDep && !codeDep) codeDep = matchDep[1].toUpperCase();
+          }
         }
       }
 
@@ -307,9 +305,7 @@
               discipline: detecterDiscipline(m)
             };
           })
-          // Exclure automatiquement tous les concours dont la date est passée
           .filter(m => !m.date_fin || m.date_fin >= maintenant)
-          // Trier chronologiquement du plus proche au plus lointain
           .sort((a, b) => a.date_tri - b.date_tri);
 
         remplirSources();

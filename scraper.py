@@ -1,4 +1,5 @@
 import hashlib
+import io
 import json
 import os
 import re
@@ -7,6 +8,7 @@ from urllib.parse import quote, urljoin
 import requests
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
+from pypdf import PdfReader
 
 # ==========================================
 # 1. CONFIGURATION DES FILTRES
@@ -18,7 +20,6 @@ DISCIPLINES_VOULUES = []  # Laisser vide [] pour toutes, ou ex: ["18m", "3D", "N
 # 2. LISTE DES SITES DE COMITÉS RÉGIONAUX (CR) & DÉPARTEMENTAUX (CD)
 # ==========================================
 SITES_COMITES = [
-    # Comités Régionaux
     {"nom": "CR Bretagne", "url": "https://tiralarcbretagne.fr/?page_id=103"},
     {"nom": "CR Île-de-France", "url": "https://tiralarcidf.com/pages/vs_concours.php"},
     {"nom": "CR Auvergne-Rhône-Alpes", "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/"},
@@ -31,12 +32,9 @@ SITES_COMITES = [
     {"nom": "CR Occitanie", "url": "https://www.tiralarc-occitanie.fr/"},
     {"nom": "CR Bourgogne-Franche-Comté", "url": "https://www.tiralarc-bfc.fr/"},
     {"nom": "CR PACA", "url": "https://www.tiralarc-paca.fr/"},
-
-    # Comités Départementaux actifs (publications directes de mandats)
     {"nom": "CD 28 (Eure-et-Loir)", "url": "https://www.archers28.fr/index.php/calendrier-cd28"},
     {"nom": "CD 34 (Hérault)", "url": "https://www.cd34tirarc.com/mandats-des-concours/"},
     {"nom": "CD 35 (Ille-et-Vilaine)", "url": "https://www.cd35tiralarc.com/evenements"},
-    {"nom": "CD 35 Calendriers", "url": "https://www.cd35tiralarc.com/en-savoir-plus/calendriers-109690"},
     {"nom": "CD 44 (Loire-Atlantique)", "url": "https://www.cd44tiralarc.fr/"},
     {"nom": "CD 45 (Loiret)", "url": "https://tiralarccd45.jimdoweb.com/le-calendrier-les-mandats/concours-r%C3%A9gionaux/"},
     {"nom": "CD 49 (Maine-et-Loire)", "url": "https://www.cd49tiralarc.fr/"},
@@ -56,6 +54,13 @@ WHATSAPP_APIKEY = os.environ.get("WHATSAPP_APIKEY")
 FICHIER_MEMOIRE = "mandats_vus.json"
 FICHIER_WEB = "mandats.json"
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+
+# Mots à ignorer lorsqu'on cherche le nom de la ville après un code postal
+MOTS_EXCLUS_VILLE = {
+    "france", "cedex", "rue", "avenue", "boulevard", "chemin", "route", "impasse",
+    "gymnase", "complexe", "salle", "stade", "terrain", "espace", "parc", "hall",
+    "tel", "tél", "mail", "email", "http", "https", "www", "ffta", "mandat"
+}
 
 def charger_json(chemin):
     if os.path.exists(chemin):
@@ -77,6 +82,63 @@ def envoyer_whatsapp(message):
     except Exception as e:
         print(f"Erreur WhatsApp : {e}")
 
+def extraire_lieu_depuis_texte(texte):
+    """Cherche un code postal (5 chiffres) + nom de commune dans un texte brut ou PDF."""
+    if not texte:
+        return None, None
+
+    # Nettoyage des retours à la ligne multiples
+    propre = re.sub(r"[\r\n\t]+", " ", texte)
+    propre = re.sub(r"\s{2,}", " ", propre)
+
+    # 1. Motif standard : 44310 CORCOUE SUR LOGNE ou 44310 Saint-Philbert-de-Grand-Lieu
+    for m in re.finditer(r"\b((?:0[1-9]|[1-8]\d|9[0-5]|97[1-6])\d{3})\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\-\s]{2,38})", propre):
+        cp = m.group(1)
+        candidat = m.group(2).strip()
+        # Couper au premier séparateur ou mot non pertinent
+        candidat = re.split(r"[|,;/()\d\n]|\b(?:Tél|Tel|Mail|GPS|Gymnase|Salle|Complexe|Stade|Rue|Avenue|Route|Chemin|Le|La|Les|Du|De|Des|Au|Aux|En|Pour|Par)\b", candidat)[0].strip(" -'")
+        mots = [w for w in candidat.split() if w.lower() not in MOTS_EXCLUS_VILLE]
+        if mots and 2 <= len(" ".join(mots)) <= 35:
+            ville = " ".join(mots).title()
+            # Remettre les particules françaises en minuscule
+            ville = re.sub(r"\b(De|Du|Des|La|Le|Les|Sur|Sous|En|L'|D')\b", lambda x: x.group(1).lower(), ville)
+            ville = ville[0].upper() + ville[1:]
+            return cp, ville
+
+    # 2. Motif département entre parenthèses : Nantes (44)
+    m_par = re.search(r"\b([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\-\s]{2,30})\s*\(((?:0[1-9]|[1-8]\d|9[0-5]|2A|2B))\)", propre)
+    if m_par:
+        ville = m_par.group(1).strip(" -'").title()
+        dep = m_par.group(2).upper()
+        return f"{dep}000", ville
+
+    return None, None
+
+def lire_lieu_dans_pdf(url_pdf):
+    """Télécharge les premières pages d'un mandat PDF et extrait le code postal et la ville."""
+    try:
+        resp = requests.get(url_pdf, headers=HEADERS, timeout=12, stream=True)
+        if not resp.ok:
+            return None, None
+
+        # Limiter la lecture à 2 Mo maximum pour éviter les PDF trop lourds
+        contenu = b""
+        for chunk in resp.iter_content(chunk_size=65536):
+            contenu += chunk
+            if len(contenu) > 2 * 1024 * 1024:
+                break
+
+        reader = PdfReader(io.BytesIO(contenu))
+        texte_pdf = ""
+        # Lire uniquement les 2 premières pages (l'adresse du greffe/pas de tir est toujours en page 1 ou 2)
+        for page in reader.pages[:2]:
+            texte_pdf += "\n" + (page.extract_text() or "")
+
+        return extraire_lieu_depuis_texte(texte_pdf)
+    except Exception as e:
+        print(f"[Info PDF] Lecture impossible pour {url_pdf} : {e}")
+        return None, None
+
 def correspond_aux_filtres(texte):
     texte_min = texte.lower()
     if DISCIPLINES_VOULUES and not any(d.lower() in texte_min for d in DISCIPLINES_VOULUES):
@@ -91,7 +153,6 @@ def generer_id(texte):
     return hashlib.md5(nettoye.encode("utf-8")).hexdigest()
 
 def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True):
-    """Extrait tous les blocs de compétitions, avec ou sans lien vers un mandat."""
     trouvailles = []
     soup = BeautifulSoup(html, "html.parser")
 
@@ -121,9 +182,6 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
         if not (a_date and a_mot_cle):
             continue
 
-        if appliquer_filtre_dep and not correspond_aux_filtres(infos):
-            continue
-
         lien_mandat = None
         lien_fiche = base_url
 
@@ -150,19 +208,23 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
             continue
         ids_locaux.add(uid)
 
+        cp, ville = extraire_lieu_depuis_texte(infos)
+
         trouvailles.append({
             "id": uid,
             "source": source_nom,
             "infos": infos[:280],
             "a_mandat": bool(lien_mandat),
             "url": lien_mandat if lien_mandat else lien_fiche,
+            "cp": cp or "",
+            "ville": ville or "",
+            "filtrer_dep": appliquer_filtre_dep,
             "date_ajout": datetime.now().strftime("%d/%m/%Y %H:%M"),
         })
 
     return trouvailles
 
 def scraper_urls_avec_navigateur(liste_pages):
-    """Réutilise une seule instance Chromium pour charger rapidement toutes les pages dynamiques."""
     resultats = []
     try:
         with sync_playwright() as p:
@@ -174,7 +236,6 @@ def scraper_urls_avec_navigateur(liste_pages):
                 try:
                     page.goto(item["url"], wait_until="networkidle", timeout=30000)
                     page.wait_for_timeout(2500)
-                    # Défilement vers le bas pour déclencher le chargement paresseux (lazy-load / pagination)
                     page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
                     page.wait_for_timeout(1500)
                     html = page.content()
@@ -196,7 +257,6 @@ def main():
     anciens_concours = {c.get("id", c.get("url")): c for c in charger_json(FICHIER_WEB)}
     tous_les_resultats = []
 
-    # 1. Plateformes nationales (pages 0, 1 et 2 pour la FFTA afin de couvrir plusieurs semaines d'avance)
     pages_dynamiques = []
     for num_page in range(3):
         url_ffta = f"https://www.ffta.fr/competitions?sort_by=start&sort_order=ASC&page={num_page}"
@@ -214,7 +274,6 @@ def main():
 
     tous_les_resultats.extend(scraper_urls_avec_navigateur(pages_dynamiques))
 
-    # 2. Sites des Comités Régionaux et Départementaux (requêtes HTTP rapides)
     urls_deja_faites = {p["url"] for p in pages_dynamiques}
     for site in SITES_COMITES:
         if site["url"] in urls_deja_faites:
@@ -230,11 +289,31 @@ def main():
             print(f"[Erreur HTTP] {site['nom']} : {e}")
 
     nouvelles_alertes_whatsapp = []
+    pdfs_lus_ce_run = 0
 
     for item in tous_les_resultats:
         cid = item["id"]
-        if cid in anciens_concours:
-            item["date_ajout"] = anciens_concours[cid].get("date_ajout", item["date_ajout"])
+        ancien = anciens_concours.get(cid)
+
+        # Réutiliser le lieu déjà extrait précédemment pour éviter de retélécharger le même PDF
+        if ancien and ancien.get("ville"):
+            item["cp"] = ancien.get("cp", "")
+            item["ville"] = ancien.get("ville", "")
+        elif item["a_mandat"] and (not item["ville"] or not item["cp"]) and pdfs_lus_ce_run < 40:
+            # Lire le mandat PDF pour trouver la ville et le code postal exacts
+            cp_pdf, ville_pdf = lire_lieu_dans_pdf(item["url"])
+            pdfs_lus_ce_run += 1
+            if ville_pdf:
+                item["cp"] = cp_pdf or item["cp"]
+                item["ville"] = ville_pdf
+                # Enrichir infos pour les filtres et la recherche
+                item["infos"] = f"{item['cp']} {item['ville']} | {item['infos']}"[:300]
+
+        if item.pop("filtrer_dep", True) and not correspond_aux_filtres(f"{item['cp']} {item['ville']} {item['infos']}"):
+            continue
+
+        if ancien:
+            item["date_ajout"] = ancien.get("date_ajout", item["date_ajout"])
         anciens_concours[cid] = item
 
         if item["a_mandat"] and item["url"] not in mandats_notifies:
@@ -246,7 +325,9 @@ def main():
             lot = nouvelles_alertes_whatsapp[i:i + 5]
             lignes = [f"🎯 *Nouveaux mandats disponibles ({len(lot)})* :\n"]
             for it in lot:
-                lignes.append(f"• *{it['source']}* : {it['infos']}\n📄 {it['url']}\n")
+                lieu_str = f"{it['ville']} ({it['cp'][:2]})" if it.get("ville") and it.get("cp") else it.get("ville", "")
+                prefixe = f"📍 {lieu_str} — " if lieu_str else ""
+                lignes.append(f"• *{it['source']}* : {prefixe}{it['infos']}\n📄 {it['url']}\n")
             envoyer_whatsapp("\n".join(lignes))
 
     liste_finale = list(anciens_concours.values())
@@ -254,7 +335,7 @@ def main():
 
     sauvegarder_json(FICHIER_MEMOIRE, list(mandats_notifies))
     sauvegarder_json(FICHIER_WEB, liste_finale[:1000])
-    print(f"✅ Terminé : {len(liste_finale)} concours enregistrés ({len(nouvelles_alertes_whatsapp)} nouveaux mandats).")
+    print(f"✅ Terminé : {len(liste_finale)} concours enregistrés ({pdfs_lus_ce_run} PDF analysés, {len(nouvelles_alertes_whatsapp)} nouveaux mandats).")
 
 if __name__ == "__main__":
     main()
