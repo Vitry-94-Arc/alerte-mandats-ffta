@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 
 BASE_URL = "https://www.ffta.fr/competitions"
 OUT_FILE = "mandats-ffta.json"
-MAX_PAGES = int(os.getenv("FFTA_MAX_PAGES", "40"))
+MAX_PAGES = int(os.getenv("FFTA_MAX_PAGES", "140"))
 
 VITRY_LAT, VITRY_LON = 48.7872, 2.3900
 
