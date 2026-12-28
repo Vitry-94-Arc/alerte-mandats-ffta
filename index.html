@@ -37,7 +37,7 @@
   <div class="container">
     <header>
       <h1>🎯 Calendrier & Mandats Tir à l'Arc</h1>
-      <p>Concours à venir uniquement • Lieux extraits des mandats PDF • Mise à jour toutes les 30 minutes</p>
+      <p>Concours à venir uniquement • Dates & lieux extraits des mandats PDF • Mise à jour toutes les 30 minutes</p>
     </header>
 
     <div class="filtres">
@@ -166,7 +166,16 @@
       return `${j} ${m} ${a}`;
     }
 
-    function analyserDateConcours(texte) {
+    function analyserDateConcours(item) {
+      if (item.date_concours && item.date_iso) {
+        const parts = item.date_iso.split("-");
+        if (parts.length === 3) {
+          const dFin = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 23, 59, 59);
+          return { libelle: item.date_concours, dateFin: dFin, dateTri: dFin.getTime() };
+        }
+      }
+
+      const texte = item.infos || "";
       const plageNum = texte.match(/\b(\d{1,2})\s*(?:au|et|-)\s*(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b/i);
       if (plageNum) {
         const j1 = parseInt(plageNum[1], 10);
@@ -291,7 +300,7 @@
         tousLesConcours = bruts
           .map(m => {
             const lieu = extraireLieu(m);
-            const dateInfo = analyserDateConcours(m.infos);
+            const dateInfo = analyserDateConcours(m);
             return {
               ...m,
               a_mandat: m.a_mandat !== undefined ? m.a_mandat : true,

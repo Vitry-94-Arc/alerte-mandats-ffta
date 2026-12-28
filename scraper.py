@@ -55,11 +55,30 @@ FICHIER_MEMOIRE = "mandats_vus.json"
 FICHIER_WEB = "mandats.json"
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
 
-# Mots à ignorer lorsqu'on cherche le nom de la ville après un code postal
 MOTS_EXCLUS_VILLE = {
     "france", "cedex", "rue", "avenue", "boulevard", "chemin", "route", "impasse",
     "gymnase", "complexe", "salle", "stade", "terrain", "espace", "parc", "hall",
     "tel", "tél", "mail", "email", "http", "https", "www", "ffta", "mandat"
+}
+
+MOIS_FR = [
+    "janvier", "février", "mars", "avril", "mai", "juin",
+    "juillet", "août", "septembre", "octobre", "novembre", "décembre"
+]
+
+MOIS_VERS_NUM = {
+    "janvier": 1, "janv": 1, "jan": 1,
+    "février": 2, "fevrier": 2, "févr": 2, "fevr": 2, "fev": 2,
+    "mars": 3, "mar": 3,
+    "avril": 4, "avr": 4,
+    "mai": 5,
+    "juin": 6,
+    "juillet": 7, "juil": 7,
+    "août": 8, "aout": 8,
+    "septembre": 9, "sept": 9, "sep": 9,
+    "octobre": 10, "oct": 10,
+    "novembre": 11, "nov": 11,
+    "décembre": 12, "decembre": 12, "déc": 12, "dec": 12
 }
 
 def charger_json(chemin):
@@ -82,30 +101,116 @@ def envoyer_whatsapp(message):
     except Exception as e:
         print(f"Erreur WhatsApp : {e}")
 
-def extraire_lieu_depuis_texte(texte):
-    """Cherche un code postal (5 chiffres) + nom de commune dans un texte brut ou PDF."""
+def normaliser_annee(an_str, mois_num):
+    maintenant = datetime.now()
+    if an_str:
+        a = int(an_str)
+        return 2000 + a if a < 100 else a
+    if maintenant.month >= 10 and mois_num <= 5:
+        return maintenant.year + 1
+    return maintenant.year
+
+def formater_date_fr(dt):
+    j = "1er" if dt.day == 1 else f"{dt.day:02d}"
+    return f"{j} {MOIS_FR[dt.month - 1]} {dt.year}"
+
+def extraire_date_depuis_texte(texte):
     if not texte:
         return None, None
 
-    # Nettoyage des retours à la ligne multiples
+    propre = re.sub(r"[\r\n\t]+", " ", texte)
+
+    # 1. Plage textuelle : ex "15 et 16 janvier 2027" ou "du 15 au 16 mars 2027"
+    m_plage_txt = re.search(
+        r"\b(?:du\s+)?(\d{1,2})(?:er)?\s*(?:au|et|&|-)\s*(\d{1,2})(?:er)?\s+(janvier|janv\.?|février|fevrier|févr\.?|mars|avril|avr\.?|mai|juin|juillet|juil\.?|août|aout|septembre|sept\.?|octobre|oct\.?|novembre|nov\.?|décembre|decembre|déc\.?)\s*(\d{4})?\b",
+        propre,
+        re.I,
+    )
+    if m_plage_txt:
+        j1, j2 = int(m_plage_txt.group(1)), int(m_plage_txt.group(2))
+        mois_cle = m_plage_txt.group(3).lower().rstrip(".")
+        mois = MOIS_VERS_NUM.get(mois_cle)
+        if mois and 1 <= j1 <= 31 and 1 <= j2 <= 31:
+            an = normaliser_annee(m_plage_txt.group(4), mois)
+            try:
+                d1 = datetime(an, mois, j1)
+                d2 = datetime(an, mois, j2)
+                libelle = formater_date_fr(d1) if j1 == j2 else f"Du {'1er' if j1 == 1 else f'{j1:02d}'} au {formater_date_fr(d2)}"
+                return libelle, d2.strftime("%Y-%m-%d")
+            except ValueError:
+                pass
+
+    # 2. Plage numérique : ex "15-16/01/2027" ou "15 au 16/01/2027"
+    m_plage_num = re.search(
+        r"\b(?:du\s+)?(\d{1,2})\s*(?:au|et|&|-)\s*(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b",
+        propre,
+        re.I,
+    )
+    if m_plage_num:
+        j1, j2, mois = int(m_plage_num.group(1)), int(m_plage_num.group(2)), int(m_plage_num.group(3))
+        if 1 <= mois <= 12 and 1 <= j1 <= 31 and 1 <= j2 <= 31:
+            an = normaliser_annee(m_plage_num.group(4), mois)
+            try:
+                d1 = datetime(an, mois, j1)
+                d2 = datetime(an, mois, j2)
+                libelle = formater_date_fr(d1) if j1 == j2 else f"Du {'1er' if j1 == 1 else f'{j1:02d}'} au {formater_date_fr(d2)}"
+                return libelle, d2.strftime("%Y-%m-%d")
+            except ValueError:
+                pass
+
+    # 3. Date textuelle simple : ex "15 janvier 2027" ou "1er mars"
+    m_txt = re.search(
+        r"\b(\d{1,2})(?:er)?\s+(janvier|janv\.?|février|fevrier|févr\.?|mars|avril|avr\.?|mai|juin|juillet|juil\.?|août|aout|septembre|sept\.?|octobre|oct\.?|novembre|nov\.?|décembre|decembre|déc\.?)\s*(\d{4})?\b",
+        propre,
+        re.I,
+    )
+    if m_txt:
+        j = int(m_txt.group(1))
+        mois_cle = m_txt.group(2).lower().rstrip(".")
+        mois = MOIS_VERS_NUM.get(mois_cle)
+        if mois and 1 <= j <= 31:
+            an = normaliser_annee(m_txt.group(3), mois)
+            try:
+                d = datetime(an, mois, j)
+                return formater_date_fr(d), d.strftime("%Y-%m-%d")
+            except ValueError:
+                pass
+
+    # 4. Date numérique simple : ex "15/01/2027" ou "15-01-27"
+    m_num = re.search(r"\b(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b", propre)
+    if m_num:
+        j, mois = int(m_num.group(1)), int(m_num.group(2))
+        if 1 <= mois <= 12 and 1 <= j <= 31:
+            an = normaliser_annee(m_num.group(3), mois)
+            try:
+                d = datetime(an, mois, j)
+                return formater_date_fr(d), d.strftime("%Y-%m-%d")
+            except ValueError:
+                pass
+
+    return None, None
+
+def extraire_lieu_depuis_texte(texte):
+    if not texte:
+        return None, None
+
     propre = re.sub(r"[\r\n\t]+", " ", texte)
     propre = re.sub(r"\s{2,}", " ", propre)
 
-    # 1. Motif standard : 44310 CORCOUE SUR LOGNE ou 44310 Saint-Philbert-de-Grand-Lieu
     for m in re.finditer(r"\b((?:0[1-9]|[1-8]\d|9[0-5]|97[1-6])\d{3})\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\-\s]{2,38})", propre):
         cp = m.group(1)
         candidat = m.group(2).strip()
-        # Couper au premier séparateur ou mot non pertinent
-        candidat = re.split(r"[|,;/()\d\n]|\b(?:Tél|Tel|Mail|GPS|Gymnase|Salle|Complexe|Stade|Rue|Avenue|Route|Chemin|Le|La|Les|Du|De|Des|Au|Aux|En|Pour|Par)\b", candidat)[0].strip(" -'")
+        candidat = re.split(
+            r"[|,;/()\d\n]|\b(?:Tél|Tel|Mail|GPS|Gymnase|Salle|Complexe|Stade|Rue|Avenue|Route|Chemin|Le|La|Les|Du|De|Des|Au|Aux|En|Pour|Par)\b",
+            candidat,
+        )[0].strip(" -'")
         mots = [w for w in candidat.split() if w.lower() not in MOTS_EXCLUS_VILLE]
         if mots and 2 <= len(" ".join(mots)) <= 35:
             ville = " ".join(mots).title()
-            # Remettre les particules françaises en minuscule
             ville = re.sub(r"\b(De|Du|Des|La|Le|Les|Sur|Sous|En|L'|D')\b", lambda x: x.group(1).lower(), ville)
             ville = ville[0].upper() + ville[1:]
             return cp, ville
 
-    # 2. Motif département entre parenthèses : Nantes (44)
     m_par = re.search(r"\b([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\-\s]{2,30})\s*\(((?:0[1-9]|[1-8]\d|9[0-5]|2A|2B))\)", propre)
     if m_par:
         ville = m_par.group(1).strip(" -'").title()
@@ -114,14 +219,12 @@ def extraire_lieu_depuis_texte(texte):
 
     return None, None
 
-def lire_lieu_dans_pdf(url_pdf):
-    """Télécharge les premières pages d'un mandat PDF et extrait le code postal et la ville."""
+def analyser_pdf_mandat(url_pdf):
     try:
         resp = requests.get(url_pdf, headers=HEADERS, timeout=12, stream=True)
         if not resp.ok:
-            return None, None
+            return None, None, None, None
 
-        # Limiter la lecture à 2 Mo maximum pour éviter les PDF trop lourds
         contenu = b""
         for chunk in resp.iter_content(chunk_size=65536):
             contenu += chunk
@@ -130,14 +233,15 @@ def lire_lieu_dans_pdf(url_pdf):
 
         reader = PdfReader(io.BytesIO(contenu))
         texte_pdf = ""
-        # Lire uniquement les 2 premières pages (l'adresse du greffe/pas de tir est toujours en page 1 ou 2)
         for page in reader.pages[:2]:
             texte_pdf += "\n" + (page.extract_text() or "")
 
-        return extraire_lieu_depuis_texte(texte_pdf)
+        cp, ville = extraire_lieu_depuis_texte(texte_pdf)
+        date_fr, date_iso = extraire_date_depuis_texte(texte_pdf)
+        return cp, ville, date_fr, date_iso
     except Exception as e:
         print(f"[Info PDF] Lecture impossible pour {url_pdf} : {e}")
-        return None, None
+        return None, None, None, None
 
 def correspond_aux_filtres(texte):
     texte_min = texte.lower()
@@ -169,19 +273,6 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
         if len(infos) < 20 or len(infos) > 480:
             continue
 
-        a_date = re.search(
-            r"\b\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{2,4})?\b|\b(janvier|janv|février|fevrier|févr|mars|avril|avr|mai|juin|juillet|juil|août|aout|septembre|sept|octobre|oct|novembre|nov|décembre|decembre|déc)\b",
-            infos,
-            re.I,
-        )
-        a_mot_cle = re.search(
-            r"\b(18\s*m|2x18|3d|nature|campagne|tae|beursault|salle|ext[ée]rieur|f[ée]d[ée]ral|archers|tir|concours|championnat|mandat|loisirs|jeunes|para)\b",
-            infos,
-            re.I,
-        )
-        if not (a_date and a_mot_cle):
-            continue
-
         lien_mandat = None
         lien_fiche = base_url
 
@@ -203,6 +294,16 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
             elif lien_fiche == base_url:
                 lien_fiche = url_abs
 
+        date_fr, date_iso = extraire_date_depuis_texte(infos)
+        a_mot_cle = re.search(
+            r"\b(18\s*m|2x18|3d|nature|campagne|tae|beursault|salle|ext[ée]rieur|f[ée]d[ée]ral|archers|tir|concours|championnat|mandat|loisirs|jeunes|para)\b",
+            infos,
+            re.I,
+        )
+
+        if not ((date_fr and a_mot_cle) or (lien_mandat and a_mot_cle)):
+            continue
+
         uid = generer_id(f"{source_nom}_{infos[:100]}")
         if uid in ids_locaux:
             continue
@@ -218,6 +319,8 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
             "url": lien_mandat if lien_mandat else lien_fiche,
             "cp": cp or "",
             "ville": ville or "",
+            "date_concours": date_fr or "",
+            "date_iso": date_iso or "",
             "filtrer_dep": appliquer_filtre_dep,
             "date_ajout": datetime.now().strftime("%d/%m/%Y %H:%M"),
         })
@@ -295,19 +398,25 @@ def main():
         cid = item["id"]
         ancien = anciens_concours.get(cid)
 
-        # Réutiliser le lieu déjà extrait précédemment pour éviter de retélécharger le même PDF
-        if ancien and ancien.get("ville"):
-            item["cp"] = ancien.get("cp", "")
-            item["ville"] = ancien.get("ville", "")
-        elif item["a_mandat"] and (not item["ville"] or not item["cp"]) and pdfs_lus_ce_run < 40:
-            # Lire le mandat PDF pour trouver la ville et le code postal exacts
-            cp_pdf, ville_pdf = lire_lieu_dans_pdf(item["url"])
+        if ancien and ancien.get("ville") and ancien.get("date_concours"):
+            item["cp"] = ancien.get("cp", item["cp"])
+            item["ville"] = ancien.get("ville", item["ville"])
+            item["date_concours"] = ancien.get("date_concours", item["date_concours"])
+            item["date_iso"] = ancien.get("date_iso", item["date_iso"])
+        elif item["a_mandat"] and (not item["ville"] or not item["cp"] or not item["date_concours"]) and pdfs_lus_ce_run < 40:
+            cp_pdf, ville_pdf, date_fr_pdf, date_iso_pdf = analyser_pdf_mandat(item["url"])
             pdfs_lus_ce_run += 1
-            if ville_pdf:
-                item["cp"] = cp_pdf or item["cp"]
+            if ville_pdf and not item["ville"]:
                 item["ville"] = ville_pdf
-                # Enrichir infos pour les filtres et la recherche
-                item["infos"] = f"{item['cp']} {item['ville']} | {item['infos']}"[:300]
+            if cp_pdf and not item["cp"]:
+                item["cp"] = cp_pdf
+            if date_fr_pdf and not item["date_concours"]:
+                item["date_concours"] = date_fr_pdf
+                item["date_iso"] = date_iso_pdf
+
+            if ville_pdf or date_fr_pdf:
+                prefixe_infos = " | ".join(x for x in [item["date_concours"], f"{item['cp']} {item['ville']}".strip()] if x)
+                item["infos"] = f"{prefixe_infos} | {item['infos']}"[:300]
 
         if item.pop("filtrer_dep", True) and not correspond_aux_filtres(f"{item['cp']} {item['ville']} {item['infos']}"):
             continue
@@ -325,17 +434,22 @@ def main():
             lot = nouvelles_alertes_whatsapp[i:i + 5]
             lignes = [f"🎯 *Nouveaux mandats disponibles ({len(lot)})* :\n"]
             for it in lot:
-                lieu_str = f"{it['ville']} ({it['cp'][:2]})" if it.get("ville") and it.get("cp") else it.get("ville", "")
-                prefixe = f"📍 {lieu_str} — " if lieu_str else ""
-                lignes.append(f"• *{it['source']}* : {prefixe}{it['infos']}\n📄 {it['url']}\n")
+                date_str = f"📅 {it['date_concours']} | " if it.get("date_concours") else ""
+                lieu_str = f"📍 {it['ville']} ({it['cp'][:2]}) — " if it.get("ville") and it.get("cp") else (f"📍 {it['ville']} — " if it.get("ville") else "")
+                lignes.append(f"• *{it['source']}* : {date_str}{lieu_str}{it['infos']}\n📄 {it['url']}\n")
             envoyer_whatsapp("\n".join(lignes))
 
-    liste_finale = list(anciens_concours.values())
-    liste_finale.sort(key=lambda x: (not x.get("a_mandat", False), x.get("date_ajout", "")), reverse=False)
+    aujourdhui_iso = datetime.now().strftime("%Y-%m-%d")
+    liste_finale = [
+        c for c in anciens_concours.values()
+        if not c.get("date_iso") or c["date_iso"] >= aujourdhui_iso
+    ]
+
+    liste_finale.sort(key=lambda x: (x.get("date_iso") or "9999-12-31", not x.get("a_mandat", False)))
 
     sauvegarder_json(FICHIER_MEMOIRE, list(mandats_notifies))
     sauvegarder_json(FICHIER_WEB, liste_finale[:1000])
-    print(f"✅ Terminé : {len(liste_finale)} concours enregistrés ({pdfs_lus_ce_run} PDF analysés, {len(nouvelles_alertes_whatsapp)} nouveaux mandats).")
+    print(f"✅ Terminé : {len(liste_finale)} concours à venir enregistrés ({pdfs_lus_ce_run} PDF analysés, {len(nouvelles_alertes_whatsapp)} nouveaux mandats).")
 
 if __name__ == "__main__":
     main()
