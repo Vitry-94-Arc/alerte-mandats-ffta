@@ -3,21 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mandats Tir à l'Arc - Tableau de bord</title>
+  <title>Mandats Tir à l'Arc - Recherche et Filtres</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f9; color: #1e293b; margin: 0; padding: 20px; }
-    .container { max-width: 960px; margin: 0 auto; }
-    header { background: #0f172a; color: white; padding: 20px 24px; border-radius: 12px; margin-bottom: 20px; }
+    .container { max-width: 1020px; margin: 0 auto; }
+    header { background: #0f172a; color: white; padding: 22px 24px; border-radius: 12px; margin-bottom: 20px; }
     header h1 { margin: 0 0 6px 0; font-size: 1.5rem; }
     header p { margin: 0; color: #94a3b8; font-size: 0.9rem; }
-    .filtres { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
-    input, select { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; background: white; }
-    input { flex: 1; min-width: 240px; }
-    .stats { font-size: 0.9rem; color: #475569; margin-bottom: 12px; font-weight: 600; }
+    .filtres { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 768px) { .filtres { grid-template-columns: 1fr; } }
+    input, select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: white; width: 100%; box-sizing: border-box; }
+    .barre-infos { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+    .stats { font-size: 0.9rem; color: #475569; font-weight: 600; }
+    .btn-reset { background: #e2e8f0; color: #334155; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .btn-reset:hover { background: #cbd5e1; }
     .carte { background: white; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.78rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 6px; }
-    .date { color: #64748b; font-size: 0.8rem; margin-left: 8px; }
-    .infos { font-size: 0.95rem; line-height: 1.4; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    .badge { font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .badge-source { background: #e0f2fe; color: #0369a1; }
+    .badge-region { background: #fef3c7; color: #92400e; }
+    .badge-disc { background: #dcfce7; color: #166534; }
+    .date { color: #64748b; font-size: 0.8rem; }
+    .infos { font-size: 0.95rem; line-height: 1.45; }
     .btn { background: #2563eb; color: white; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
     .btn:hover { background: #1d4ed8; }
   </style>
@@ -26,32 +33,120 @@
   <div class="container">
     <header>
       <h1>🎯 Veille Mandats Tir à l'Arc</h1>
-      <p>Mise à jour automatique toutes les 30 minutes (FFTA, Inscript'Arc, KiTirOu & Comités)</p>
+      <p>Recherche multi-sources mise à jour toutes les 30 minutes (FFTA, Inscript'Arc, KiTirOu & Comités)</p>
     </header>
 
     <div class="filtres">
-      <input type="text" id="recherche" placeholder="Filtrer par ville, club, département (ex: 44, Nantes, 18m, 3D)...">
+      <input type="text" id="recherche" placeholder="Ville, club, code postal (ex: Nantes, 44, sélectif)...">
+      
+      <select id="filtreRegion">
+        <option value="">Toutes les régions</option>
+        <option value="Pays de la Loire">Pays de la Loire (44, 49, 53, 72, 85)</option>
+        <option value="Bretagne">Bretagne (22, 29, 35, 56)</option>
+        <option value="Nouvelle-Aquitaine">Nouvelle-Aquitaine (16..87)</option>
+        <option value="Centre-Val de Loire">Centre-Val de Loire (18, 28, 36, 37, 41, 45)</option>
+        <option value="Normandie">Normandie (14, 27, 50, 61, 76)</option>
+        <option value="Île-de-France">Île-de-France (75..95)</option>
+        <option value="Hauts-de-France">Hauts-de-France (02, 59, 60, 62, 80)</option>
+        <option value="Grand Est">Grand Est (08..88)</option>
+        <option value="Bourgogne-Franche-Comté">Bourgogne-Franche-Comté (21..90)</option>
+        <option value="Auvergne-Rhône-Alpes">Auvergne-Rhône-Alpes (01..74)</option>
+        <option value="Occitanie">Occitanie (09..82)</option>
+        <option value="Provence-Alpes-Côte d'Azur">PACA (04, 05, 06, 13, 83, 84)</option>
+        <option value="Corse">Corse (2A, 2B, 20)</option>
+        <option value="Outre-Mer">Outre-Mer (971..976)</option>
+      </select>
+
+      <select id="filtreDiscipline">
+        <option value="">Toutes les disciplines</option>
+        <option value="Tir à 18m">Tir à 18m (Salle)</option>
+        <option value="Extérieur / TAE">Extérieur / TAE (50m-70m)</option>
+        <option value="Tir 3D">Tir 3D</option>
+        <option value="Tir Nature">Tir Nature</option>
+        <option value="Tir en Campagne">Tir en Campagne</option>
+        <option value="Beursault">Beursault</option>
+        <option value="Run Archery">Run Archery</option>
+        <option value="Jeunes / Débutants">Jeunes / Débutants</option>
+      </select>
+
       <select id="filtreSource">
         <option value="">Toutes les sources</option>
       </select>
     </div>
 
-    <div class="stats" id="compteur">Chargement des mandats...</div>
+    <div class="barre-infos">
+      <div class="stats" id="compteur">Chargement des mandats...</div>
+      <button class="btn-reset" onclick="reinitialiserFiltres()">Réinitialiser les filtres</button>
+    </div>
+
     <div id="liste"></div>
   </div>
 
   <script>
     let tousLesMandats = [];
 
+    const DEP_VERS_REGION = {
+      "44":"Pays de la Loire","49":"Pays de la Loire","53":"Pays de la Loire","72":"Pays de la Loire","85":"Pays de la Loire",
+      "22":"Bretagne","29":"Bretagne","35":"Bretagne","56":"Bretagne",
+      "16":"Nouvelle-Aquitaine","17":"Nouvelle-Aquitaine","19":"Nouvelle-Aquitaine","23":"Nouvelle-Aquitaine","24":"Nouvelle-Aquitaine","33":"Nouvelle-Aquitaine","40":"Nouvelle-Aquitaine","47":"Nouvelle-Aquitaine","64":"Nouvelle-Aquitaine","79":"Nouvelle-Aquitaine","86":"Nouvelle-Aquitaine","87":"Nouvelle-Aquitaine",
+      "18":"Centre-Val de Loire","28":"Centre-Val de Loire","36":"Centre-Val de Loire","37":"Centre-Val de Loire","41":"Centre-Val de Loire","45":"Centre-Val de Loire",
+      "14":"Normandie","27":"Normandie","50":"Normandie","61":"Normandie","76":"Normandie",
+      "75":"Île-de-France","77":"Île-de-France","78":"Île-de-France","91":"Île-de-France","92":"Île-de-France","93":"Île-de-France","94":"Île-de-France","95":"Île-de-France",
+      "02":"Hauts-de-France","59":"Hauts-de-France","60":"Hauts-de-France","62":"Hauts-de-France","80":"Hauts-de-France",
+      "08":"Grand Est","10":"Grand Est","51":"Grand Est","52":"Grand Est","54":"Grand Est","55":"Grand Est","57":"Grand Est","67":"Grand Est","68":"Grand Est","88":"Grand Est",
+      "21":"Bourgogne-Franche-Comté","25":"Bourgogne-Franche-Comté","39":"Bourgogne-Franche-Comté","58":"Bourgogne-Franche-Comté","70":"Bourgogne-Franche-Comté","71":"Bourgogne-Franche-Comté","89":"Bourgogne-Franche-Comté","90":"Bourgogne-Franche-Comté",
+      "01":"Auvergne-Rhône-Alpes","03":"Auvergne-Rhône-Alpes","07":"Auvergne-Rhône-Alpes","15":"Auvergne-Rhône-Alpes","26":"Auvergne-Rhône-Alpes","38":"Auvergne-Rhône-Alpes","42":"Auvergne-Rhône-Alpes","43":"Auvergne-Rhône-Alpes","63":"Auvergne-Rhône-Alpes","69":"Auvergne-Rhône-Alpes","73":"Auvergne-Rhône-Alpes","74":"Auvergne-Rhône-Alpes",
+      "09":"Occitanie","11":"Occitanie","12":"Occitanie","30":"Occitanie","31":"Occitanie","32":"Occitanie","34":"Occitanie","46":"Occitanie","48":"Occitanie","65":"Occitanie","66":"Occitanie","81":"Occitanie","82":"Occitanie",
+      "04":"Provence-Alpes-Côte d'Azur","05":"Provence-Alpes-Côte d'Azur","06":"Provence-Alpes-Côte d'Azur","13":"Provence-Alpes-Côte d'Azur","83":"Provence-Alpes-Côte d'Azur","84":"Provence-Alpes-Côte d'Azur",
+      "20":"Corse","2A":"Corse","2B":"Corse",
+      "97":"Outre-Mer"
+    };
+
+    function detecterRegion(item) {
+      const texte = `${item.source} ${item.infos}`;
+      for (const region of new Set(Object.values(DEP_VERS_REGION))) {
+        if (texte.toLowerCase().includes(region.toLowerCase())) return region;
+      }
+      if (/paca/i.test(texte)) return "Provence-Alpes-Côte d'Azur";
+      if (/idf|île-de-france|ile-de-france/i.test(texte)) return "Île-de-France";
+
+      // Recherche code postal (ex: 44310) ou département entre parenthèses (44) ou CD 44
+      const matchCP = texte.match(/\b(\d{2})\d{3}\b/);
+      if (matchCP && DEP_VERS_REGION[matchCP[1]]) return DEP_VERS_REGION[matchCP[1]];
+
+      const matchDep = texte.match(/(?:\(|CD\s*|dep\s*)(\d{2}|2A|2B)\b/i);
+      if (matchDep && DEP_VERS_REGION[matchDep[1].toUpperCase()]) return DEP_VERS_REGION[matchDep[1].toUpperCase()];
+
+      return "Autre / Non précisée";
+    }
+
+    function detecterDiscipline(item) {
+      const t = `${item.infos} ${item.url}`.toLowerCase();
+      if (/18\s*m|salle|2x18/i.test(t)) return "Tir à 18m";
+      if (/3d/i.test(t)) return "Tir 3D";
+      if (/nature/i.test(t)) return "Tir Nature";
+      if (/campagne/i.test(t)) return "Tir en Campagne";
+      if (/beursault/i.test(t)) return "Beursault";
+      if (/run\s*archery/i.test(t)) return "Run Archery";
+      if (/jeune|débutant|debutant|poussin/i.test(t)) return "Jeunes / Débutants";
+      if (/tae|ext[ée]rieur|fita|50\s*m|70\s*m|federal|f[ée]d[ée]ral/i.test(t)) return "Extérieur / TAE";
+      return "Autre discipline";
+    }
+
     async function chargerMandats() {
       try {
         const rep = await fetch('mandats.json?v=' + Date.now());
         if (!rep.ok) throw new Error();
-        tousLesMandats = await rep.json();
+        const bruts = await rep.json();
+        tousLesMandats = bruts.map(m => ({
+          ...m,
+          region: detecterRegion(m),
+          discipline: detecterDiscipline(m)
+        }));
         remplirSources();
         afficher();
       } catch (e) {
-        document.getElementById('compteur').textContent = "Aucun mandat enregistré pour le moment. Lancez le workflow dans l'onglet Actions.";
+        document.getElementById('compteur').textContent = "Aucun mandat chargé. Lancez le workflow dans l'onglet Actions de GitHub.";
       }
     }
 
@@ -66,30 +161,12 @@
       });
     }
 
-    function afficher() {
-      const texte = document.getElementById('recherche').value.toLowerCase();
-      const source = document.getElementById('filtreSource').value;
-      const filtres = tousLesMandats.filter(m =>
-        (!source || m.source === source) &&
-        (!texte || m.infos.toLowerCase().includes(texte) || m.source.toLowerCase().includes(texte))
-      );
-
-      document.getElementById('compteur').textContent = `${filtres.length} mandat(s) affiché(s)`;
-      const conteneur = document.getElementById('liste');
-      conteneur.innerHTML = filtres.map(m => `
-        <div class="carte">
-          <div>
-            <div><span class="badge">${m.source}</span><span class="date">Détecté le ${m.date_ajout || ''}</span></div>
-            <div class="infos">${m.infos}</div>
-          </div>
-          <a class="btn" href="${m.url}" target="_blank" rel="noopener">📄 Voir le mandat</a>
-        </div>
-      `).join('');
+    function reinitialiserFiltres() {
+      document.getElementById('recherche').value = '';
+      document.getElementById('filtreRegion').value = '';
+      document.getElementById('filtreDiscipline').value = '';
+      document.getElementById('filtreSource').value = '';
+      afficher();
     }
 
-    document.getElementById('recherche').addEventListener('input', afficher);
-    document.getElementById('filtreSource').addEventListener('change', afficher);
-    chargerMandats();
-  </script>
-</body>
-</html>
+    function afficher() {
