@@ -2,6 +2,7 @@ from difflib import SequenceMatcher
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import unicodedata
@@ -18,6 +19,11 @@ from pypdf import PdfReader
 DEPARTEMENTS = []  # Laisser vide [] pour toute la France, ou ex: ["44", "85", "49"]
 DISCIPLINES_VOULUES = []  # Laisser vide [] pour toutes, ou ex: ["18m", "3D", "Nature"]
 MAX_ALERTES_DETAILLEES_WHATSAPP = 25
+
+VITRY_LAT = 48.7872
+VITRY_LON = 2.3900
+FICHIER_GEOCACHE = "geocache_vitry.json"
+MAX_APPELS_GEOCODAGE_PAR_RUN = 60
 
 # ==========================================
 # 2. LISTE DES SITES DE COMITÉS RÉGIONAUX (CR) & DÉPARTEMENTAUX (CD)
@@ -131,6 +137,70 @@ def sauvegarder_json(chemin, donnees):
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(donnees, f, indent=2, ensure_ascii=False)
     os.replace(tmp, chemin)
+
+
+def charger_geocache():
+    if os.path.exists(FICHIER_GEOCACHE):
+        with open(FICHIER_GEOCACHE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            if isinstance(data, dict):
+                return data
+    return {}
+
+
+def sauvegarder_geocache(cache):
+    tmp = f"{FICHIER_GEOCACHE}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(cache, f, indent=2, ensure_ascii=False, sort_keys=True)
+    os.replace(tmp, FICHIER_GEOCACHE)
+
+
+def distance_haversine_km(lat1, lon1, lat2, lon2):
+    rayon_terre_km = 6371.0
+    phi1, phi2 = math.radians(lat1), math.radians(lat2)
+    dphi = math.radians(lat2 - lat1)
+    dlambda = math.radians(lon2 - lon1)
+    a = math.sin(dphi / 2) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda / 2) ** 2
+    return round(2 * rayon_terre_km * math.atan2(math.sqrt(a), math.sqrt(1 - a)), 1)
+
+
+def enrichir_distance_vitry(item, geocache, appels_restants):
+    if isinstance(item.get("distance_vitry_km"), (int, float)):
+        return appels_restants
+
+    cp = (item.get("cp") or "").strip()
+    ville = (item.get("ville") or "").strip()
+    cle = f"{cp}|{ville.lower()}"
+
+    if cle in geocache:
+        coords = geocache[cle]
+        if coords:
+            item["distance_vitry_km"] = distance_haversine_km(VITRY_LAT, VITRY_LON, coords[0], coords[1])
+        return appels_restants
+
+    if appels_restants <= 0 or (not ville and not cp):
+        return appels_restants
+
+    query = f"{ville} {cp}".strip() if ville else cp
+    try:
+        resp = requests.get(
+            "https://api-adresse.data.gouv.fr/search/",
+            params={"q": query, "postcode": cp if len(cp) == 5 else None, "limit": 1},
+            headers=HEADERS,
+            timeout=6,
+        )
+        resp.raise_for_status()
+        features = resp.json().get("features") or []
+        if features:
+            lon, lat = features[0]["geometry"]["coordinates"]
+            geocache[cle] = [lat, lon]
+            item["distance_vitry_km"] = distance_haversine_km(VITRY_LAT, VITRY_LON, lat, lon)
+        else:
+            geocache[cle] = None
+    except Exception:
+        pass
+
+    return appels_restants - 1
 
 
 def normaliser_url(url):
@@ -262,7 +332,7 @@ def extraire_lieu_depuis_texte(texte):
             ville = ville[0].upper() + ville[1:]
             return cp, ville
 
-    m_par = re.search(r"\b([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\-\s]{2,30})\s*\(((?:0[1-9]\vert{}[1-8]\d\vert{}9[0-5]\vert{}2A\vert{}2B))\)", propre)
+    m_par = re.search(r"\b([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\-\s]{2,30})\s*\(((?:0[1-9]|[1-8]\d|9[0-5]|2A|2B))\)", propre)
     if m_par:
         ville = m_par.group(1).strip(" -'").title()
         dep = m_par.group(2).upper()
@@ -302,7 +372,7 @@ def correspond_aux_filtres(texte):
     if DISCIPLINES_VOULUES and not any(d.lower() in texte_min for d in DISCIPLINES_VOULUES):
         return False
     if DEPARTEMENTS:
-        if not any(re.search(rf"(?:\b|\(){dep}(?:\d{{3}}\vert{}\b\vert{}\))", texte) for dep in DEPARTEMENTS):
+        if not any(re.search(rf"(?:\b|\(){dep}(?:\d{{3}}|\b|\))", texte) for dep in DEPARTEMENTS):
             return False
     return True
 
@@ -326,7 +396,7 @@ def est_en_france(item):
         return False
 
     if DEPARTEMENTS and any(d.upper() in DEPARTEMENTS_FR for d in DEPARTEMENTS):
-        if any(re.search(rf"(?:\b|\(){re.escape(d.lower())}(?:\d{{3}}\vert{}\b\vert{}\))", texte) for d in DEPARTEMENTS):
+        if any(re.search(rf"(?:\b|\(){re.escape(d.lower())}(?:\d{{3}}|\b|\))", texte) for d in DEPARTEMENTS):
             return True
 
     source = (item.get("source") or "").lower()
@@ -384,8 +454,8 @@ def fusionner_deux_concours(principal, secondaire):
     base, autre = (principal, secondaire) if score_p >= score_s else (secondaire, principal)
 
     fusion = dict(base)
-    for champ in ("cp", "ville", "date_concours", "date_iso"):
-        if not fusion.get(champ) and autre.get(champ):
+    for champ in ("cp", "ville", "date_concours", "date_iso", "distance_vitry_km"):
+        if not fusion.get(champ) and autre.get(champ) is not None:
             fusion[champ] = autre[champ]
 
     if autre.get("a_mandat") and not fusion.get("a_mandat"):
@@ -538,6 +608,8 @@ def scraper_urls_avec_navigateur(liste_pages):
 def main():
     mandats_notifies = set(charger_json(FICHIER_MEMOIRE))
     anciens_concours = {c.get("id", c.get("url")): c for c in charger_json(FICHIER_WEB)}
+    geocache = charger_geocache()
+    appels_geo_restants = MAX_APPELS_GEOCODAGE_PAR_RUN
     tous_les_resultats = []
 
     pages_dynamiques = []
@@ -583,4 +655,6 @@ def main():
         if ancien and ancien.get("ville") and ancien.get("date_concours"):
             item["cp"] = ancien.get("cp", item["cp"])
             item["ville"] = ancien.get("ville", item["ville"])
-            item["date_concours"] = ancien.get
+            item["date_concours"] = ancien.get("date_concours", item["date_concours"])
+            item["date_iso"] = ancien.get("date_iso", item["date_iso"])
+            if isinstance(ancien.get("distance_vit
