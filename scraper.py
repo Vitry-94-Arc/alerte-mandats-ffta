@@ -1,8 +1,10 @@
+from difflib import SequenceMatcher
 import hashlib
 import io
 import json
 import os
 import re
+import unicodedata
 from datetime import datetime
 from urllib.parse import quote, urljoin, urlparse
 import requests
@@ -23,6 +25,7 @@ MAX_ALERTES_DETAILLEES_WHATSAPP = 25
 SITES_COMITES = [
     {"nom": "CR Bretagne", "url": "https://tiralarcbretagne.fr/?page_id=103"},
     {"nom": "CR Île-de-France", "url": "https://tiralarcidf.com/pages/vs_concours.php"},
+    {"nom": "CR Île-de-France (Accueil)", "url": "https://tiralarcidf.com/"},
     {"nom": "CR Auvergne-Rhône-Alpes", "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/"},
     {"nom": "CR Hauts-de-France", "url": "https://www.arc-hauts-de-france.com/competitions/"},
     {"nom": "CR Grand Est", "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/"},
@@ -83,6 +86,7 @@ MOIS_VERS_NUM = {
 }
 
 PAYS_ET_ZONES_HORS_FRANCE = {
+    "singapour", "singapore", "sg",
     "belgique", "belgium", "bruxelles", "wallonie", "flandre", "namur", "liège", "liege", "hainaut",
     "suisse", "switzerland", "genève", "geneve", "lausanne", "zurich", "berne", "valais", "fribourg", "vaud",
     "luxembourg", "espagne", "spain", "madrid", "barcelone", "italie", "italy", "rome", "milan",
@@ -94,6 +98,23 @@ PAYS_ET_ZONES_HORS_FRANCE = {
 DEPARTEMENTS_FR = {
     f"{i:02d}" for i in range(1, 96)
 } | {"2A", "2B", "971", "972", "973", "974", "975", "976", "986", "987", "988"}
+
+MOTS_VIDE_CONCOURS = {
+    "concours", "mandat", "tir", "arc", "archers", "compagnie", "club", "tournoi",
+    "championnat", "regional", "departemental", "selectif", "qualificatif", "officiel",
+    "salle", "exterieur", "du", "de", "des", "la", "le", "les", "au", "aux", "en", "et"
+}
+
+DISCIPLINES_CANONIQUES = [
+    ("18m", r"\b(?:2\s*x\s*)?18\s*m\b"),
+    ("25m", r"\b25\s*m\b"),
+    ("3d", r"\b3\s*d\b"),
+    ("nature", r"\bnature\b"),
+    ("campagne", r"\bcampagne\b"),
+    ("beursault", r"\bbeursault\b"),
+    ("tae", r"\btae\b|\bfita\b|\bwa\b"),
+    ("federal", r"\bf[ée]d[ée]ral\b"),
+]
 
 
 def charger_json(chemin):
@@ -241,7 +262,7 @@ def extraire_lieu_depuis_texte(texte):
             ville = ville[0].upper() + ville[1:]
             return cp, ville
 
-    m_par = re.search(r"\b([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\-\s]{2,30})\s*\(((?:0[1-9]|[1-8]\d|9[0-5]|2A|2B))\)", propre)
+    m_par = re.search(r"\b([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\-\s]{2,30})\s*\(((?:0[1-9]\vert{}[1-8]\d\vert{}9[0-5]\vert{}2A\vert{}2B))\)", propre)
     if m_par:
         ville = m_par.group(1).strip(" -'").title()
         dep = m_par.group(2).upper()
@@ -281,7 +302,7 @@ def correspond_aux_filtres(texte):
     if DISCIPLINES_VOULUES and not any(d.lower() in texte_min for d in DISCIPLINES_VOULUES):
         return False
     if DEPARTEMENTS:
-        if not any(re.search(rf"(?:\b|\(){dep}(?:\d{{3}}|\b|\))", texte) for dep in DEPARTEMENTS):
+        if not any(re.search(rf"(?:\b|\(){dep}(?:\d{{3}}\vert{}\b\vert{}\))", texte) for dep in DEPARTEMENTS):
             return False
     return True
 
@@ -293,7 +314,7 @@ def est_en_france(item):
         return False
 
     url_host = urlparse(item.get("url", "")).netloc.lower()
-    if re.search(r"\.(be|ch|lu|de|it|es|uk|ca|nl|pt|at|pl)$", url_host):
+    if re.search(r"\.(sg|be|ch|lu|de|it|es|uk|ca|nl|pt|at|pl)$", url_host):
         return False
 
     cp = (item.get("cp") or "").strip().upper()
@@ -301,12 +322,107 @@ def est_en_france(item):
     if dep_cp in DEPARTEMENTS_FR:
         return True
 
+    if re.search(r"\b(world archery|coupe du monde|world cup|international)\b", texte):
+        return False
+
     if DEPARTEMENTS and any(d.upper() in DEPARTEMENTS_FR for d in DEPARTEMENTS):
-        if any(re.search(rf"(?:\b|\(){re.escape(d.lower())}(?:\d{{3}}|\b|\))", texte) for d in DEPARTEMENTS):
+        if any(re.search(rf"(?:\b|\(){re.escape(d.lower())}(?:\d{{3}}\vert{}\b\vert{}\))", texte) for d in DEPARTEMENTS):
             return True
 
     source = (item.get("source") or "").lower()
     return source.startswith(("ffta", "cr ", "cd "))
+
+
+def normaliser_texte_comparaison(texte):
+    if not texte:
+        return ""
+    s = unicodedata.normalize("NFD", texte.lower())
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+    s = re.sub(r"https?://\S+", " ", s)
+    s = re.sub(r"[^a-z0-9\s]", " ", s)
+    tokens = [t for t in s.split() if len(t) > 1 and t not in MOTS_VIDE_CONCOURS]
+    return " ".join(tokens)
+
+
+def extraire_discipline_canonique(item):
+    texte = f"{item.get('infos', '')} {item.get('url', '')}".lower()
+    trouvees = [nom for nom, motif in DISCIPLINES_CANONIQUES if re.search(motif, texte)]
+    return ",".join(sorted(set(trouvees)))
+
+
+def score_similarite_concours(a, b):
+    sig_a = normaliser_texte_comparaison(f"{a.get('ville', '')} {a.get('cp', '')} {(a.get('infos', '')[:140])}")
+    sig_b = normaliser_texte_comparaison(f"{b.get('ville', '')} {b.get('cp', '')} {(b.get('infos', '')[:140])}")
+    if not sig_a or not sig_b:
+        return 0.0
+
+    ratio = SequenceMatcher(None, sig_a, sig_b).ratio()
+    set_a, set_b = set(sig_a.split()), set(sig_b.split())
+    jaccard = len(set_a & set_b) / len(set_a | set_b) if (set_a | set_b) else 0.0
+    return max(ratio, jaccard)
+
+
+def sont_concours_similaires(a, b):
+    date_a, date_b = (a.get("date_iso") or ""), (b.get("date_iso") or "")
+    if date_a and date_b and date_a != date_b:
+        return False
+
+    disc_a, disc_b = extraire_discipline_canonique(a), extraire_discipline_canonique(b)
+    if disc_a and disc_b and not (set(disc_a.split(",")) & set(disc_b.split(","))):
+        return False
+
+    meme_lieu = bool(a.get("cp") and a.get("cp") == b.get("cp")) or bool(
+        a.get("ville") and normaliser_texte_comparaison(a["ville"]) == normaliser_texte_comparaison(b.get("ville", ""))
+    )
+    seuil = 0.55 if (date_a and date_b and disc_a and disc_b and meme_lieu) else 0.72
+    return score_similarite_concours(a, b) >= seuil
+
+
+def fusionner_deux_concours(principal, secondaire):
+    score_p = int(bool(principal.get("a_mandat"))) * 10 + len(principal.get("infos", ""))
+    score_s = int(bool(secondaire.get("a_mandat"))) * 10 + len(secondaire.get("infos", ""))
+    base, autre = (principal, secondaire) if score_p >= score_s else (secondaire, principal)
+
+    fusion = dict(base)
+    for champ in ("cp", "ville", "date_concours", "date_iso"):
+        if not fusion.get(champ) and autre.get(champ):
+            fusion[champ] = autre[champ]
+
+    if autre.get("a_mandat") and not fusion.get("a_mandat"):
+        fusion["a_mandat"] = True
+        fusion["url"] = autre.get("url") or fusion.get("url")
+    elif not fusion.get("url", "").lower().endswith(".pdf") and autre.get("url", "").lower().endswith(".pdf"):
+        fusion["url"] = autre["url"]
+
+    for cand in (principal.get("date_ajout"), secondaire.get("date_ajout")):
+        try:
+            dt_c = datetime.strptime(cand, "%d/%m/%Y %H:%M")
+            dt_f = datetime.strptime(fusion["date_ajout"], "%d/%m/%Y %H:%M")
+            if dt_c < dt_f:
+                fusion["date_ajout"] = cand
+        except Exception:
+            pass
+
+    sources = []
+    for src in (principal.get("sources") or [principal.get("source")], secondaire.get("sources") or [secondaire.get("source")]):
+        for s in (src if isinstance(src, list) else [src]):
+            if s and s not in sources:
+                sources.append(s)
+    if sources:
+        fusion["sources"] = sources
+
+    return fusion
+
+
+def fusionner_concours_similaires(concours_dict):
+    fusionnes = []
+    for item in concours_dict.values():
+        idx_match = next((i for i, exist in enumerate(fusionnes) if sont_concours_similaires(exist, item)), None)
+        if idx_match is None:
+            fusionnes.append(dict(item))
+        else:
+            fusionnes[idx_match] = fusionner_deux_concours(fusionnes[idx_match], item)
+    return {c["id"]: c for c in fusionnes}
 
 
 def generer_id_stable(source, date_iso, cp, ville, url, infos):
@@ -432,6 +548,7 @@ def main():
         pages_dynamiques.append({"nom": f"FFTA Officiel (p.{num_page + 1})", "url": url_ffta, "filtrer_dep": False})
 
     pages_dynamiques.extend([
+        {"nom": "CR Île-de-France", "url": "https://tiralarcidf.com/pages/vs_concours.php", "filtrer_dep": True},
         {"nom": "Inscript'Arc", "url": "https://www.inscriptarc.fr/competitions", "filtrer_dep": True},
         {"nom": "KiTirOu", "url": "https://kitirou.com/calendrier-ffta", "filtrer_dep": True},
         {"nom": "CR Auvergne-Rhône-Alpes", "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/", "filtrer_dep": True},
@@ -466,65 +583,4 @@ def main():
         if ancien and ancien.get("ville") and ancien.get("date_concours"):
             item["cp"] = ancien.get("cp", item["cp"])
             item["ville"] = ancien.get("ville", item["ville"])
-            item["date_concours"] = ancien.get("date_concours", item["date_concours"])
-            item["date_iso"] = ancien.get("date_iso", item["date_iso"])
-        elif item["a_mandat"] and (not item["ville"] or not item["cp"] or not item["date_concours"]) and pdfs_lus_ce_run < 40:
-            cp_pdf, ville_pdf, date_fr_pdf, date_iso_pdf = analyser_pdf_mandat(item["url"])
-            pdfs_lus_ce_run += 1
-            if ville_pdf and not item["ville"]:
-                item["ville"] = ville_pdf
-            if cp_pdf and not item["cp"]:
-                item["cp"] = cp_pdf
-            if date_fr_pdf and not item["date_concours"]:
-                item["date_concours"] = date_fr_pdf
-                item["date_iso"] = date_iso_pdf
-
-            if ville_pdf or date_fr_pdf:
-                prefixe_infos = " | ".join(x for x in [item["date_concours"], f"{item['cp']} {item['ville']}".strip()] if x)
-                item["infos"] = f"{prefixe_infos} | {item['infos']}"[:300]
-
-        if not est_en_france(item):
-            continue
-
-        if item.pop("filtrer_dep", True) and not correspond_aux_filtres(f"{item['cp']} {item['ville']} {item['infos']}"):
-            continue
-
-        if ancien:
-            item["date_ajout"] = ancien.get("date_ajout", item["date_ajout"])
-        anciens_concours[cid] = item
-
-        cle_notif = f"{cid}|{normaliser_url(item['url'])}"
-        est_futur = not item.get("date_iso") or item["date_iso"] >= aujourdhui_iso
-        if item["a_mandat"] and est_futur and cle_notif not in mandats_notifies:
-            mandats_notifies.add(cle_notif)
-            nouvelles_alertes_whatsapp.append(item)
-
-    if nouvelles_alertes_whatsapp:
-        if len(nouvelles_alertes_whatsapp) > MAX_ALERTES_DETAILLEES_WHATSAPP:
-            envoyer_whatsapp(
-                f"🎯 *{len(nouvelles_alertes_whatsapp)} nouveaux mandats détectés* (résumé activé pour éviter le spam). Consulte le listing : https://vitry-94-arc.github.io/alerte-mandats-ffta/"
-            )
-        else:
-            for i in range(0, len(nouvelles_alertes_whatsapp), 5):
-                lot = nouvelles_alertes_whatsapp[i:i + 5]
-                lignes = [f"🎯 *Nouveaux mandats disponibles ({len(lot)})* :\n"]
-                for it in lot:
-                    date_str = f"📅 {it['date_concours']} | " if it.get("date_concours") else ""
-                    lieu_str = f"📍 {it['ville']} ({it['cp'][:2]}) — " if it.get("ville") and it.get("cp") else (f"📍 {it['ville']} — " if it.get("ville") else "")
-                    lignes.append(f"• *{it['source']}* : {date_str}{lieu_str}{it['infos']}\n📄 {it['url']}\n")
-                envoyer_whatsapp("\n".join(lignes))
-
-    liste_finale = [
-        c for c in anciens_concours.values()
-        if est_en_france(c) and (not c.get("date_iso") or c["date_iso"] >= aujourdhui_iso)
-    ]
-
-    liste_finale.sort(key=lambda x: (x.get("date_iso") or "9999-12-31", not x.get("a_mandat", False), x.get("id", "")))
-
-    sauvegarder_json(FICHIER_MEMOIRE, sorted(mandats_notifies))
-    sauvegarder_json(FICHIER_WEB, liste_finale[:1000])
-    print(f"✅ Terminé : {len(liste_finale)} concours en France à venir enregistrés ({pdfs_lus_ce_run} PDF analysés, {len(nouvelles_alertes_whatsapp)} nouveaux mandats).")
-
-
-if __name__ == "__main__":
-    main()
+            item["date_concours"] = ancien.get
