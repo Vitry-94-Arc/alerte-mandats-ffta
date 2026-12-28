@@ -25,7 +25,8 @@ jobs:
 
       - name: Exécuter fetch_ffta.py
         env:
-          FFTA_MAX_PAGES: "100"
+          PYTHONUNBUFFERED: "1"
+          FFTA_MAX_PAGES: "40"
         run: python fetch_ffta.py
 
       - name: Enregistrer mandats-ffta.json si modifié
