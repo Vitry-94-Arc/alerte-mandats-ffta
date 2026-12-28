@@ -1,5 +1,87 @@
 [
   {
+    "id": "49804ce76b4cfebfbf2d575857ce778c",
+    "source": "CD 35 (Ille-et-Vilaine)",
+    "infos": "CD 35 Tir à 18m par Équipe et Doubles Mixtes | Préinscription voir dans le menu | 16 & 17 janvier 2027 | MANDAT | QUOTAS",
+    "a_mandat": true,
+    "url": "https://cd35tiralarc.com/media/uploaded/sites/18264/kcupload/files/Saison%2026-27/1-Mandats/1-Salle/CD35%20Mandat%202027_tir18m_Equipe_Tinteniac.pdf",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "id": "ebec669f5e99490a72302f895652a217",
+    "source": "CD 35 (Ille-et-Vilaine)",
+    "infos": "Championnat Départemental Individuel et Para tir à l'arc du 20 au 24 janvier 2027 | modification des dates | voir le document | ici",
+    "a_mandat": true,
+    "url": "https://cd35tiralarc.com/media/uploaded/sites/18264/kcupload/files/Saison%2026-27/Championnat%20d%C3%A9partemental%20individuel%202027-v2.pdf",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "id": "100deed1753498b28ad9db5e5a613c4e",
+    "source": "CD 94 (Val-de-Marne)",
+    "infos": "Mandat Championnat Départemental Salle à18m | 5 décembre 2026 | / | Le Comité Départemental de Tir à l’Arc du Val de Marne & L’US Villejuif ont le plaisir de vous inviter au CHAMPIONNAT DEPARTEMENTAL SALLE à 18m qualificatif pour le championnat... | Lire+",
+    "a_mandat": true,
+    "url": "https://arc-cd94.fr/championnat-departemental-tir-a-18m/",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "id": "56b590228f09319fb7497c985dc29b85",
+    "source": "CD 94 (Val-de-Marne)",
+    "infos": "Mandat Salle 2 x 18 m de Chevilly Larue | 9 novembre 2026 | / | La Compagnie d’Arc Elan de Chevilly-Larue A le plaisir de vous inviter à participer à son Concours Salle 2 x 18 m et Para Tir à l’Arc. Concours sélectifs aux... | Lire+",
+    "a_mandat": true,
+    "url": "https://arc-cd94.fr/mandat-chevilly-larue/",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "id": "ef7dfa78c299c59588856eada121a8e2",
+    "source": "CD 94 (Val-de-Marne)",
+    "infos": "Mandat du concours de Vincennes | 20 septembre 2026 | / | La 1ère Compagnie d’arc de Vincennes vous invitent à participer au Concour 2x18m le Samedi 31 Octobre et Dimanche 1 Novembre 2026 ,Sélectif au Championnat de FranceLIEU DU CONCOURS :... | Lire+",
+    "a_mandat": true,
+    "url": "https://arc-cd94.fr/mandat-du-concours-de-vincennes/",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "source": "CD 94 (Val-de-Marne)",
+    "url": "https://arc-cd94.fr/mandat-du-concours-de-vincennes/",
+    "infos": "Mandat du concours de Vincennes | 20 septembre 2026 | / | La 1ère Compagnie d’arc de Vincennes vous invitent à participer au Concour 2x18m le Samedi 31 Octobre et Dimanche 1 Novembre 2026 ,Sélectif au Championnat de FranceLIEU DU CONCOURS :",
+    "date_ajout": "28/12/2026 13:33"
+  },
+  {
+    "source": "CD 94 (Val-de-Marne)",
+    "url": "https://arc-cd94.fr/mandat-chevilly-larue/",
+    "infos": "Mandat Salle 2 x 18 m de Chevilly Larue | 9 novembre 2026 | / | La Compagnie d’Arc Elan de Chevilly-Larue A le plaisir de vous inviter à participer à son Concours Salle 2 x 18 m et Para Tir à l’Arc. Concours sélectifs aux... | Lire+",
+    "date_ajout": "28/12/2026 13:33"
+  },
+  {
+    "source": "CD 83 (Var)",
+    "url": "https://cdar83.fr/en-savoir-plus/mandats-168723",
+    "infos": "Mandats | Résultats",
+    "date_ajout": "28/12/2026 13:33"
+  },
+  {
+    "source": "CD 35 (Ille-et-Vilaine)",
+    "url": "https://cd35tiralarc.com/media/uploaded/sites/18264/kcupload/files/Saison%2026-27/1-Mandats/1-Salle/CD35%20Quotas%202027_tir18m_Equipe_Tinteniac.pdf",
+    "infos": "CD 35 Tir à 18m par Équipe et Doubles Mixtes | Préinscription voir dans le menu | 16 & 17 janvier 2027 | MANDAT | QUOTAS",
+    "date_ajout": "28/12/2026 13:33"
+  },
+  {
+    "source": "CD 35 (Ille-et-Vilaine)",
+    "url": "https://cd35tiralarc.com/media/uploaded/sites/18264/kcupload/files/Saison%2026-27/1-Mandats/1-Salle/CD35%20Mandat%202027_tir18m_Equipe_Tinteniac.pdf",
+    "infos": "CD 35 Tir à 18m par Équipe et Doubles Mixtes | Préinscription voir dans le menu | 16 & 17 janvier 2027 | MANDAT | QUOTAS",
+    "date_ajout": "28/12/2026 13:33"
+  },
+  {
+    "source": "FFTA Officiel",
+    "url": "https://ffta.fr/vie-sportive/sante-et-tir-larc-en-competition/les-recommandations-medicales",
+    "infos": "Les recommandations médicales",
+    "date_ajout": "28/12/2026 13:33"
+  },
+  {
+    "source": "FFTA Officiel",
+    "url": "https://www.ffta.fr/vie-sportive/sante-et-tir-larc-en-competition/les-recommandations-medicales",
+    "infos": "Les recommandations médicales",
+    "date_ajout": "28/12/2026 13:37"
+  },
+  {
     "source": "Inscript'Arc",
     "url": "https://longueval-tae.inscriptarc.fr/",
     "infos": "Organisé par : Compagnie D'arc De Longueval | (Affiliation FFTA n°0702060) | du 12/06/2027 au 13/06/2027 | Mandat | Inscription | Archers Inscrits",
@@ -450,45 +532,195 @@
     "date_ajout": "28/12/2026 13:38"
   },
   {
+    "id": "58b9821e5aa9a9796b9f0da8a752312f",
     "source": "FFTA Officiel",
-    "url": "https://www.ffta.fr/vie-sportive/sante-et-tir-larc-en-competition/les-recommandations-medicales",
-    "infos": "Les recommandations médicales",
-    "date_ajout": "28/12/2026 13:37"
+    "infos": "16/12/2026 | Sélection Euro 18m 2027 - Le classement provisoire | À l'issue du premier week-end de sélection pour les championnats d'Eu",
+    "a_mandat": false,
+    "url": "https://ffta.fr/index.php/actualites/selection-euro-18m-2027-le-classement-provisoire",
+    "date_ajout": "28/12/2026 13:45"
   },
   {
-    "source": "CD 94 (Val-de-Marne)",
-    "url": "https://arc-cd94.fr/mandat-du-concours-de-vincennes/",
-    "infos": "Mandat du concours de Vincennes | 20 septembre 2026 | / | La 1ère Compagnie d’arc de Vincennes vous invitent à participer au Concour 2x18m le Samedi 31 Octobre et Dimanche 1 Novembre 2026 ,Sélectif au Championnat de FranceLIEU DU CONCOURS :",
-    "date_ajout": "28/12/2026 13:33"
+    "id": "902a537e15eaf19de43de5bf881a57ea",
+    "source": "FFTA Officiel",
+    "infos": "Vie Fédérale | 16/12/2026 | Para-tir à l’arc : la FFTA renforce son réseau territorial avec le lancement du dispositif « Clubs Référents Para-tir à l’arc » | Afin de poursuivre le développement du Para-tir à l’arc et de renforcer l’acc",
+    "a_mandat": false,
+    "url": "https://ffta.fr/index.php/actualites/para-tir-larc-la-ffta-renforce-son-reseau-territorial-avec-le-lancement-du-dispositif-0",
+    "date_ajout": "28/12/2026 13:45"
   },
   {
-    "source": "CD 94 (Val-de-Marne)",
-    "url": "https://arc-cd94.fr/mandat-chevilly-larue/",
-    "infos": "Mandat Salle 2 x 18 m de Chevilly Larue | 9 novembre 2026 | / | La Compagnie d’Arc Elan de Chevilly-Larue A le plaisir de vous inviter à participer à son Concours Salle 2 x 18 m et Para Tir à l’Arc. Concours sélectifs aux... | Lire+",
-    "date_ajout": "28/12/2026 13:33"
+    "id": "b8e9bb936f944aae4454a628709751e1",
+    "source": "FFTA Officiel",
+    "infos": "Tir sur cibles | 16/12/2026 | Maël Lamouret, élu archer de l'année 2026 | Au terme des votes du public, le jeune Maël Lamouret a été élu archer de l'an",
+    "a_mandat": false,
+    "url": "https://ffta.fr/index.php/actualites/mael-lamouret-elu-archer-de-lannee-2026",
+    "date_ajout": "28/12/2026 13:45"
   },
   {
+    "id": "40027cae285d3dec21302d78b7927b07",
+    "source": "FFTA Officiel",
+    "infos": "14/10/2026 | Labels et certifications 2027-2028 : la campagne est ouverte !",
+    "a_mandat": false,
+    "url": "https://ffta.fr/actualites/labels-et-certifications-2027-2028-la-campagne-est-ouverte",
+    "date_ajout": "28/12/2026 13:45"
+  },
+  {
+    "id": "2328f4ad8ce85b6bf81e585cac2cc4ff",
+    "source": "FFTA Officiel",
+    "infos": "10/09/2026 | Derniers jours pour s'inscrire au Championnat de France Tir Beursault",
+    "a_mandat": false,
+    "url": "https://ffta.fr/actualites/derniers-jours-pour-sinscrire-au-championnat-de-france-tir-beursault",
+    "date_ajout": "28/12/2026 13:45"
+  },
+  {
+    "id": "8e2116363b8334ee25a5b7106816d4ff",
+    "source": "FFTA Officiel",
+    "infos": "Du 08 au 10 janvier 2027 | IWS 500 - RUSHMORE RUMBLE à INDIANAPOLIS - USA | Tir à 18m | Individuel | Fédération Française de Tir à l'Arc | Mail | Site | Détail",
+    "a_mandat": false,
+    "url": "https://ffta.fr/epreuve/28340",
+    "date_ajout": "28/12/2026 13:45"
+  },
+  {
+    "id": "a61eba1eaf62ca0f275c191eed14fad7",
+    "source": "FFTA Officiel",
+    "infos": "Du 15 au 17 janvier 2027 | IWS - OCCITANIE NÎMES ARCHERY à NÎMES - FRANCE | Tir à 18m | Individuel | ARC CLUB DE NIMES | Mail | Site | Détail",
+    "a_mandat": false,
+    "url": "https://ffta.fr/epreuve/27691",
+    "date_ajout": "28/12/2026 13:45"
+  },
+  {
+    "id": "e75de43b2d596e036e30db35b0328b5f",
+    "source": "FFTA Officiel",
+    "infos": "Du 12 au 14 février 2027 | IWS - MERIDA 500 à MERIDA - MEXIQUE | Tir à 18m | Individuel | Fédération Française de Tir à l'Arc | Mail | Site | Détail",
+    "a_mandat": false,
+    "url": "https://ffta.fr/epreuve/27700",
+    "date_ajout": "28/12/2026 13:45"
+  },
+  {
+    "id": "7f9119e0fce705bd06552d359476aef0",
+    "source": "FFTA Officiel",
+    "infos": "Du 22 au 27 février 2027 | CHAMPIONNAT D'EUROPE à ANTALYA - TURQUIE | Tir à 18m | Individuel | Fédération Française de Tir à l'Arc | Mail | Site | Détail",
+    "a_mandat": false,
+    "url": "https://ffta.fr/epreuve/27701",
+    "date_ajout": "28/12/2026 13:45"
+  },
+  {
+    "id": "9b4cee12ff7845214c93222dedbe8d12",
+    "source": "FFTA Officiel",
+    "infos": "Le 22 février 2027 | CHAMPIONNAT DE FRANCE MILITAIRE à BUXEROLLES | Tir à 18m | Individuel | POITIERS LA TOUR A L'OISEAU | Mail | Site | Détail",
+    "a_mandat": false,
+    "url": "https://ffta.fr/epreuve/28032",
+    "date_ajout": "28/12/2026 13:45"
+  },
+  {
+    "id": "5b06096cd386abd2af9b9c378df3bcd3",
+    "source": "FFTA Officiel",
+    "infos": "Du 26 au 28 février 2027 | CHAMPIONNAT DE FRANCE JEUNE à LANDERNEAU | Tir à 18m | Individuel | COMITE DEPARTEMENTAL DU FINISTÈRE | Mail | Site | Détail",
+    "a_mandat": false,
+    "url": "https://ffta.fr/epreuve/25378",
+    "date_ajout": "28/12/2026 13:45"
+  },
+  {
+    "id": "66275f6b8900bc8d0e0b396045161464",
+    "source": "FFTA Officiel",
+    "infos": "09/03/2026 | Championnat de France Para-Tir à l'arc 18m - Richelieu",
+    "a_mandat": false,
+    "url": "https://ffta.fr/medias/championnat-de-france-para-tir-larc-18m-richelieu",
+    "date_ajout": "28/12/2026 13:45"
+  },
+  {
+    "id": "8f7708f339cb74277e3af53ad1d5ebe0",
+    "source": "CR Île-de-France",
+    "infos": "16 | DÉC. | TROPHEE ARTEMIS | Mise à jour du Règlement du Trophée ARTEMIS et classement au 16/12/2026 | 13 | DÉC. | Challenge par Equipes Dépt. Jeunes | Classement intermédiaire après l'étape à 18m | 30 | NOV. | Divisions Régionales 2027 | Bulletin à renvoyer avant le 15 Janvier",
+    "a_mandat": false,
+    "url": "https://tiralarcidf.com/pages/cr_actualites.php?cat=JE#actu26051",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "id": "fe2342cf96beb071a83f13deace523cd",
+    "source": "CR Hauts-de-France",
+    "infos": "Examen arbitres – Session 2-2026 : félicitations aux reçus ! | TaylorDevincke | 16/12/2026 | Examen arbitres – Session 2-2026 : félicitations aux reçus ! Le Comité Régional de Tir… | Lire la suite",
+    "a_mandat": false,
+    "url": "https://www.arc-hauts-de-france.com/examen-arbitres-session-2-2026-felicitations-aux-recus/",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "id": "caf8d5ee448b03d1010905782a54011f",
+    "source": "CR Hauts-de-France",
+    "infos": "Championnats Régionaux tir à 18m 2027 | TaylorDevincke | 02/12/2026 | Nous vous informons que les préinscriptions pour les championnats régionaux de tir à 18m des… | Lire la suite",
+    "a_mandat": false,
+    "url": "https://www.arc-hauts-de-france.com/championnats-regionaux-tir-a-18m-2027/",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "id": "7377ac77e69b90ceb53c50558957a2eb",
+    "source": "CD 35 (Ille-et-Vilaine)",
+    "infos": "CD 35 Tir à 18m Individuel du 20 au 24 janvier 202 | 7 | LES QUOTAS | (à venir) | MANDAT (à venir)",
+    "a_mandat": false,
+    "url": "https://cd35tiralarc.com",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "id": "bddb804397c6d6465064f3daff9a8890",
+    "source": "CD 35 (Ille-et-Vilaine)",
+    "infos": "CD 35 Tir à 18m Individuel du 20 au 24 janvier 202 | 7",
+    "a_mandat": false,
+    "url": "https://cd35tiralarc.com",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "id": "43ba7b3c4266675ddd62d89940f11e80",
     "source": "CD 83 (Var)",
-    "url": "https://cdar83.fr/en-savoir-plus/mandats-168723",
-    "infos": "Mandats | Résultats",
-    "date_ajout": "28/12/2026 13:33"
+    "infos": "Championnat départemental Salle 2026-2027 au 23/12 | il y a 1 mois | Archères, archers, je vous salue! Vous retrouverez sur notre site, chaque semaine, le classement pour le championnat départemental salle. Et tous les soirs, la mise à jour des archers inscrits! Si vous décélez u",
+    "a_mandat": false,
+    "url": "https://cdar83.fr/actualites-du-club/championnat-departemental-salle-2026-2027-au-2312-1283616",
+    "date_ajout": "28/12/2026 13:46"
   },
   {
-    "source": "CD 35 (Ille-et-Vilaine)",
-    "url": "https://cd35tiralarc.com/media/uploaded/sites/18264/kcupload/files/Saison%2026-27/1-Mandats/1-Salle/CD35%20Quotas%202027_tir18m_Equipe_Tinteniac.pdf",
-    "infos": "CD 35 Tir à 18m par Équipe et Doubles Mixtes | Préinscription voir dans le menu | 16 & 17 janvier 2027 | MANDAT | QUOTAS",
-    "date_ajout": "28/12/2026 13:33"
+    "id": "e7b0114d2656d262258465406028e7ab",
+    "source": "CD 83 (Var)",
+    "infos": "À Lorgues, les petits archers ont tout des grands ! | il y a 2 semaines | Le samedi 28 novembre, les Archers Lorguais accueillaient un tournoi dédié à nos plus jeunes archers. 13 petits archers, 11 filles et 2 garçons, venus des clubs de Lorgues et de La Verdière, se sont retrouv",
+    "a_mandat": false,
+    "url": "https://cdar83.fr/actualites-du-club/a-lorgues-les-petits-archers-ont-tout-des-grands-1289683",
+    "date_ajout": "28/12/2026 13:46"
   },
   {
-    "source": "CD 35 (Ille-et-Vilaine)",
-    "url": "https://cd35tiralarc.com/media/uploaded/sites/18264/kcupload/files/Saison%2026-27/1-Mandats/1-Salle/CD35%20Mandat%202027_tir18m_Equipe_Tinteniac.pdf",
-    "infos": "CD 35 Tir à 18m par Équipe et Doubles Mixtes | Préinscription voir dans le menu | 16 & 17 janvier 2027 | MANDAT | QUOTAS",
-    "date_ajout": "28/12/2026 13:33"
+    "id": "a467daf300e6eaf3d164061e661a22c2",
+    "source": "CD 94 (Val-de-Marne)",
+    "infos": "7ᵉ édition du Run Archery de Sucy-en-Brie | 22 décembre 2026 | / | Le Run Archery de Sucy, en collaboration avec les Archers du Donjon (Ste Geneviève des Bois 91) ont le plaisir de vous convier à la 7é édition du Run Archery... | Lire+",
+    "a_mandat": false,
+    "url": "https://arc-cd94.fr/7%e1%b5%89-edition-du-run-archery-de-sucy-en-brie/",
+    "date_ajout": "28/12/2026 13:46"
   },
   {
-    "source": "FFTA Officiel",
-    "url": "https://ffta.fr/vie-sportive/sante-et-tir-larc-en-competition/les-recommandations-medicales",
-    "infos": "Les recommandations médicales",
-    "date_ajout": "28/12/2026 13:33"
+    "id": "7e6f9ef5500cb04f32a722d89668cf24",
+    "source": "CD 94 (Val-de-Marne)",
+    "infos": "TROPHEE DEPARTEMENTAL DES MIXTES SALLE | 4 décembre 2026 | / | Le Comité Départemental a le plaisir de vous convier au TROPHEE DEPARTEMENTAL DES MIXTES SALLE Le Samedi 27 Février 2027Au CTS ,avenue de Champlain 94430 Chennevières sur Marne Qualificatif pour... | Lire+",
+    "a_mandat": false,
+    "url": "https://arc-cd94.fr/trophee-departemental-des-mixtes-salle-2/",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "id": "6ff6818db2b087267e4eacce70d05a87",
+    "source": "CD 94 (Val-de-Marne)",
+    "infos": "Quotas CD94 salle | 12 novembre 2026 | / | Quotas CD Salle 2027 Il a été décidé de modifier le mode de sélection pour le championnat départemental 94 en salle à 18m. A compter de cette saison sportive, les... | Lire+",
+    "a_mandat": false,
+    "url": "https://arc-cd94.fr/quotas-cd94-salle/",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "id": "0e60d4d04d782451fdb6e71f6fe43280",
+    "source": "CD 94 (Val-de-Marne)",
+    "infos": "Concours Loisirs villiers sur Marne | 5 novembre 2026 | / | La compagnie d’Arc de villiers sur Marne vous invite à participer à sa RenContres Tremplin Pour les néo-licenciés 1ere et 2ème année, sauf U11.Para-archers vous y êtes également les bienvenu(e)s... | Lire+",
+    "a_mandat": false,
+    "url": "https://arc-cd94.fr/concours-loisirs-villiers-sur-marne/",
+    "date_ajout": "28/12/2026 13:46"
+  },
+  {
+    "id": "b08af2d48e679b0a3a7707308650fa49",
+    "source": "CD 94 (Val-de-Marne)",
+    "infos": "Concours salle de Saint-Georges Le Perreux | 23 octobre 2026 | / | La Compagnie d’Arc de Saint-Georges Le Perreux A le plaisir de vous inviter à participer à son Concours Salle 2 x 18 msélectif au championnat de France Le Samedi 5... | Lire+",
+    "a_mandat": false,
+    "url": "https://arc-cd94.fr/concours-salle-de-saint-georges-le-perreux/",
+    "date_ajout": "28/12/2026 13:46"
   }
 ]
