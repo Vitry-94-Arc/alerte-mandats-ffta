@@ -403,6 +403,33 @@ def est_en_france(item):
     return source.startswith(("ffta", "cr ", "cd "))
 
 
+def est_entree_agregat_ou_incomplete(item):
+    infos = (item.get("infos") or "").strip()
+    infos_min = infos.lower()
+
+    if re.search(
+        r"\b(tous les championnats|tous les concours|toutes les comp[ée]titions|calendrier g[ée]n[ée]ral|liste des mandats)\b",
+        infos_min,
+    ):
+        return True
+
+    if re.search(
+        r"\b(d[ée]partement non pr[ée]cis[ée]|lieu non pr[ée]cis[ée]|date non pr[ée]cis[ée]|non renseign[ée]|à d[ée]finir)\b",
+        infos_min,
+    ):
+        return True
+
+    if re.search(r"\bdu\s+[^,|]{1,40}\s+au\s*(?:,|$|\|)", infos_min):
+        return True
+
+    cp = (item.get("cp") or "").strip()
+    ville = (item.get("ville") or "").strip()
+    if not item.get("a_mandat") and not cp and not ville:
+        return True
+
+    return False
+
+
 def normaliser_texte_comparaison(texte):
     if not texte:
         return ""
@@ -559,7 +586,7 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
             continue
         ids_locaux.add(uid)
 
-        trouvailles.append({
+        entree = {
             "id": uid,
             "source": source_nom,
             "infos": infos[:280],
@@ -571,7 +598,11 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
             "date_iso": date_iso or "",
             "filtrer_dep": appliquer_filtre_dep,
             "date_ajout": datetime.now().strftime("%d/%m/%Y %H:%M"),
-        })
+        }
+        if est_entree_agregat_ou_incomplete(entree):
+            continue
+
+        trouvailles.append(entree)
 
     return trouvailles
 
@@ -657,4 +688,83 @@ def main():
             item["ville"] = ancien.get("ville", item["ville"])
             item["date_concours"] = ancien.get("date_concours", item["date_concours"])
             item["date_iso"] = ancien.get("date_iso", item["date_iso"])
-            if isinstance(ancien.get("distance_vit
+            if isinstance(ancien.get("distance_vitry_km"), (int, float)):
+                item["distance_vitry_km"] = ancien["distance_vitry_km"]
+        elif item["a_mandat"] and (not item["ville"] or not item["cp"] or not item["date_concours"]) and pdfs_lus_ce_run < 40:
+            cp_pdf, ville_pdf, date_fr_pdf, date_iso_pdf = analyser_pdf_mandat(item["url"])
+            pdfs_lus_ce_run += 1
+            if ville_pdf and not item["ville"]:
+                item["ville"] = ville_pdf
+            if cp_pdf and not item["cp"]:
+                item["cp"] = cp_pdf
+            if date_fr_pdf and not item["date_concours"]:
+                item["date_concours"] = date_fr_pdf
+                item["date_iso"] = date_iso_pdf
+
+            if ville_pdf or date_fr_pdf:
+                prefixe_infos = " | ".join(x for x in [item["date_concours"], f"{item['cp']} {item['ville']}".strip()] if x)
+                item["infos"] = f"{prefixe_infos} | {item['infos']}"[:300]
+
+        if not est_en_france(item) or est_entree_agregat_ou_incomplete(item):
+            continue
+
+        if item.pop("filtrer_dep", True) and not correspond_aux_filtres(f"{item['cp']} {item['ville']} {item['infos']}"):
+            continue
+
+        appels_geo_restants = enrichir_distance_vitry(item, geocache, appels_geo_restants)
+
+        if ancien:
+            item["date_ajout"] = ancien.get("date_ajout", item["date_ajout"])
+        anciens_concours[cid] = item
+
+        cle_notif = f"{cid}|{normaliser_url(item['url'])}"
+        est_futur = not item.get("date_iso") or item["date_iso"] >= aujourdhui_iso
+        if item["a_mandat"] and est_futur and cle_notif not in mandats_notifies:
+            mandats_notifies.add(cle_notif)
+            nouvelles_alertes_whatsapp.append(item)
+
+    if nouvelles_alertes_whatsapp:
+        if len(nouvelles_alertes_whatsapp) > MAX_ALERTES_DETAILLEES_WHATSAPP:
+            envoyer_whatsapp(
+                f"🎯 *{len(nouvelles_alertes_whatsapp)} nouveaux mandats détectés* (résumé activé pour éviter le spam). Consulte le listing : https://vitry-94-arc.github.io/alerte-mandats-ffta/"
+            )
+        else:
+            for i in range(0, len(nouvelles_alertes_whatsapp), 5):
+                lot = nouvelles_alertes_whatsapp[i:i + 5]
+                lignes = [f"🎯 *Nouveaux mandats disponibles ({len(lot)})* :\n"]
+                for it in lot:
+                    date_str = f"📅 {it['date_concours']} | " if it.get("date_concours") else ""
+                    dist_str = f" ({it['distance_vitry_km']} km)" if isinstance(it.get("distance_vitry_km"), (int, float)) else ""
+                    lieu_str = (
+                        f"📍 {it['ville']} ({it['cp'][:2]}){dist_str} — "
+                        if it.get("ville") and it.get("cp")
+                        else (f"📍 {it['ville']}{dist_str} — " if it.get("ville") else "")
+                    )
+                    lignes.append(f"• *{it['source']}* : {date_str}{lieu_str}{it['infos']}\n📄 {it['url']}\n")
+                envoyer_whatsapp("\n".join(lignes))
+
+    anciens_concours = fusionner_concours_similaires(anciens_concours)
+
+    liste_finale = [
+        c for c in anciens_concours.values()
+        if est_en_france(c)
+        and not est_entree_agregat_ou_incomplete(c)
+        and (not c.get("date_iso") or c["date_iso"] >= aujourdhui_iso)
+    ]
+
+    for c in liste_finale:
+        appels_geo_restants = enrichir_distance_vitry(c, geocache, appels_geo_restants)
+
+    liste_finale.sort(key=lambda x: (x.get("date_iso") or "9999-12-31", not x.get("a_mandat", False), x.get("id", "")))
+
+    sauvegarder_geocache(geocache)
+    sauvegarder_json(FICHIER_MEMOIRE, sorted(mandats_notifies))
+    sauvegarder_json(FICHIER_WEB, liste_finale[:1000])
+    print(
+        f"✅ Terminé : {len(liste_finale)} concours en France à venir enregistrés "
+        f"({pdfs_lus_ce_run} PDF analysés, {len(nouvelles_alertes_whatsapp)} nouveaux mandats)."
+    )
+
+
+if __name__ == "__main__":
+    main()
