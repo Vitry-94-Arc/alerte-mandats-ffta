@@ -630,7 +630,7 @@ def est_en_france(item):
             return True
 
     source = (item.get("source") or "").lower()
-    return source.startswith(("ffta", "cr ", "cd "))
+    return source.startswith(("ffta", "cr ", "cd ", "tententen"))
 
 
 def est_entree_agregat_ou_incomplete(item):
@@ -899,6 +899,7 @@ def main():
         pages_dynamiques.append({"nom": f"FFTA Officiel (p.{num_page + 1})", "url": url_ffta, "filtrer_dep": False})
 
     pages_dynamiques.extend([
+        {"nom": "TenTenTen", "url": "https://tententen-archery.com/competitions", "filtrer_dep": True},
         {"nom": "CR Île-de-France", "url": "https://tiralarcidf.com/pages/vs_concours.php", "filtrer_dep": True},
         {"nom": "Inscript'Arc", "url": "https://www.inscriptarc.fr/competitions", "filtrer_dep": True},
         {"nom": "KiTirOu", "url": "https://kitirou.com/calendrier-ffta", "filtrer_dep": True},
