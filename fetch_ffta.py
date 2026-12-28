@@ -42,7 +42,7 @@ def haversine_km(lat1, lon1, lat2, lon2):
 
 def parse_date_iso(text):
     t = text.lower()
-    m = re.search(r"(\d{1,2})\s+([a-zéûîôàè]+)\.?\s+(\d{4})", t)
+    m = re.search(r"(?:du\s+\d{1,2}\s+au\s+)?(\d{1,2})\s+([a-zéûîôàè]+)\.?\s+(\d{4})", t)
     if m:
         day, month_str, year = int(m.group(1)), m.group(2), int(m.group(3))
         month = MOIS_FR.get(month_str)
@@ -82,29 +82,30 @@ def extract_location(raw_text):
     cp = ""
     ville = ""
 
-    # 1. Code postal à 5 chiffres + ville juste après
+    # 1. Motif FFTA standard : "... à VILLE Tir à 18m ..."
+    m = re.search(
+        r"\s+à\s+([A-Za-zÀ-ÖØ-öø-ÿ'’\- ]{2,45}?)\s+(?=(?:Para-?tir|Tir\b|Beursault|Campagne|Nature|3\s*D|Fédéral|Federal|TAE|25\s*m|18\s*m|Mail\b|Site\b|Mandat\b|Détail\b))",
+        raw_text,
+        re.IGNORECASE,
+    )
+    if m:
+        ville = m.group(1).strip(" -–|,()")
+
+    # 2. Code postal à 5 chiffres si présent
     cp_match = re.search(r"\b(\d{5})\b", raw_text)
     if cp_match:
         cp = cp_match.group(1)
-        after_cp = raw_text[cp_match.end():].strip(" -–|,()/")
-        m = re.match(r"([A-Za-zÀ-ÖØ-öø-ÿ'’\- ]{2,45})", after_cp)
-        if m:
-            ville = m.group(1).strip(" -–|,")
+        if not ville:
+            after_cp = raw_text[cp_match.end():].strip(" -–|,()/")
+            m_cp = re.match(r"([A-Za-zÀ-ÖØ-öø-ÿ'’\- ]{2,45})", after_cp)
+            if m_cp:
+                ville = m_cp.group(1).strip(" -–|,")
 
-    # 2. Motif "à VILLE (91)" ou "VILLE (91)" ou "VILLE - 91"
-    if not ville:
-        m = re.search(r"(?:\bà\s+|[-–|]\s*)([A-Za-zÀ-ÖØ-öø-ÿ'’\- ]{2,40}?)\s*[\(\[]\s*(97\d|2A|2B|\d{2})\s*[\)\]]", raw_text, re.I)
-        if m:
-            ville = m.group(1).strip(" -–|,")
-            dep = m.group(2).upper()
-            if not cp:
-                cp = f"{dep}000" if len(dep) == 2 else f"{dep}00"
-
-    # 3. Motif "CP / département" isolé si ville toujours absente
+    # 3. Repli département entre parenthèses
     if not cp:
-        dep_match = re.search(r"[\(\[]\s*(97\d|2A|2B|\d{2})\s*[\)\]]|\bdept\.?\s*(97\d|2A|2B|\d{2})\b", raw_text, re.I)
+        dep_match = re.search(r"[\(\[]\s*(97\d|2A|2B|\d{2})\s*[\)\]]", raw_text, re.IGNORECASE)
         if dep_match:
-            dep = (dep_match.group(1) or dep_match.group(2)).upper()
+            dep = dep_match.group(1).upper()
             cp = f"{dep}000" if len(dep) == 2 else f"{dep}00"
 
     return ville, cp
@@ -115,7 +116,11 @@ def geocode_city(ville, cp, cache):
     if key in cache:
         return cache[key]
     try:
-        params = {"nom": ville, "fields": "centre", "limit": 1}
+        params = {
+            "nom": ville,
+            "fields": "centre,codesPostaux,population",
+            "limit": 5,
+        }
         if re.fullmatch(r"\d{5}", cp or "") and not cp.endswith("000"):
             params["codePostal"] = cp
         elif cp:
@@ -124,14 +129,21 @@ def geocode_city(ville, cp, cache):
 
         r = requests.get("https://geo.api.gouv.fr/communes", params=params, timeout=10)
         data = r.json()
-        if data and "centre" in data[0]:
-            lon, lat = data[0]["centre"]["coordinates"]
-            cache[key] = (lat, lon)
-            return lat, lon
+        if data:
+            # Préférer la correspondance exacte (insensible à la casse)
+            target = ville.strip().lower()
+            best = next((c for c in data if c.get("nom", "").lower() == target), data[0])
+            coords = best.get("centre", {}).get("coordinates")
+            cps = best.get("codesPostaux") or []
+            resolved_cp = cp or (cps[0] if cps else "")
+            if coords and len(coords) == 2:
+                lon, lat = coords[0], coords[1]
+                cache[key] = (lat, lon, resolved_cp)
+                return lat, lon, resolved_cp
     except Exception:
         pass
-    cache[key] = (None, None)
-    return None, None
+    cache[key] = (None, None, cp)
+    return None, None, cp
 
 
 def extract_cards(soup):
@@ -204,9 +216,16 @@ def parse_html(html, geo_cache, stats):
         ville, cp = extract_location(raw_text)
         discipline = detect_discipline(raw_text)
 
-        pdf_link = card.select_one('a[href$=".pdf"], a[href*="mandat"]')
-        a_mandat = bool(pdf_link)
-        mandat_url = urljoin(BASE_URL, pdf_link["href"]) if pdf_link else url
+        mandat_link = None
+        for a in card.select("a[href]"):
+            href = (a.get("href") or "").lower()
+            label = a.get_text(" ", strip=True).lower()
+            if href.endswith(".pdf") or "mandat" in href or "mandat" in label:
+                mandat_link = a
+                break
+
+        a_mandat = bool(mandat_link)
+        mandat_url = urljoin(BASE_URL, mandat_link["href"]) if mandat_link else url
 
         if not date_iso:
             stats["missing_date"] += 1
@@ -221,7 +240,7 @@ def parse_html(html, geo_cache, stats):
             stats["missing_discipline"] += 1
             continue
 
-        lat, lon = geocode_city(ville, cp, geo_cache) if ville else (None, None)
+        lat, lon, cp = geocode_city(ville, cp, geo_cache)
         dist = haversine_km(VITRY_LAT, VITRY_LON, lat, lon) if lat is not None else None
 
         items.append({
@@ -252,6 +271,7 @@ def main():
     }
     all_items = []
     seen = set()
+    empty_pages = 0
 
     param_name, first_html = detect_pagination_param(session)
 
@@ -267,8 +287,12 @@ def main():
                     new_count += 1
             print(f"Page {page + 1}: {len(page_items)} complets ({new_count} nouveaux)")
             if page > 0 and new_count == 0:
-                print("Arrêt anticipé : aucun nouveau concours sur cette page.")
-                break
+                empty_pages += 1
+                if empty_pages >= 2:
+                    print("Arrêt anticipé : 2 pages consécutives sans nouveau concours.")
+                    break
+            else:
+                empty_pages = 0
             time.sleep(0.8)
         except Exception as e:
             print(f"Erreur page {page + 1}: {e}")
