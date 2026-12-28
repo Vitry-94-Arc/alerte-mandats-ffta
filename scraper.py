@@ -82,6 +82,19 @@ MOIS_VERS_NUM = {
     "décembre": 12, "decembre": 12, "déc": 12, "dec": 12
 }
 
+PAYS_ET_ZONES_HORS_FRANCE = {
+    "belgique", "belgium", "bruxelles", "wallonie", "flandre", "namur", "liège", "liege", "hainaut",
+    "suisse", "switzerland", "genève", "geneve", "lausanne", "zurich", "berne", "valais", "fribourg", "vaud",
+    "luxembourg", "espagne", "spain", "madrid", "barcelone", "italie", "italy", "rome", "milan",
+    "allemagne", "germany", "berlin", "munich", "royaume-uni", "angleterre", "uk", "united kingdom",
+    "canada", "québec", "quebec", "montréal", "montreal", "états-unis", "etats-unis", "usa", "united states",
+    "monaco", "andorre", "portugal", "pays-bas", "netherlands", "autriche", "pologne",
+}
+
+DEPARTEMENTS_FR = {
+    f"{i:02d}" for i in range(1, 96)
+} | {"2A", "2B", "971", "972", "973", "974", "975", "976", "986", "987", "988"}
+
 
 def charger_json(chemin):
     if os.path.exists(chemin):
@@ -273,6 +286,29 @@ def correspond_aux_filtres(texte):
     return True
 
 
+def est_en_france(item):
+    texte = f"{item.get('cp', '')} {item.get('ville', '')} {item.get('infos', '')} {item.get('url', '')}".lower()
+
+    if any(re.search(rf"\b{re.escape(mot)}\b", texte) for mot in PAYS_ET_ZONES_HORS_FRANCE):
+        return False
+
+    url_host = urlparse(item.get("url", "")).netloc.lower()
+    if re.search(r"\.(be|ch|lu|de|it|es|uk|ca|nl|pt|at|pl)$", url_host):
+        return False
+
+    cp = (item.get("cp") or "").strip().upper()
+    dep_cp = cp[:3] if cp.startswith(("97", "98")) else cp[:2]
+    if dep_cp in DEPARTEMENTS_FR:
+        return True
+
+    if DEPARTEMENTS and any(d.upper() in DEPARTEMENTS_FR for d in DEPARTEMENTS):
+        if any(re.search(rf"(?:\b|\(){re.escape(d.lower())}(?:\d{{3}}|\b|\))", texte) for d in DEPARTEMENTS):
+            return True
+
+    source = (item.get("source") or "").lower()
+    return source.startswith(("ffta", "cr ", "cd "))
+
+
 def generer_id_stable(source, date_iso, cp, ville, url, infos):
     base = "|".join([
         source.strip().lower(),
@@ -447,6 +483,9 @@ def main():
                 prefixe_infos = " | ".join(x for x in [item["date_concours"], f"{item['cp']} {item['ville']}".strip()] if x)
                 item["infos"] = f"{prefixe_infos} | {item['infos']}"[:300]
 
+        if not est_en_france(item):
+            continue
+
         if item.pop("filtrer_dep", True) and not correspond_aux_filtres(f"{item['cp']} {item['ville']} {item['infos']}"):
             continue
 
@@ -477,14 +516,14 @@ def main():
 
     liste_finale = [
         c for c in anciens_concours.values()
-        if not c.get("date_iso") or c["date_iso"] >= aujourdhui_iso
+        if est_en_france(c) and (not c.get("date_iso") or c["date_iso"] >= aujourdhui_iso)
     ]
 
     liste_finale.sort(key=lambda x: (x.get("date_iso") or "9999-12-31", not x.get("a_mandat", False), x.get("id", "")))
 
     sauvegarder_json(FICHIER_MEMOIRE, sorted(mandats_notifies))
     sauvegarder_json(FICHIER_WEB, liste_finale[:1000])
-    print(f"✅ Terminé : {len(liste_finale)} concours à venir enregistrés ({pdfs_lus_ce_run} PDF analysés, {len(nouvelles_alertes_whatsapp)} nouveaux mandats).")
+    print(f"✅ Terminé : {len(liste_finale)} concours en France à venir enregistrés ({pdfs_lus_ce_run} PDF analysés, {len(nouvelles_alertes_whatsapp)} nouveaux mandats).")
 
 
 if __name__ == "__main__":
