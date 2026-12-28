@@ -5,6 +5,8 @@ import json
 import math
 import os
 import re
+import subprocess
+import tempfile
 import unicodedata
 from datetime import datetime
 from urllib.parse import quote, urljoin, urlparse
@@ -121,6 +123,16 @@ DISCIPLINES_CANONIQUES = [
     ("tae", r"\btae\b|\bfita\b|\bwa\b"),
     ("federal", r"\bf[ée]d[ée]ral\b"),
 ]
+
+TEXTES_INCONNUS_RE = re.compile(
+    r"^(?:à\s*confirmer|a\s*confirmer|nc|n/?a|ind[ée]termin[ée]|non\s*pr[ée]cis[ée])$",
+    re.I,
+)
+
+
+def nettoyer_champ_inconnu(val):
+    s = (val or "").strip()
+    return "" if TEXTES_INCONNUS_RE.match(s) else s
 
 
 def charger_json(chemin):
@@ -322,6 +334,42 @@ def extraire_date_depuis_texte(texte):
     return None, None
 
 
+def extraire_date_mandat_fiable(texte):
+    if not texte:
+        return None, None
+
+    aujourdhui = datetime.now().strftime("%Y-%m-%d")
+    lignes = [re.sub(r"\s+", " ", l).strip() for l in re.splitlines() if l.strip()]
+    candidats = []
+
+    for idx, ligne in enumerate(lignes[:80]):
+        date_fr, date_iso = extraire_date_depuis_texte(ligne)
+        if not date_fr or not date_iso:
+            continue
+
+        score = 0
+        l_min = ligne.lower()
+        if re.search(r"\b(concours|comp[ée]tition|mandat|championnat|tir|greffe|peloton|dimanche|samedi)\b", l_min):
+            score += 4
+        if re.search(r"\b(du\s+\d|au\s+\d|les\s+\d|\b18\s*m\b|\b3\s*d\b|nature|campagne)\b", l_min):
+            score += 3
+        if re.search(r"\b([ée]dit[ée]|imprim[ée]|g[ée]n[ée]r[ée]|maj|mise\s*[àa]\s*jour|version|copyright)\b", l_min):
+            score -= 8
+        if date_iso < aujourdhui:
+            score -= 6
+        if idx < 25:
+            score += 1
+
+        candidats.append((score, idx, date_fr, date_iso))
+
+    if candidats:
+        candidats.sort(key=lambda x: (-x[0], x[1]))
+        if candidats[0][0] >= -2:
+            return candidats[0][2], candidats[0][3]
+
+    return extraire_date_depuis_texte(texte)
+
+
 def extraire_lieu_depuis_texte(texte):
     if not texte:
         return None, None
@@ -352,9 +400,61 @@ def extraire_lieu_depuis_texte(texte):
     return None, None
 
 
-def analyser_pdf_mandat(url_pdf):
+def deduire_dep_depuis_source_ou_url(source, url):
+    for src in (source or "", url or ""):
+        m = re.search(r"\b(?:cd|dep|dept|dpt)[-_ ]?(97[1-6]|98[6-8]|2[ab]|0[1-9]|[1-8]\d|9[0-5])\b", src, re.I)
+        if m:
+            return m.group(1).upper()
+    return None
+
+
+def extraire_texte_pdf_avec_ocr_fallback(contenu_pdf):
+    reader = PdfReader(io.BytesIO(contenu_pdf))
+    pages_txt = []
+    for page in reader.pages[:3]:
+        try:
+            txt = page.extract_text(extraction_mode="layout") or page.extract_text() or ""
+        except TypeError:
+            txt = page.extract_text() or ""
+        pages_txt.append(txt)
+
+    texte = "\n".join(pages_txt).strip()
+    if len(re.sub(r"\s+", "", texte)) >= 80:
+        return texte
+
     try:
-        resp = requests.get(url_pdf, headers=HEADERS, timeout=12, stream=True)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            pdf_path = os.path.join(tmpdir, "mandat.pdf")
+            with open(pdf_path, "wb") as f:
+                f.write(contenu_pdf)
+            prefix = os.path.join(tmpdir, "page")
+            subprocess.run(
+                ["pdftoppm", "-png", "-r", "150", "-f", "1", "-l", "2", pdf_path, prefix],
+                check=True,
+                timeout=25,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            ocr_chunks = []
+            for img_name in sorted(os.listdir(tmpdir)):
+                if img_name.endswith(".png"):
+                    res = subprocess.run(
+                        ["tesseract", os.path.join(tmpdir, img_name), "stdout", "-l", "fra", "--psm", "6"],
+                        capture_output=True,
+                        text=True,
+                        timeout=25,
+                    )
+                    if res.returncode == 0 and res.stdout:
+                        ocr_chunks.append(res.stdout)
+            ocr_txt = "\n".join(ocr_chunks).strip()
+            return ocr_txt or texte
+    except Exception:
+        return texte
+
+
+def analyser_pdf_mandat(url_pdf, source_nom="", infos_fallback=""):
+    try:
+        resp = requests.get(url_pdf, headers=HEADERS, timeout=15, stream=True)
         resp.raise_for_status()
 
         ctype = resp.headers.get("content-type", "").lower()
@@ -364,15 +464,32 @@ def analyser_pdf_mandat(url_pdf):
         contenu = b""
         for chunk in resp.iter_content(chunk_size=65536):
             contenu += chunk
-            if len(contenu) > 2 * 1024 * 1024:
+            if len(contenu) > 4 * 1024 * 1024:
                 break
 
-        reader = PdfReader(io.BytesIO(contenu))
-        texte_pdf = "\n".join((page.extract_text() or "") for page in reader.pages[:2])
+        texte_pdf = extraire_texte_pdf_avec_ocr_fallback(contenu)
 
         cp, ville = extraire_lieu_depuis_texte(texte_pdf)
-        date_fr, date_iso = extraire_date_depuis_texte(texte_pdf)
-        return cp, ville, date_fr, date_iso
+        if not cp or not ville:
+            cp_f, ville_f = extraire_lieu_depuis_texte(infos_fallback)
+            cp = cp or cp_f
+            ville = ville or ville_f
+
+        if not cp:
+            dep = deduire_dep_depuis_source_ou_url(source_nom, url_pdf)
+            if dep:
+                cp = f"{dep}000"
+
+        date_fr, date_iso = extraire_date_mandat_fiable(texte_pdf)
+        if not date_fr:
+            date_fr, date_iso = extraire_date_depuis_texte(infos_fallback)
+
+        return (
+            nettoyer_champ_inconnu(cp),
+            nettoyer_champ_inconnu(ville),
+            nettoyer_champ_inconnu(date_fr),
+            date_iso,
+        )
     except Exception as e:
         print(f"[Info PDF] Lecture impossible pour {url_pdf} : {e}")
         return None, None, None, None
@@ -603,9 +720,9 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
             "infos": infos[:280],
             "a_mandat": bool(lien_mandat),
             "url": url_finale,
-            "cp": cp or "",
-            "ville": ville or "",
-            "date_concours": date_fr or "",
+            "cp": nettoyer_champ_inconnu(cp),
+            "ville": nettoyer_champ_inconnu(ville),
+            "date_concours": nettoyer_champ_inconnu(date_fr),
             "date_iso": date_iso or "",
             "filtrer_dep": appliquer_filtre_dep,
             "date_ajout": datetime.now().strftime("%d/%m/%Y %H:%M"),
@@ -694,15 +811,28 @@ def main():
         cid = item["id"]
         ancien = anciens_concours.get(cid)
 
-        if ancien and ancien.get("ville") and ancien.get("date_concours"):
-            item["cp"] = ancien.get("cp", item["cp"])
-            item["ville"] = ancien.get("ville", item["ville"])
-            item["date_concours"] = ancien.get("date_concours", item["date_concours"])
-            item["date_iso"] = ancien.get("date_iso", item["date_iso"])
-            if isinstance(ancien.get("distance_vitry_km"), (int, float)):
-                item["distance_vitry_km"] = ancien["distance_vitry_km"]
-        elif item["a_mandat"] and (not item["ville"] or not item["cp"] or not item["date_concours"]) and pdfs_lus_ce_run < 40:
-            cp_pdf, ville_pdf, date_fr_pdf, date_iso_pdf = analyser_pdf_mandat(item["url"])
+        item["cp"] = nettoyer_champ_inconnu(item.get("cp"))
+        item["ville"] = nettoyer_champ_inconnu(item.get("ville"))
+        item["date_concours"] = nettoyer_champ_inconnu(item.get("date_concours"))
+
+        if ancien:
+            ancien_ville = nettoyer_champ_inconnu(ancien.get("ville"))
+            ancien_cp = nettoyer_champ_inconnu(ancien.get("cp"))
+            ancien_date = nettoyer_champ_inconnu(ancien.get("date_concours"))
+            if ancien_ville and ancien_date:
+                item["cp"] = ancien_cp or item["cp"]
+                item["ville"] = ancien_ville
+                item["date_concours"] = ancien_date
+                item["date_iso"] = ancien.get("date_iso", item["date_iso"])
+                if isinstance(ancien.get("distance_vitry_km"), (int, float)):
+                    item["distance_vitry_km"] = ancien["distance_vitry_km"]
+
+        if item["a_mandat"] and (not item["ville"] or not item["cp"] or not item["date_concours"]) and pdfs_lus_ce_run < 40:
+            cp_pdf, ville_pdf, date_fr_pdf, date_iso_pdf = analyser_pdf_mandat(
+                item["url"],
+                source_nom=item["source"],
+                infos_fallback=item["infos"],
+            )
             pdfs_lus_ce_run += 1
             if ville_pdf and not item["ville"]:
                 item["ville"] = ville_pdf
@@ -710,7 +840,7 @@ def main():
                 item["cp"] = cp_pdf
             if date_fr_pdf and not item["date_concours"]:
                 item["date_concours"] = date_fr_pdf
-                item["date_iso"] = date_iso_pdf
+                item["date_iso"] = date_iso_pdf or item["date_iso"]
 
             lieu_prefixe = f"{item['cp']} {item['ville']}".strip()
             if lieu_prefixe and lieu_prefixe not in item["infos"]:
@@ -764,6 +894,9 @@ def main():
     ]
 
     for c in liste_finale:
+        c["cp"] = nettoyer_champ_inconnu(c.get("cp"))
+        c["ville"] = nettoyer_champ_inconnu(c.get("ville"))
+        c["date_concours"] = nettoyer_champ_inconnu(c.get("date_concours"))
         appels_geo_restants = enrichir_distance_vitry(c, geocache, appels_geo_restants)
         c["infos"] = formater_infos_avec_distance(c)
 
