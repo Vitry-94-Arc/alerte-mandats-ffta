@@ -20,15 +20,14 @@
     "source": "FFTA Officiel (p.1)",
     "infos": "Para-tir à l'arc à 18m | Individuel",
     "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111c33651aeefd.pdf",
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111a13e12ca175.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "02 janvier 2027",
     "date_iso": "2027-01-02",
     "date_ajout": "28/12/2026 14:24",
     "sources": [
-      "FFTA Officiel (p.1)",
-      "CR Bretagne"
+      "FFTA Officiel (p.1)"
     ]
   },
   {
@@ -80,6 +79,21 @@
     ]
   },
   {
+    "id": "2f7c73facef8428a",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111a13d4b77837.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "03 janvier 2027",
+    "date_iso": "2027-01-03",
+    "date_ajout": "28/12/2026 16:18",
+    "sources": [
+      "FFTA Officiel (p.1)"
+    ]
+  },
+  {
     "id": "3c83f9075812baacc8f00a50547510a5",
     "source": "FFTA Officiel (p.1)",
     "infos": "Tir à 18m | Individuel | 🧭 299.3 km de Vitry",
@@ -93,22 +107,6 @@
     "distance_vitry_km": 299.3,
     "sources": [
       "FFTA Officiel (p.1)"
-    ]
-  },
-  {
-    "id": "5a43f60d475c8e69",
-    "source": "CR Bretagne",
-    "infos": "Individuel | PARA",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-PORDIC-12-et-13-decembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "03 janvier 2027",
-    "date_iso": "2027-01-03",
-    "date_ajout": "28/12/2026 15:44",
-    "sources": [
-      "FFTA Officiel (p.1)",
-      "CR Bretagne"
     ]
   },
   {
@@ -270,6 +268,24 @@
     "date_ajout": "28/12/2026 14:06"
   },
   {
+    "id": "5a43f60d475c8e69",
+    "source": "CR Bretagne",
+    "infos": "Individuel | PARA",
+    "a_mandat": true,
+    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-PORDIC-12-et-13-decembre-2026.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "09 janvier 2027",
+    "date_iso": "2027-01-09",
+    "date_ajout": "28/12/2026 15:44",
+    "sources": [
+      "CR Bretagne",
+      "FFTA Officiel (p.5)",
+      "FFTA Officiel (p.2)",
+      "FFTA Officiel (p.6)"
+    ]
+  },
+  {
     "id": "6aa6e5de1e047096",
     "source": "CR Grand Est",
     "infos": "CONCOURS AMICAL 2027",
@@ -332,10 +348,9 @@
     "date_iso": "2027-01-09",
     "date_ajout": "28/12/2026 14:06",
     "sources": [
-      "FFTA Officiel (p.2)",
+      "FFTA Officiel (p.4)",
       "FFTA Officiel (p.1)",
       "FFTA Officiel (p.3)",
-      "FFTA Officiel (p.4)",
       "FFTA Officiel (p.5)",
       "FFTA Officiel (p.6)"
     ]
@@ -394,22 +409,6 @@
     "date_ajout": "28/12/2026 15:59"
   },
   {
-    "id": "c716d62b9d9f3544",
-    "source": "FFTA Officiel (p.5)",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111bc5b11de781.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "09 janvier 2027",
-    "date_iso": "2027-01-09",
-    "date_ajout": "28/12/2026 15:59",
-    "sources": [
-      "FFTA Officiel (p.5)",
-      "FFTA Officiel (p.6)"
-    ]
-  },
-  {
     "id": "d7ff0b12c310cdcb90eccf14f779f91f",
     "source": "FFTA Officiel (p.2)",
     "infos": "Individuel | 🧭 479.2 km de Vitry",
@@ -435,7 +434,34 @@
     "ville": "",
     "date_concours": "09 janvier 2027",
     "date_iso": "2027-01-09",
-    "date_ajout": "28/12/2026 15:45"
+    "date_ajout": "28/12/2026 15:45",
+    "sources": [
+      "CR Auvergne-Rhône-Alpes"
+    ]
+  },
+  {
+    "id": "0e47826984a02bec",
+    "source": "FFTA Officiel (p.6)",
+    "infos": "Tir 3d | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/27793",
+    "cp": "",
+    "ville": "",
+    "date_concours": "09 janvier 2027",
+    "date_iso": "2027-01-09",
+    "date_ajout": "28/12/2026 16:18"
+  },
+  {
+    "id": "ad52d8d220de2d0d",
+    "source": "CR Grand Est",
+    "infos": "CONCOURS JEUNES DE REIMS",
+    "a_mandat": false,
+    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "09 janvier 2027",
+    "date_iso": "2027-01-09",
+    "date_ajout": "28/12/2026 16:19"
   },
   {
     "id": "0309f3f524ea8e8a",
@@ -497,23 +523,6 @@
     ]
   },
   {
-    "id": "2a3a591801e38239766d310fc7bc9f4a",
-    "source": "FFTA Officiel (p.2)",
-    "infos": "Tir à 18m | Individuel | 🧭 337.6 km de Vitry",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11230ce5f6a66.pdf",
-    "cp": "87100",
-    "ville": "Limoges",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 337.6,
-    "sources": [
-      "FFTA Officiel (p.2)",
-      "FFTA Officiel (p.3)"
-    ]
-  },
-  {
     "id": "2f388300bbb2b568",
     "source": "CR Auvergne-Rhône-Alpes",
     "infos": "Para-tir à l'arc à 18m | SALLE 2027 + CRJ | Individuel Para-tir à l'arc à 18m 2027 | 🧭 393.5 km de Vitry",
@@ -568,6 +577,26 @@
     "date_iso": "2027-01-10",
     "date_ajout": "28/12/2026 15:02",
     "distance_vitry_km": 479.2
+  },
+  {
+    "id": "3c24a89e4f38848c",
+    "source": "FFTA Officiel (p.2)",
+    "infos": "Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f2b6486c22e.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 09 au 10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 15:58",
+    "sources": [
+      "FFTA Officiel (p.2)",
+      "FFTA Officiel (p.3)",
+      "FFTA Officiel (p.4)",
+      "FFTA Officiel (p.5)",
+      "FFTA Officiel (p.6)",
+      "FFTA Officiel (p.7)"
+    ]
   },
   {
     "id": "3cc87a45f3f60295",
@@ -673,23 +702,6 @@
     "date_ajout": "28/12/2026 14:06"
   },
   {
-    "id": "7f565113ee10c2fa",
-    "source": "FFTA Officiel (p.2)",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f7044fb6140.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:58",
-    "sources": [
-      "FFTA Officiel (p.2)",
-      "FFTA Officiel (p.6)",
-      "FFTA Officiel (p.7)"
-    ]
-  },
-  {
     "id": "7f640bc3f4d97438",
     "source": "FFTA Officiel (p.4)",
     "infos": "3D INDOOR à L HAY LES ROSES | Individuel",
@@ -761,8 +773,8 @@
     "date_iso": "2027-01-10",
     "date_ajout": "28/12/2026 15:58",
     "sources": [
-      "FFTA Officiel (p.1)",
-      "FFTA Officiel (p.6)"
+      "FFTA Officiel (p.6)",
+      "FFTA Officiel (p.1)"
     ]
   },
   {
@@ -777,8 +789,8 @@
     "date_iso": "2027-01-10",
     "date_ajout": "28/12/2026 14:06",
     "sources": [
-      "CR Grand Est",
-      "CD 34 (Hérault)"
+      "CD 34 (Hérault)",
+      "CR Grand Est"
     ]
   },
   {
@@ -806,15 +818,7 @@
     "ville": "",
     "date_concours": "Du 08 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "FFTA Officiel (p.3)",
-      "FFTA Officiel (p.2)",
-      "FFTA Officiel (p.4)",
-      "FFTA Officiel (p.5)",
-      "FFTA Officiel (p.6)",
-      "FFTA Officiel (p.7)"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "e7772b50a59092fc",
@@ -829,6 +833,22 @@
     "date_ajout": "28/12/2026 15:45"
   },
   {
+    "id": "f1e2ff0e31cc8e75",
+    "source": "FFTA Officiel (p.6)",
+    "infos": "Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11203274dc1e24.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 16:18",
+    "sources": [
+      "FFTA Officiel (p.6)",
+      "FFTA Officiel (p.7)"
+    ]
+  },
+  {
     "id": "589a094a2c966b7a",
     "source": "FFTA Officiel (p.4)",
     "infos": "CONCOURS SALLE JANVIER à LA FLECHE | Para-tir à l'arc à 18m | Individuel",
@@ -839,6 +859,18 @@
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
     "date_ajout": "28/12/2026 15:59"
+  },
+  {
+    "id": "8f621f18b635dd31",
+    "source": "CR Grand Est",
+    "infos": "**Annulé** LOISIRS 18M **Annulé**",
+    "a_mandat": false,
+    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 16:19"
   },
   {
     "id": "4a5b7a70379c85d5",
@@ -880,16 +912,31 @@
     ]
   },
   {
-    "id": "8e2f741eb1e6adc3",
-    "source": "FFTA Officiel (p.7)",
-    "infos": "Individuel",
+    "id": "7f88253f53305e2e",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27944",
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
     "cp": "",
     "ville": "",
     "date_concours": "15 janvier 2027",
     "date_iso": "2027-01-15",
-    "date_ajout": "28/12/2026 15:59"
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "acdcdca1e4d48251",
+    "source": "FFTA Officiel (p.7)",
+    "infos": "Tir à 18m | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/26845",
+    "cp": "",
+    "ville": "",
+    "date_concours": "15 janvier 2027",
+    "date_iso": "2027-01-15",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.7)"
+    ]
   },
   {
     "id": "d96e93d3fa8cfab5",
@@ -901,10 +948,7 @@
     "ville": "",
     "date_concours": "15 janvier 2027",
     "date_iso": "2027-01-15",
-    "date_ajout": "28/12/2026 15:59",
-    "sources": [
-      "FFTA Officiel (p.7)"
-    ]
+    "date_ajout": "28/12/2026 15:59"
   },
   {
     "id": "0b7792da443c969a",
@@ -917,6 +961,24 @@
     "date_concours": "16 janvier 2027",
     "date_iso": "2027-01-16",
     "date_ajout": "28/12/2026 14:06"
+  },
+  {
+    "id": "0d8c58ae1ad9aa6f",
+    "source": "FFTA Officiel (p.8)",
+    "infos": "Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1125562118820f.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "16 janvier 2027",
+    "date_iso": "2027-01-16",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.10)",
+      "FFTA Officiel (p.8)",
+      "FFTA Officiel (p.9)",
+      "FFTA Officiel (p.11)"
+    ]
   },
   {
     "id": "105a0526f33658bb",
@@ -946,6 +1008,23 @@
     ]
   },
   {
+    "id": "221958b80b5e52e5",
+    "source": "FFTA Officiel (p.10)",
+    "infos": "Individuel",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111e84e48605c2.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "16 janvier 2027",
+    "date_iso": "2027-01-16",
+    "date_ajout": "28/12/2026 16:18",
+    "sources": [
+      "FFTA Officiel (p.9)",
+      "FFTA Officiel (p.10)",
+      "FFTA Officiel (p.11)"
+    ]
+  },
+  {
     "id": "2906f6d7907bae2199917585613656e2",
     "source": "CR Grand Est",
     "infos": "TOURNOI DÉBUTANTS JEUNES ET ADULTES",
@@ -958,23 +1037,6 @@
     "date_ajout": "28/12/2026 14:06",
     "sources": [
       "CR Grand Est"
-    ]
-  },
-  {
-    "id": "3ec7816c56d4ac4a",
-    "source": "FFTA Officiel (p.10)",
-    "infos": "Individuel",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111fdd15e1296.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "16 janvier 2027",
-    "date_iso": "2027-01-16",
-    "date_ajout": "28/12/2026 15:59",
-    "sources": [
-      "FFTA Officiel (p.9)",
-      "FFTA Officiel (p.10)",
-      "FFTA Officiel (p.11)"
     ]
   },
   {
@@ -1026,13 +1088,7 @@
     "ville": "",
     "date_concours": "16 janvier 2027",
     "date_iso": "2027-01-16",
-    "date_ajout": "28/12/2026 15:59",
-    "sources": [
-      "FFTA Officiel (p.8)",
-      "FFTA Officiel (p.9)",
-      "FFTA Officiel (p.10)",
-      "FFTA Officiel (p.11)"
-    ]
+    "date_ajout": "28/12/2026 15:59"
   },
   {
     "id": "0af40e6d623954c7",
@@ -1058,10 +1114,8 @@
     "date_iso": "2027-01-17",
     "date_ajout": "28/12/2026 14:06",
     "sources": [
-      "CR Grand Est",
-      "FFTA Officiel (p.7)",
-      "FFTA Officiel (p.8)",
       "FFTA Officiel (p.9)",
+      "FFTA Officiel (p.8)",
       "FFTA Officiel (p.10)",
       "FFTA Officiel (p.11)",
       "FFTA Officiel (p.12)"
@@ -1181,8 +1235,8 @@
     "date_iso": "2027-01-17",
     "date_ajout": "28/12/2026 15:59",
     "sources": [
-      "FFTA Officiel (p.9)",
-      "FFTA Officiel (p.11)"
+      "FFTA Officiel (p.11)",
+      "FFTA Officiel (p.9)"
     ]
   },
   {
@@ -1313,9 +1367,12 @@
     "date_ajout": "28/12/2026 15:59",
     "sources": [
       "FFTA Officiel (p.9)",
+      "FFTA Officiel (p.7)",
+      "FFTA Officiel (p.8)",
       "FFTA Officiel (p.10)",
       "FFTA Officiel (p.11)",
-      "FFTA Officiel (p.12)"
+      "FFTA Officiel (p.12)",
+      "CR Grand Est"
     ]
   },
   {
@@ -1409,21 +1466,6 @@
     ]
   },
   {
-    "id": "1e354a52b3ac56f9",
-    "source": "FFTA Officiel (p.12)",
-    "infos": "Individuel",
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/25481",
-    "cp": "",
-    "ville": "",
-    "date_concours": "22 janvier 2027",
-    "date_iso": "2027-01-22",
-    "date_ajout": "28/12/2026 15:59",
-    "sources": [
-      "FFTA Officiel (p.12)"
-    ]
-  },
-  {
     "id": "9b9841cd3cb956d6",
     "source": "FFTA Officiel (p.12)",
     "infos": "Para-tir à l'arc à 18m | Individuel",
@@ -1432,6 +1474,30 @@
     "cp": "",
     "ville": "",
     "date_concours": "Du 20 au 22 janvier 2027",
+    "date_iso": "2027-01-22",
+    "date_ajout": "28/12/2026 15:59"
+  },
+  {
+    "id": "ca949d4e7cdd83c9",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "22 janvier 2027",
+    "date_iso": "2027-01-22",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "f5ffeb0d347ede6a",
+    "source": "FFTA Officiel (p.12)",
+    "infos": "Para-tir à l'arc à 18m | Individuel",
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/26857",
+    "cp": "",
+    "ville": "",
+    "date_concours": "22 janvier 2027",
     "date_iso": "2027-01-22",
     "date_ajout": "28/12/2026 15:59",
     "sources": [
@@ -1515,6 +1581,18 @@
     "date_ajout": "28/12/2026 14:06"
   },
   {
+    "id": "3166c0da03b3af0d",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "23 janvier 2027",
+    "date_iso": "2027-01-23",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
     "id": "86c9eda167e95d06",
     "source": "FFTA Officiel (p.12)",
     "infos": "Individuel",
@@ -1527,6 +1605,21 @@
     "date_ajout": "28/12/2026 15:59",
     "sources": [
       "FFTA Officiel (p.12)"
+    ]
+  },
+  {
+    "id": "14d1503d3d1b5dab",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Para-tir à l'arc à 18m | SASSENAGE SALLE 18M | Individuel Para-tir à l'arc à 18m 2027",
+    "a_mandat": true,
+    "url": "http://extranet.ffta.fr/medias/documents_epreuves/1126905588d08d.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 23 au 24 janvier 2027",
+    "date_iso": "2027-01-24",
+    "date_ajout": "28/12/2026 14:06",
+    "sources": [
+      "CR Auvergne-Rhône-Alpes"
     ]
   },
   {
@@ -1554,21 +1647,6 @@
     "date_ajout": "28/12/2026 14:07"
   },
   {
-    "id": "56815a510b32cab1",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Tir à 18m | SASSENAGE SALLE 18M | Individuel Tir à 18m 2027",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/1126905588d08d.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 23 au 24 janvier 2027",
-    "date_iso": "2027-01-24",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
-  },
-  {
     "id": "6f5cabc7931b5d8457ed41d134f3bc2b",
     "source": "CR Auvergne-Rhône-Alpes",
     "infos": "Para-tir à l'arc à 18m | 2 X 18M DE ST-PAUL-TROIS-CHATEAUX | Individuel Para-tir à l'arc à 18m 2027",
@@ -1580,6 +1658,22 @@
     "date_iso": "2027-01-24",
     "date_ajout": "28/12/2026 14:06",
     "sources": [
+      "CR Auvergne-Rhône-Alpes"
+    ]
+  },
+  {
+    "id": "9f55394f067c7ff3",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à 18m | DEPARTEMENTAL SALLE | Individuel Tir à 18m 2027",
+    "a_mandat": true,
+    "url": "http://extranet.ffta.fr/medias/documents_epreuves/11269ae25efc03.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 23 au 24 janvier 2027",
+    "date_iso": "2027-01-24",
+    "date_ajout": "28/12/2026 15:59",
+    "sources": [
+      "FFTA Officiel (p.12)",
       "CR Auvergne-Rhône-Alpes"
     ]
   },
@@ -1612,19 +1706,16 @@
     "distance_vitry_km": 389.7
   },
   {
-    "id": "29d1ba4ae3cbe9a7",
-    "source": "FFTA Officiel (p.12)",
-    "infos": "Tir à 18m | Individuel",
+    "id": "2f970c85bab1cbb2",
+    "source": "CR Grand Est",
+    "infos": "MARLY SALLE",
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/25568",
+    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/",
     "cp": "",
     "ville": "",
     "date_concours": "Du 23 au 24 janvier 2027",
     "date_iso": "2027-01-24",
-    "date_ajout": "28/12/2026 15:59",
-    "sources": [
-      "FFTA Officiel (p.12)"
-    ]
+    "date_ajout": "28/12/2026 16:19"
   },
   {
     "id": "6aa27217f499346040b7ce5ba0b9e3a2",
@@ -1642,6 +1733,18 @@
     ]
   },
   {
+    "id": "652a595cb38b6016",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à 18m | Individuel Tir à 18m 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "27 janvier 2027",
+    "date_iso": "2027-01-27",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
     "id": "220b6b115e464091",
     "source": "CD 83 (Var)",
     "infos": "pdf",
@@ -1654,9 +1757,9 @@
     "date_ajout": "28/12/2026 14:07"
   },
   {
-    "id": "5d4104367b02ad6e1ff15293f20f5209",
+    "id": "e0ae1937816e973b",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Individuel Loisirs débutants 2027 | Rencontre jeunes débutants",
+    "infos": "SALLE CHALLENGE JEUNES ISERE | Individuel Loisirs débutants 2027 | Rencontre jeunes débutants",
     "a_mandat": true,
     "url": "http://extranet.ffta.fr/medias/documents_epreuves/1123e555ed7521.pdf",
     "cp": "",
@@ -1667,6 +1770,18 @@
     "sources": [
       "CR Auvergne-Rhône-Alpes"
     ]
+  },
+  {
+    "id": "35e011e0537ae1f6",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "SALLE",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "30 janvier 2027",
+    "date_iso": "2027-01-30",
+    "date_ajout": "28/12/2026 16:20"
   },
   {
     "id": "0a65db48506c62fdef3f7dfbfa14dd4d",
@@ -1768,6 +1883,30 @@
     ]
   },
   {
+    "id": "5da45846a0649834",
+    "source": "CR Grand Est",
+    "infos": "CONCOURS SELECTIF SALLE VOLGELSHEIM",
+    "a_mandat": false,
+    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 30 au 31 janvier 2027",
+    "date_iso": "2027-01-31",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "cf214fbc3854dafe",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "03 février 2027",
+    "date_iso": "2027-02-03",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
     "id": "68e3886ccc312775",
     "source": "CR Grand Est",
     "infos": "CR JEUNES 2027",
@@ -1793,6 +1932,18 @@
     "sources": [
       "CR Auvergne-Rhône-Alpes"
     ]
+  },
+  {
+    "id": "507ff4856f98a2e4",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à 18m | TIR EN SALLE + CRJ 2027 | Individuel Tir à 18m 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 05 au 06 février 2027",
+    "date_iso": "2027-02-06",
+    "date_ajout": "28/12/2026 16:19"
   },
   {
     "id": "653c57bbb8536130",
@@ -1861,6 +2012,54 @@
     "date_ajout": "28/12/2026 15:45"
   },
   {
+    "id": "ce716b05c1d7a144",
+    "source": "CR Grand Est",
+    "infos": "CR PARA 2027",
+    "a_mandat": false,
+    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "07 février 2027",
+    "date_iso": "2027-02-07",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "51d769677fa7fe33",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "PASSAGE DE FLECHES JEUNES | Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "09 février 2027",
+    "date_iso": "2027-02-09",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "fa8458e58fa88da4",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs confirmé 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "10 février 2027",
+    "date_iso": "2027-02-10",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "23cb4ea2f3ba0315",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "12 février 2027",
+    "date_iso": "2027-02-12",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
     "id": "92650011786fe591",
     "source": "CR Grand Est",
     "infos": "CONCCOURS JEUNES",
@@ -1885,6 +2084,18 @@
     "date_ajout": "28/12/2026 14:06"
   },
   {
+    "id": "0f6df1cec1263cac",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "13 février 2027",
+    "date_iso": "2027-02-13",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
     "id": "4f19d89acf194518",
     "source": "CD 28 (Eure-et-Loir)",
     "infos": "NATURE",
@@ -1895,6 +2106,30 @@
     "date_concours": "14 février 2027",
     "date_iso": "2027-02-14",
     "date_ajout": "28/12/2026 14:06"
+  },
+  {
+    "id": "52a3d473a1d93cff",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à 18m | CHAMPIONNAT REGIONAL SALLE | Individuel Tir à 18m 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 13 au 14 février 2027",
+    "date_iso": "2027-02-14",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "6a22db9b70e61cab",
+    "source": "CR Grand Est",
+    "infos": "CHAMPIONAT DEPARTEMENTAL SALLE 2027 ADULTES",
+    "a_mandat": false,
+    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 13 au 14 février 2027",
+    "date_iso": "2027-02-14",
+    "date_ajout": "28/12/2026 16:19"
   },
   {
     "id": "c672985bbf6b7d95e4474befdf2905a6",
@@ -1910,6 +2145,210 @@
     "sources": [
       "CD 34 (Hérault)"
     ]
+  },
+  {
+    "id": "98231052b224fdb2",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "24 février 2027",
+    "date_iso": "2027-02-24",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "2fddf349c8cabc50",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "CHALLENGE JEUNES | Individuel Loisirs débutants 2027 | Rencontre jeunes débutants",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "27 février 2027",
+    "date_iso": "2027-02-27",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "e18f96279b2301be",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à 18m | Individuel Tir à 18m 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "28 février 2027",
+    "date_iso": "2027-02-28",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "2711bd2104dd6ba6",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "SALLE",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "06 mars 2027",
+    "date_iso": "2027-03-06",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
+    "id": "0bcbc4701a062c46",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "SALLE",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "07 mars 2027",
+    "date_iso": "2027-03-07",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
+    "id": "39995b4495f2f349",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à 18m | Individuel Tir à 18m 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 05 au 07 mars 2027",
+    "date_iso": "2027-03-07",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "a0f96da92b9f477d",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 09 au 11 mars 2027",
+    "date_iso": "2027-03-11",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "2637c117d26d205b",
+    "source": "CR Grand Est",
+    "infos": "CHALLENGE US",
+    "a_mandat": false,
+    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "13 mars 2027",
+    "date_iso": "2027-03-13",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "f0037f21f81e8783",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs confirmé 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "13 mars 2027",
+    "date_iso": "2027-03-13",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "f12320cc264a0776",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "SALLE",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "13 mars 2027",
+    "date_iso": "2027-03-13",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
+    "id": "34e116eab26b8425",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir en Campagne | TIR CAMPAGNE CHAMOUSSET | Individuel Tir en Campagne 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 13 au 14 mars 2027",
+    "date_iso": "2027-03-14",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "a0e7dc178d8d7d32",
+    "source": "CR Grand Est",
+    "infos": "TROPHÉE DES MIXTES DEPARTEMENTAL",
+    "a_mandat": false,
+    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "14 mars 2027",
+    "date_iso": "2027-03-14",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "edc2be77a07c7527",
+    "source": "CD 34 (Hérault)",
+    "infos": "15 mars :",
+    "a_mandat": true,
+    "url": "https://www.cd34tirarc.com/wp-content/uploads/2026/02/2026-03-15-Mandat-Lunel-salle.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "15 mars 2027",
+    "date_iso": "2027-03-15",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
+    "id": "1b1f0a633fd6fcc9",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "20 mars 2027",
+    "date_iso": "2027-03-20",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "52ef89778c92ed6d",
+    "source": "CR Grand Est",
+    "infos": "TROPHEE DU PRINTEMPS",
+    "a_mandat": false,
+    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "20 mars 2027",
+    "date_iso": "2027-03-20",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "0e64695629dc2ad3",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 20 au 21 mars 2027",
+    "date_iso": "2027-03-21",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "ebc97ffd86cdb68e",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "23 mars 2027",
+    "date_iso": "2027-03-23",
+    "date_ajout": "28/12/2026 16:19"
   },
   {
     "id": "73e961e72a3526f495b70d8c2541a638",
@@ -1945,6 +2384,102 @@
     ]
   },
   {
+    "id": "7a4fce4ff7d46ecf",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "SPECIAL JEUNES ET ADULTES DEBUTANTS | Individuel Loisirs débutants 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "27 mars 2027",
+    "date_iso": "2027-03-27",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "efd9639bbe075ea5",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "Campagne",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "28 mars 2027",
+    "date_iso": "2027-03-28",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
+    "id": "31385ff55e42c7e7",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "03 avril 2027",
+    "date_iso": "2027-04-03",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "17741bb68e538488",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir 3D | CONCOURS 3D - 2 | Individuel Tir sur cible 3D 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "04 avril 2027",
+    "date_iso": "2027-04-04",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "f5b377f3d9a3bbfb",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "EVENEMENT INTERNE PASSAGE DE FLÈCHES JEUNES | Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "06 avril 2027",
+    "date_iso": "2027-04-06",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "09e942d5851b2bdd",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs confirmé 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "07 avril 2027",
+    "date_iso": "2027-04-07",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "b0d36d6c355e31e6",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "08 avril 2027",
+    "date_iso": "2027-04-08",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "2511d58a5e684bf1",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "CHALENGE JEUNE TIR NATURE | Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "10 avril 2027",
+    "date_iso": "2027-04-10",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
     "id": "b86c9b23cff183b7",
     "source": "CR Auvergne-Rhône-Alpes",
     "infos": "Tir en Campagne | TIR CAMPAGNE AUX GARNIERS | Individuel Tir en Campagne 2027 | 🧭 336.3 km de Vitry",
@@ -1955,10 +2490,19 @@
     "date_concours": "Du 10 au 11 avril 2027",
     "date_iso": "2027-04-11",
     "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 336.3,
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "distance_vitry_km": 336.3
+  },
+  {
+    "id": "fbcd64b17fb9dc78",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir Beursault | CONCOURS BEURSAULT | Individuel Tir Beursault 2027 | Beursault sélectif",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 09 au 11 avril 2027",
+    "date_iso": "2027-04-11",
+    "date_ajout": "28/12/2026 16:19"
   },
   {
     "id": "06db1d7ca808ae392d1edc187a9f7b59",
@@ -1974,6 +2518,42 @@
     "sources": [
       "CD 34 (Hérault)"
     ]
+  },
+  {
+    "id": "bc6e543776741e22",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | CD01 TAE JEUNES STE JULIE | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "14 avril 2027",
+    "date_iso": "2027-04-14",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "18185fc0b4256c2f",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE LYON 8 - DRE CO | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "17 avril 2027",
+    "date_iso": "2027-04-17",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "0ccc7ae9e8e84a72",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir 3D | CONCOURS TIR À L'ARC 3D VOIRON | Individuel Tir sur cible 3D 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 17 au 18 avril 2027",
+    "date_iso": "2027-04-18",
+    "date_ajout": "28/12/2026 16:19"
   },
   {
     "id": "849e65de6b56e21d",
@@ -2003,6 +2583,30 @@
     ]
   },
   {
+    "id": "dc57bf0727269238",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE JEUNES | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "21 avril 2027",
+    "date_iso": "2027-04-21",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "11af371d07e593c3",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "24/04/2027",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "24 avril 2027",
+    "date_iso": "2027-04-24",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
     "id": "81d7330cd9beb25e",
     "source": "CR Auvergne-Rhône-Alpes",
     "infos": "Tir en Campagne | CAMPAGNE BOIS NOIRS JOUR 1 | Individuel Tir en Campagne 2027 | 🧭 400.0 km de Vitry",
@@ -2016,6 +2620,30 @@
     "distance_vitry_km": 400.0
   },
   {
+    "id": "9484eae44d804298",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir Nature | TIR NATURE DES DAHUS SAMEDI 2 DÉPARTS | Individuel Tir Parcours Nature 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "24 avril 2027",
+    "date_iso": "2027-04-24",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "bf29beca1523d3d8",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir 3D | 3 D AUREC | Individuel Tir sur cible 3D 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 24 au 25 avril 2027",
+    "date_iso": "2027-04-25",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
     "id": "c663ab131dc6930b",
     "source": "CR Auvergne-Rhône-Alpes",
     "infos": "Tir en Campagne | CAMPAGNE BOIS NOIRS JOUR 2 | Individuel Tir en Campagne 2027 | 🧭 400.0 km de Vitry",
@@ -2027,6 +2655,42 @@
     "date_iso": "2027-04-25",
     "date_ajout": "28/12/2026 14:06",
     "distance_vitry_km": 400.0
+  },
+  {
+    "id": "88df64d54e734aad",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE DU MERCREDI | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "28 avril 2027",
+    "date_iso": "2027-04-28",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "8b0d57c2364c69f2",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "1er mai 2027",
+    "date_iso": "2027-05-01",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "c96e982a9a77c528",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE - CHALLENGE MANCHE 1 | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 1er au 02 mai 2027",
+    "date_iso": "2027-05-02",
+    "date_ajout": "28/12/2026 16:19"
   },
   {
     "id": "8bd1007fbde5027d704ad53439571fd2",
@@ -2056,6 +2720,126 @@
     "date_ajout": "28/12/2026 14:07"
   },
   {
+    "id": "fc2248c3ba5fd527",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "06 mai 2027",
+    "date_iso": "2027-05-06",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "f48fc887d9ce2963",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | Uniquement equipe TAE Dep 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "08 mai 2027",
+    "date_iso": "2027-05-08",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "7a55ba00b7d3868f",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE + DRE POULIES MANCHE 2 | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 08 au 09 mai 2027",
+    "date_iso": "2027-05-09",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "0ed105661894368d",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "12 mai 2027",
+    "date_iso": "2027-05-12",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "4b55411372284fe4",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "15 mai 2027",
+    "date_iso": "2027-05-15",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "ce82da6b790c266c",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "15/05/2027",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "15 mai 2027",
+    "date_iso": "2027-05-15",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
+    "id": "84ff0ac19392a6cf",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE DI ET DN JAI | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 15 au 16 mai 2027",
+    "date_iso": "2027-05-16",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "effd414495a9a179",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE DU MERCREDI | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "19 mai 2027",
+    "date_iso": "2027-05-19",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "0cd563838d13fa5b",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "22/05/2027",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "22 mai 2027",
+    "date_iso": "2027-05-22",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
+    "id": "40c873b9741046a0",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir 3D | CONCOURS 3D ARCHERS DU GAVOT J1 | Individuel Tir sur cible 3D 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "22 mai 2027",
+    "date_iso": "2027-05-22",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
     "id": "15abb8c93baa5a4a",
     "source": "CR Auvergne-Rhône-Alpes",
     "infos": "CONCOURS 3D AMICAL | Individuel Loisirs débutants et confirmés 2027",
@@ -2066,6 +2850,30 @@
     "date_concours": "Du 22 au 23 mai 2027",
     "date_iso": "2027-05-23",
     "date_ajout": "28/12/2026 14:06"
+  },
+  {
+    "id": "680aa3adedf2e574",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "23/05/2027",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "23 mai 2027",
+    "date_iso": "2027-05-23",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
+    "id": "ab08b8b432cc01a7",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | DEPARTEMENTAL TAE DI / DN | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 22 au 23 mai 2027",
+    "date_iso": "2027-05-23",
+    "date_ajout": "28/12/2026 16:19"
   },
   {
     "id": "08daecdbacd02f33",
@@ -2080,6 +2888,66 @@
     "date_ajout": "28/12/2026 14:06"
   },
   {
+    "id": "325637ce4a0cf29c",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "26 mai 2027",
+    "date_iso": "2027-05-26",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "6f1cd7abae841875",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TIR A L ARC EXTERIEUR | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "29 mai 2027",
+    "date_iso": "2027-05-29",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "cf7e39b13a267fcd",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "29/05/2027",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "29 mai 2027",
+    "date_iso": "2027-05-29",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
+    "id": "667021ad3caacb1d",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "30/05/2027",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "30 mai 2027",
+    "date_iso": "2027-05-30",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
+    "id": "77728445d6481a53",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE DI/DN | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "30 mai 2027",
+    "date_iso": "2027-05-30",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
     "id": "3b76fcc8131e4548",
     "source": "CD 34 (Hérault)",
     "infos": "– TAE",
@@ -2090,6 +2958,78 @@
     "date_concours": "31 mai 2027",
     "date_iso": "2027-05-31",
     "date_ajout": "28/12/2026 14:06"
+  },
+  {
+    "id": "0e267f1222671f62",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAEDI DN JEUNES | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 juin 2027",
+    "date_iso": "2027-06-02",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "98b52000691d9eca",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "TAE",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "05 juin 2027",
+    "date_iso": "2027-06-05",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
+    "id": "d91c9d2a5002183e",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "DEBUTANT EXTERIEUR | Individuel Loisirs débutants 2027 | Rencontre jeunes débutants",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "05 juin 2027",
+    "date_iso": "2027-06-05",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "dce35abcc62db239",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 05 au 06 juin 2027",
+    "date_iso": "2027-06-06",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "eded88ac441f21a1",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "SPECIAL JEUNES & ADULTES DEBUTANTS | Individuel Loisirs débutants 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "09 juin 2027",
+    "date_iso": "2027-06-09",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "22a7b2bbd69b4ed7",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE INDIV - SUPPORT REGIONAL PARA TAE | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "12 juin 2027",
+    "date_iso": "2027-06-12",
+    "date_ajout": "28/12/2026 16:19"
   },
   {
     "id": "26722586e4ccba42",
@@ -2105,6 +3045,126 @@
     "distance_vitry_km": 426.6
   },
   {
+    "id": "7ef0650bb90cf3ab",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir Beursault | CHAMPIONNAT DÉPARTEMENTAL BEURSAULT | Individuel Tir Beursault 2027 | Beursault sélectif",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 11 au 13 juin 2027",
+    "date_iso": "2027-06-13",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "be7391f1de76dda9",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "EVENEMENT INTERNE PASSAGE DE FLECHES JEUNES | Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "15 juin 2027",
+    "date_iso": "2027-06-15",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "30a112ef23875c4f",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE DU MERCREDI | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "16 juin 2027",
+    "date_iso": "2027-06-16",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "8edcde42c1a52f77",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "17 juin 2027",
+    "date_iso": "2027-06-17",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "1f752cc5f0bef50c",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE LES ARCHERS DU FAUCIGNY | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "18 juin 2027",
+    "date_iso": "2027-06-18",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "c3017afffb712d25",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir 3D | TIR 3D A SEPTEME | Individuel Tir sur cible 3D 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "19 juin 2027",
+    "date_iso": "2027-06-19",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "0b99d184a0119b3f",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir en Campagne | TIR EN CAMPAGNE DE CHEVALEREUSE | Individuel Tir en Campagne 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "20 juin 2027",
+    "date_iso": "2027-06-20",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "5d4276de133372e8",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "23 juin 2027",
+    "date_iso": "2027-06-23",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "19db8cd717708eb9",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "26 juin 2027",
+    "date_iso": "2027-06-26",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "4bee136973f9b10e",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | REGIONAL TAE DI ADULTES | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 26 au 27 juin 2027",
+    "date_iso": "2027-06-27",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
     "id": "8f20609fb09b4247",
     "source": "CR Auvergne-Rhône-Alpes",
     "infos": "Tir 3D | TIR 3D AUX GARNIERS | Individuel Tir sur cible 3D 2027 | 🧭 336.3 km de Vitry",
@@ -2118,6 +3178,18 @@
     "distance_vitry_km": 336.3
   },
   {
+    "id": "500408c6251302b0",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "03/07/2027",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "03 juillet 2027",
+    "date_iso": "2027-07-03",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
     "id": "7718bd2063968f9a",
     "source": "CR Auvergne-Rhône-Alpes",
     "infos": "Tir à l'Arc Extérieur | REGIONAL TAE DI JEUNES | Individuel Tir TAE 2027 | 🧭 426.7 km de Vitry",
@@ -2129,6 +3201,186 @@
     "date_iso": "2027-07-04",
     "date_ajout": "28/12/2026 14:06",
     "distance_vitry_km": 426.7
+  },
+  {
+    "id": "4de8fad4d3dd85a2",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE YZEURE | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "10 juillet 2027",
+    "date_iso": "2027-07-10",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "9d145f1d586f5b36",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | TAE YZEURE | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "11 juillet 2027",
+    "date_iso": "2027-07-11",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "d4e5cd2c782581c4",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir 3D | TIR 3D LA FECLAZ | Individuel Tir sur cible 3D 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "17 juillet 2027",
+    "date_iso": "2027-07-17",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "ab80e9d46ed8d941",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir 3D | TIR 3D LA FECLAZ | Individuel Tir sur cible 3D 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "18 juillet 2027",
+    "date_iso": "2027-07-18",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "8e3e16b074d949cc",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 21 au 22 juillet 2027",
+    "date_iso": "2027-07-22",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "6db88d113b8f9063",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | CHAMPIONNAT DE FRANCE JEUNES PAR EQUIPE DE CLUBS | Uniquement equipe TAE Dep 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "23 juillet 2027",
+    "date_iso": "2027-07-23",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "ca9c3267122d4516",
+    "source": "CD 28 (Eure-et-Loir)",
+    "infos": "3D",
+    "a_mandat": false,
+    "url": "https://www.archers28.fr/index.php/calendrier-cd28",
+    "cp": "",
+    "ville": "",
+    "date_concours": "24 juillet 2027",
+    "date_iso": "2027-07-24",
+    "date_ajout": "28/12/2026 16:20"
+  },
+  {
+    "id": "1daec555998e5325",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir à l'Arc Extérieur | Individuel Tir TAE 2027",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 24 au 25 juillet 2027",
+    "date_iso": "2027-07-25",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "580e735fe06cb97e",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2028",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "03 septembre 2027",
+    "date_iso": "2027-09-03",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "b70adc69aff40b57",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2028",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "04 septembre 2027",
+    "date_iso": "2027-09-04",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "473ddab0c0e9e89f",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir Beursault | REGIONAL BEURSAULT + CHPT CD69 | Individuel Tir Beursault 2028 | Beursault sélectif",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 03 au 05 septembre 2027",
+    "date_iso": "2027-09-05",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "18a122a3d0235796",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Individuel Loisirs débutants et confirmés 2028",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "08 septembre 2027",
+    "date_iso": "2027-09-08",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "5b45cded071d9986",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir en Campagne | Individuel Tir en Campagne 2028",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 18 au 19 septembre 2027",
+    "date_iso": "2027-09-19",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "124747e38b8a9cff",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir Nature | NATURE A SEPTEME | Individuel Tir Parcours Nature 2028",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "25 septembre 2027",
+    "date_iso": "2027-09-25",
+    "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "e58c9e1bedcdb13b",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "Tir en Campagne | CAMPAGNE UGINE | Individuel Tir en Campagne 2028",
+    "a_mandat": false,
+    "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 25 au 26 septembre 2027",
+    "date_iso": "2027-09-26",
+    "date_ajout": "28/12/2026 16:19"
   },
   {
     "id": "00c198c9b531af24",
@@ -2174,18 +3426,6 @@
     "sources": [
       "CR Bretagne"
     ]
-  },
-  {
-    "id": "0b42d95a970c905261c88b635a8a9209",
-    "source": "CD 94 (Val-de-Marne)",
-    "infos": "Quotas cd94 Salle",
-    "a_mandat": true,
-    "url": "https://arc-cd94.fr/wp-content/uploads/2026/12/REGLEMENT_CHAMPIONNATS_DEPARTMENTAUX_2027_VF.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "0e82bfe88fbfe7db",
@@ -2255,7 +3495,7 @@
   {
     "id": "1743ede71f54552b",
     "source": "CR Nouvelle-Aquitaine",
-    "infos": "Réglement CR Campagne | Règlement Chpt Rég. 3D | Règlement Chpt Rég. Nature",
+    "infos": "",
     "a_mandat": true,
     "url": "https://www.crnata.fr/download/mandat-type-cr-campagne/",
     "cp": "",
@@ -2370,18 +3610,6 @@
     "date_ajout": "28/12/2026 14:24"
   },
   {
-    "id": "2e3fee7355797078",
-    "source": "CD 94 (Val-de-Marne)",
-    "infos": "Encandrant-Fédéral",
-    "a_mandat": true,
-    "url": "https://arc-cd94.fr/wp-content/uploads/2025/05/Reglement-formation-cd94.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 15:03"
-  },
-  {
     "id": "372bab67c2f3dd37",
     "source": "CD 95 (Val-d'Oise)",
     "infos": "Salle –",
@@ -2461,7 +3689,6 @@
     "sources": [
       "FFTA Officiel (p.2)",
       "FFTA Officiel (p.1)",
-      "CD 34 (Hérault)",
       "FFTA Officiel (p.3)",
       "FFTA Officiel (p.4)",
       "FFTA Officiel (p.5)",
@@ -2471,7 +3698,8 @@
       "FFTA Officiel (p.9)",
       "FFTA Officiel (p.10)",
       "FFTA Officiel (p.11)",
-      "FFTA Officiel (p.12)"
+      "FFTA Officiel (p.12)",
+      "CD 34 (Hérault)"
     ]
   },
   {
@@ -2632,21 +3860,6 @@
     "date_ajout": "28/12/2026 14:24",
     "sources": [
       "CR Bretagne"
-    ]
-  },
-  {
-    "id": "5f83db66baea69c8",
-    "source": "CD 94 (Val-de-Marne)",
-    "infos": "Quotas cd94 Salle | Jeunes | Inscriptions pour la DR Jeunes 2024 | CPS Jeunes photo 2022 | Encandrant-Fédéral",
-    "a_mandat": true,
-    "url": "https://arc-cd94.fr/wp-content/uploads/2026/12/REGLEMENT_CHAMPIONNATS_DEPARTMENTAUX_2027_VF.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CD 94 (Val-de-Marne)"
     ]
   },
   {
@@ -2864,21 +4077,6 @@
     "date_concours": "",
     "date_iso": "",
     "date_ajout": "28/12/2026 14:24"
-  },
-  {
-    "id": "af70708cfc6f5d0dc04d09fb4e44f1b2",
-    "source": "CR Bretagne",
-    "infos": "FITA SALLE TARGET | Individuel",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-RIEC-SUR-BELON-20-decembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
   },
   {
     "id": "af9fe29c25eb8d354e15c9d47ec26f69",
