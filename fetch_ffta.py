@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 
 BASE_URL = "https://www.ffta.fr/competitions"
 OUT_FILE = "mandats-ffta.json"
-MAX_PAGES = int(os.getenv("FFTA_MAX_PAGES", "140"))
+MAX_PAGES = int(os.getenv("FFTA_MAX_PAGES", "40"))
 
 VITRY_LAT, VITRY_LON = 48.7872, 2.3900
 
@@ -78,16 +78,51 @@ def detect_discipline(text):
     return ""
 
 
+def extract_location(raw_text):
+    cp = ""
+    ville = ""
+
+    # 1. Code postal à 5 chiffres + ville juste après
+    cp_match = re.search(r"\b(\d{5})\b", raw_text)
+    if cp_match:
+        cp = cp_match.group(1)
+        after_cp = raw_text[cp_match.end():].strip(" -–|,()/")
+        m = re.match(r"([A-Za-zÀ-ÖØ-öø-ÿ'’\- ]{2,45})", after_cp)
+        if m:
+            ville = m.group(1).strip(" -–|,")
+
+    # 2. Motif "à VILLE (91)" ou "VILLE (91)" ou "VILLE - 91"
+    if not ville:
+        m = re.search(r"(?:\bà\s+|[-–|]\s*)([A-Za-zÀ-ÖØ-öø-ÿ'’\- ]{2,40}?)\s*[\(\[]\s*(97\d|2A|2B|\d{2})\s*[\)\]]", raw_text, re.I)
+        if m:
+            ville = m.group(1).strip(" -–|,")
+            dep = m.group(2).upper()
+            if not cp:
+                cp = f"{dep}000" if len(dep) == 2 else f"{dep}00"
+
+    # 3. Motif "CP / département" isolé si ville toujours absente
+    if not cp:
+        dep_match = re.search(r"[\(\[]\s*(97\d|2A|2B|\d{2})\s*[\)\]]|\bdept\.?\s*(97\d|2A|2B|\d{2})\b", raw_text, re.I)
+        if dep_match:
+            dep = (dep_match.group(1) or dep_match.group(2)).upper()
+            cp = f"{dep}000" if len(dep) == 2 else f"{dep}00"
+
+    return ville, cp
+
+
 def geocode_city(ville, cp, cache):
     key = f"{cp}|{ville}".lower()
     if key in cache:
         return cache[key]
     try:
-        r = requests.get(
-            "https://geo.api.gouv.fr/communes",
-            params={"codePostal": cp, "nom": ville, "fields": "centre", "limit": 1},
-            timeout=10,
-        )
+        params = {"nom": ville, "fields": "centre", "limit": 1}
+        if re.fullmatch(r"\d{5}", cp or "") and not cp.endswith("000"):
+            params["codePostal"] = cp
+        elif cp:
+            dep = cp[:3] if cp.startswith(("97", "98")) else cp[:2]
+            params["codeDepartement"] = dep
+
+        r = requests.get("https://geo.api.gouv.fr/communes", params=params, timeout=10)
         data = r.json()
         if data and "centre" in data[0]:
             lon, lat = data[0]["centre"]["coordinates"]
@@ -166,17 +201,9 @@ def parse_html(html, geo_cache, stats):
         titre = title_el.get_text(" ", strip=True) if title_el else "Concours FFTA"
 
         date_iso = parse_date_iso(raw_text)
-        cp_match = re.search(r"\b(\d{5})\b", raw_text)
-        cp = cp_match.group(1) if cp_match else ""
-
-        ville = ""
-        if cp_match:
-            after_cp = raw_text[cp_match.end():].strip(" -–|,")
-            ville_match = re.match(r"([A-Za-zÀ-ÖØ-öø-ÿ'’\- ]{2,40})", after_cp)
-            if ville_match:
-                ville = ville_match.group(1).strip()
-
+        ville, cp = extract_location(raw_text)
         discipline = detect_discipline(raw_text)
+
         pdf_link = card.select_one('a[href$=".pdf"], a[href*="mandat"]')
         a_mandat = bool(pdf_link)
         mandat_url = urljoin(BASE_URL, pdf_link["href"]) if pdf_link else url
@@ -186,12 +213,15 @@ def parse_html(html, geo_cache, stats):
             continue
         if not ville:
             stats["missing_ville"] += 1
+            if stats["debug_missing_ville"] < 5:
+                stats["debug_missing_ville"] += 1
+                print("DEBUG sans ville:", raw_text[:200])
             continue
         if not discipline:
             stats["missing_discipline"] += 1
             continue
 
-        lat, lon = geocode_city(ville, cp, geo_cache) if cp else (None, None)
+        lat, lon = geocode_city(ville, cp, geo_cache) if ville else (None, None)
         dist = haversine_km(VITRY_LAT, VITRY_LON, lat, lon) if lat is not None else None
 
         items.append({
@@ -213,7 +243,13 @@ def parse_html(html, geo_cache, stats):
 def main():
     session = requests.Session()
     geo_cache = {}
-    stats = {"raw_cards": 0, "missing_date": 0, "missing_ville": 0, "missing_discipline": 0}
+    stats = {
+        "raw_cards": 0,
+        "missing_date": 0,
+        "missing_ville": 0,
+        "missing_discipline": 0,
+        "debug_missing_ville": 0,
+    }
     all_items = []
     seen = set()
 
