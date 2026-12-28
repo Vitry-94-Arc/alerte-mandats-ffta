@@ -37,7 +37,7 @@
   <div class="container">
     <header>
       <h1>🎯 Calendrier & Mandats Tir à l'Arc</h1>
-      <p>Tous les concours (avec et sans mandat) • Mise à jour automatique toutes les 30 minutes</p>
+      <p>Concours à venir uniquement • Dates harmonisées • Mise à jour toutes les 30 minutes</p>
     </header>
 
     <div class="filtres">
@@ -125,20 +125,96 @@
       "91":"Essonne (91)","92":"Hauts-de-Seine (92)","93":"Seine-Saint-Denis (93)","94":"Val-de-Marne (94)","95":"Val-d'Oise (95)","97":"Outre-Mer (97)"
     };
 
-    function extraireDateConcours(texte) {
-      // Plage de dates ex: 12/01/2026 au 14/01/2026 ou 12-13/01/2026
-      const plage = texte.match(/\b(\d{1,2}\s*(?:au|et|-|\/)\s*\d{1,2}[\/.-]\d{1,2}(?:[\/.-]\d{2,4})?)\b/i);
-      if (plage) return plage[1];
+    const MOIS_FR = [
+      "janvier", "février", "mars", "avril", "mai", "juin",
+      "juillet", "août", "septembre", "octobre", "novembre", "décembre"
+    ];
 
-      // Date numérique ex: 15/02/2026 ou 15-02-2026
-      const num = texte.match(/\b(\d{1,2}[\/.-]\d{1,2}(?:[\/.-]\d{2,4})?)\b/);
-      if (num) return num[1];
+    const MOIS_VERS_NUM = {
+      "janvier": 1, "janv": 1, "jan": 1,
+      "février": 2, "fevrier": 2, "févr": 2, "fevr": 2, "fev": 2,
+      "mars": 3, "mar": 3,
+      "avril": 4, "avr": 4,
+      "mai": 5,
+      "juin": 6,
+      "juillet": 7, "juil": 7,
+      "août": 8, "aout": 8,
+      "septembre": 9, "sept": 9, "sep": 9,
+      "octobre": 10, "oct": 10,
+      "novembre": 11, "nov": 11,
+      "décembre": 12, "decembre": 12, "déc": 12, "dec": 12
+    };
 
-      // Date textuelle ex: 15 janvier 2026 ou 15-16 mars
-      const txt = texte.match(/\b(\d{1,2}(?:\s*(?:au|et|-)\s*\d{1,2})?\s+(?:janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)(?:\s+\d{4})?)\b/i);
-      if (txt) return txt[1];
+    function normaliserAnnee(anStr, moisNum) {
+      const auj = new Date();
+      const anCourant = auj.getFullYear();
+      const moisCourant = auj.getMonth() + 1;
+      if (anStr) {
+        const a = parseInt(anStr, 10);
+        return a < 100 ? 2000 + a : a;
+      }
+      // Si l'année n'est pas écrite : si on est en fin d'année (oct-déc) et le concours est en janv-mai, c'est l'année suivante
+      if (moisCourant >= 10 && moisNum <= 5) {
+        return anCourant + 1;
+      }
+      return anCourant;
+    }
 
-      return "Date non précisée";
+    function formaterDateFR(dateObj) {
+      const j = dateObj.getDate() === 1 ? "1er" : String(dateObj.getDate()).padStart(2, "0");
+      const m = MOIS_FR[dateObj.getMonth()];
+      const a = dateObj.getFullYear();
+      return `${j} ${m} ${a}`;
+    }
+
+    function analyserDateConcours(texte) {
+      // 1. Format plage numérique : ex "12 au 14/01/2027" ou "12-13/02/2027"
+      const plageNum = texte.match(/\b(\d{1,2})\s*(?:au|et|-)\s*(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b/i);
+      if (plageNum) {
+        const j1 = parseInt(plageNum[1], 10);
+        const j2 = parseInt(plageNum[2], 10);
+        const m = parseInt(plageNum[3], 10);
+        const a = normaliserAnnee(plageNum[4], m);
+        const dDebut = new Date(a, m - 1, j1);
+        const dFin = new Date(a, m - 1, j2, 23, 59, 59);
+        const libelle = j1 === j2
+          ? formaterDateFR(dDebut)
+          : `Du ${j1 === 1 ? '1er' : String(j1).padStart(2, '0')} au ${formaterDateFR(dFin)}`;
+        return { libelle, dateFin: dFin, dateTri: dDebut.getTime() };
+      }
+
+      // 2. Format numérique simple : ex "15/02/2027" ou "15-02-27"
+      const num = texte.match(/\b(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b/);
+      if (num) {
+        const j = parseInt(num[1], 10);
+        const m = parseInt(num[2], 10);
+        if (m >= 1 && m <= 12 && j >= 1 && j <= 31) {
+          const a = normaliserAnnee(num[3], m);
+          const dDebut = new Date(a, m - 1, j);
+          const dFin = new Date(a, m - 1, j, 23, 59, 59);
+          return { libelle: formaterDateFR(dDebut), dateFin: dFin, dateTri: dDebut.getTime() };
+        }
+      }
+
+      // 3. Format textuel : ex "15 janvier 2027" ou "15-16 mars" ou "15 au 16 mars 2027"
+      const txt = texte.match(/\b(\d{1,2})(?:\s*(?:au|et|-)\s*(\d{1,2}))?\s+(janvier|janv\.?|février|fevrier|févr\.?|mars|avril|avr\.?|mai|juin|juillet|juil\.?|août|aout|septembre|sept\.?|octobre|oct\.?|novembre|nov\.?|décembre|decembre|déc\.?)\s*(\d{4})?\b/i);
+      if (txt) {
+        const j1 = parseInt(txt[1], 10);
+        const j2 = txt[2] ? parseInt(txt[2], 10) : j1;
+        const moisCle = txt[3].toLowerCase().replace('.', '');
+        const m = MOIS_VERS_NUM[moisCle];
+        if (m) {
+          const a = normaliserAnnee(txt[4], m);
+          const dDebut = new Date(a, m - 1, j1);
+          const dFin = new Date(a, m - 1, j2, 23, 59, 59);
+          const libelle = j1 === j2
+            ? formaterDateFR(dDebut)
+            : `Du ${j1 === 1 ? '1er' : String(j1).padStart(2, '0')} au ${formaterDateFR(dFin)}`;
+          return { libelle, dateFin: dFin, dateTri: dDebut.getTime() };
+        }
+      }
+
+      return { libelle: "Date à confirmer", dateFin: null, dateTri: Number.MAX_SAFE_INTEGER };
     }
 
     function extraireLieu(item) {
@@ -146,17 +222,14 @@
       let codeDep = null;
       let ville = null;
 
-      // Recherche Code Postal + Ville (ex: 44310 Saint-Philbert-de-Grand-Lieu)
       const matchCPVille = item.infos.match(/\b(\d{2})\d{3}\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\s-]{2,32})/);
       if (matchCPVille) {
         codeDep = matchCPVille[1];
         ville = matchCPVille[2].split('|')[0].trim();
       } else {
-        // Recherche CP seul
         const matchCP = texte.match(/\b(\d{2})\d{3}\b/);
         if (matchCP) codeDep = matchCP[1];
 
-        // Recherche département entre parenthèses ex: Nantes (44)
         const matchVilleDep = item.infos.match(/([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\s-]{2,30})\s*\((\d{2}|2A|2B)\)/);
         if (matchVilleDep) {
           ville = matchVilleDep[1].split('|').pop().trim();
@@ -167,7 +240,6 @@
         }
       }
 
-      // Si aucune ville explicite n'est isolée, prendre le premier segment descriptif du concours
       if (!ville) {
         const segments = item.infos.split('|').map(s => s.trim()).filter(s => s.length > 2 && !/^\d{1,2}[\/.-]\d{1,2}/.test(s));
         ville = segments.length > 0 ? segments[0].slice(0, 45) : "Ville non précisée";
@@ -215,19 +287,31 @@
         const rep = await fetch('mandats.json?v=' + Date.now());
         if (!rep.ok) throw new Error("Fichier mandats.json introuvable");
         const bruts = await rep.json();
-        tousLesConcours = bruts.map(m => {
-          const lieu = extraireLieu(m);
-          return {
-            ...m,
-            a_mandat: m.a_mandat !== undefined ? m.a_mandat : true,
-            date_concours: extraireDateConcours(m.infos),
-            ville: lieu.ville,
-            region: lieu.region,
-            departement: lieu.departement,
-            lieu_complet: lieu.affichage,
-            discipline: detecterDiscipline(m)
-          };
-        });
+        const maintenant = new Date();
+        maintenant.setHours(0, 0, 0, 0);
+
+        tousLesConcours = bruts
+          .map(m => {
+            const lieu = extraireLieu(m);
+            const dateInfo = analyserDateConcours(m.infos);
+            return {
+              ...m,
+              a_mandat: m.a_mandat !== undefined ? m.a_mandat : true,
+              date_concours: dateInfo.libelle,
+              date_fin: dateInfo.dateFin,
+              date_tri: dateInfo.dateTri,
+              ville: lieu.ville,
+              region: lieu.region,
+              departement: lieu.departement,
+              lieu_complet: lieu.affichage,
+              discipline: detecterDiscipline(m)
+            };
+          })
+          // Exclure automatiquement tous les concours dont la date est passée
+          .filter(m => !m.date_fin || m.date_fin >= maintenant)
+          // Trier chronologiquement du plus proche au plus lointain
+          .sort((a, b) => a.date_tri - b.date_tri);
+
         remplirSources();
         afficher();
       } catch (e) {
@@ -270,7 +354,7 @@
         (!texte || m.infos.toLowerCase().includes(texte) || m.lieu_complet.toLowerCase().includes(texte) || m.source.toLowerCase().includes(texte))
       );
 
-      document.getElementById('compteur').textContent = `${filtres.length} concours affiché(s)`;
+      document.getElementById('compteur').textContent = `${filtres.length} concours à venir affiché(s)`;
       const conteneur = document.getElementById('liste');
       conteneur.innerHTML = filtres.map(m => `
         <div class="carte ${m.a_mandat ? '' : 'sans-mandat'}">
