@@ -619,6 +619,22 @@
       }[c]));
     }
 
+    function isAutoSummaryTitle(text) {
+      const s = String(text || "").trim();
+      if (!s) return true;
+      if (/🧭|\bkm de vitry\b/i.test(s)) return true;
+      if (s.includes("|") && /\b(18\s*m|25\s*m|3\s*d|nature|campagne|beursault|tae|f[ée]d[ée]ral|individuel|[ée]quipe|salle|ext[ée]rieur)\b/i.test(s)) {
+        return true;
+      }
+      return false;
+    }
+
+    function getDisplayTitle(item) {
+      const titre = String(item.titre || "").trim();
+      if (titre && !isAutoSummaryTitle(titre)) return titre;
+      return "";
+    }
+
     function escapeIcs(v) {
       return String(v || "")
         .replace(/\\/g, "\\\\")
@@ -648,7 +664,8 @@
 
       const disc = detectDiscipline(item);
       const location = formatVilleRegionDep(item);
-      const summary = `${item.titre || item.infos || "Concours Tir à l'Arc"} (${disc})`;
+      const baseTitle = getDisplayTitle(item) || "Concours Tir à l'Arc";
+      const summary = `${baseTitle} (${disc})`;
       const descLines = [
         `Discipline : ${disc}`,
         `Lieu : ${location}`,
@@ -704,7 +721,7 @@
       }
       if (newly.length) {
         saveAlerts();
-        const names = newly.map(x => x.ville || x.titre).slice(0, 3).join(", ");
+        const names = newly.map(x => x.ville || getDisplayTitle(x) || "Concours").slice(0, 3).join(", ");
         showBanner(`🔔 Mandat disponible sur ${newly.length} concours suivi(s) : ${names}`);
         if ("Notification" in window && Notification.permission === "granted") {
           new Notification("Mandat tir à l'arc disponible", { body: names });
@@ -775,7 +792,8 @@
         if (rayon > 0 && (typeof dist !== "number" || dist > rayon)) return false;
 
         if (q) {
-          const blob = `${item.titre || ""} ${item.date_concours || ""} ${item.date_iso || ""} ${formatVilleRegionDep(item)} ${disc} ${item.infos || ""}`.toLowerCase();
+          const displayTitle = getDisplayTitle(item);
+          const blob = `${displayTitle} ${item.date_concours || ""} ${item.date_iso || ""} ${formatVilleRegionDep(item)} ${disc}`.toLowerCase();
           if (!blob.includes(q)) return false;
         }
         return true;
@@ -808,6 +826,8 @@
         const distText = typeof dist === "number" ? `${dist} km de Vitry-sur-Seine` : "Distance non renseignée";
         const dateLabel = item.date_concours || item.date_iso;
         const hasDate = Boolean(toIcsDateRange(item.date_iso));
+        const displayTitle = getDisplayTitle(item);
+        const titleHtml = displayTitle ? `<h2 class="title">${escapeHtml(displayTitle)}</h2>` : "";
 
         const alertClass = watched ? (isReady ? "alert-ready" : "alert-on") : "";
         const alertText = watched
@@ -826,7 +846,7 @@
                 </div>
                 <span class="status-tag ${isReady ? "ok" : "wait"}">${isReady ? "Mandat PDF" : "Sans mandat"}</span>
               </div>
-              <h2 class="title">${escapeHtml(item.titre || item.infos || "Concours Tir à l'Arc")}</h2>
+              ${titleHtml}
               <ul class="specs">
                 <li><span class="label">Date</span><span class="val date-val">${escapeHtml(dateLabel)}</span></li>
                 <li><span class="label">Ville</span><span class="val">${escapeHtml(lieu)}</span></li>
