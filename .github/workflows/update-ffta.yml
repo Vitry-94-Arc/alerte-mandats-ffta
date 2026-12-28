@@ -1,0 +1,35 @@
+name: Mise à jour mandats FFTA
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # Tous les jours à 06h00 UTC
+  workflow_dispatch:       # Permet aussi de lancer manuellement en 1 clic
+
+permissions:
+  contents: write
+
+jobs:
+  update-ffta:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances
+        run: pip install requests beautifulsoup4
+
+      - name: Exécuter fetch_ffta.py
+        run: python fetch_ffta.py
+
+      - name: Enregistrer mandats-ffta.json si modifié
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mandats-ffta.json
+          git diff --cached --quiet || git commit -m "chore: mise à jour mandats-ffta.json"
+          git push
