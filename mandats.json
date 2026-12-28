@@ -1,5 +1,461 @@
 [
   {
+    "source": "Inscript'Arc",
+    "url": "https://longueval-tae.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnie D'arc De Longueval | (Affiliation FFTA n°0702060) | du 12/06/2027 au 13/06/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://stquentin-campagne.inscriptarc.fr/",
+    "infos": "Organisé par : Saint-quentin Tir A L'arc | (Affiliation FFTA n°0702061) | du 12/06/2027 au 13/06/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://clairoix-beursault.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnie D'arc De Clairoix | (Affiliation FFTA n°0760149) | du 12/06/2027 au 27/06/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://heyrieux-3d.inscriptarc.fr/",
+    "infos": "Organisé par : Cie D'archers D'heyrieux | (Affiliation FFTA n°0138114) | du 22/05/2027 au 23/05/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://clairoix-taen.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnie D'arc De Clairoix | (Affiliation FFTA n°0760149) | du 15/05/2027 au 17/05/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://stquentin-nature.inscriptarc.fr/",
+    "infos": "Organisé par : Saint-quentin Tir A L'arc | (Affiliation FFTA n°0702061) | du 01/05/2027 au 02/05/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://onnaingeoise-sottises.inscriptarc.fr/",
+    "infos": "Organisé par : La Flèche Onnaingeoise | (Affiliation FFTA n°0759345) | du 10/04/2027 au 11/04/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://longueval-campagne.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnie D'arc De Longueval | (Affiliation FFTA n°0702060) | du 20/03/2027 au 21/03/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://tir-ogateaux-jussy.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnie D'arc De Jussy | (Affiliation FFTA n°0702022) | du 20/03/2027 au 21/03/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://tournoi-proarchery.inscriptarc.fr/",
+    "infos": "Organisé par : La Compagnie Des Archers Fresnois | (Département 59) | le 20/03/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://debutants-salle-stpoldeleon.inscriptarc.fr/",
+    "infos": "Organisé par : Cie D Arc Saint Pol De Leon | (Affiliation FFTA n°0329039) | le 14/03/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cdnta-trophee-mixte.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Nord | (Affiliation FFTA n°0759000) | le 13/03/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://tournoi-u11u13-stpoldeleon.inscriptarc.fr/",
+    "infos": "Organisé par : Cie D Arc Saint Pol De Leon | (Affiliation FFTA n°0329039) | le 13/03/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://tir-oeuf-boudin.inscriptarc.fr/",
+    "infos": "Organisé par : Les Archers De Noyon | (Affiliation FFTA n°0760170) | du 06/03/2027 au 07/03/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://pontremois-3dindoor.inscriptarc.fr/",
+    "infos": "Organisé par : Les Archers Pont Rémois | (Département 80) | du 20/02/2027 au 21/02/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://crhdf-salle-s1s2.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Regional Des Hauts De France | (Affiliation FFTA n°0700000) | du 20/02/2027 au 21/02/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://archers3rivieres-chocolat.inscriptarc.fr/",
+    "infos": "Organisé par : Les Archers Des 3 Rivieres - Hirson | (Affiliation FFTA n°0702085) | du 13/02/2027 au 14/02/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://crhdf-salle-jeunes-s3-bb.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Regional Des Hauts De France | (Affiliation FFTA n°0700000) | du 13/02/2027 au 14/02/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://murois-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Club Des Archers Murois | (Affiliation FFTA n°0138104) | du 06/02/2027 au 07/02/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://ogs-660.inscriptarc.fr/",
+    "infos": "Organisé par : Olympique De Grande Synthe Tir A L'arc | (Affiliation FFTA n°0759100) | le 06/02/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cdta-aisne-salle-we2-seringes.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Aisne | (Affiliation FFTA n°0702000) | du 06/02/2027 au 07/02/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://plougasnou-salle-debutants.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnie D'arc De Plougasnou | (Affiliation FFTA n°0329027) | le 31/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://plougasnou-tournoi-u11u13.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnie D'arc De Plougasnou | (Affiliation FFTA n°0329027) | le 30/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://chpt-76-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Seine Maritime | (Affiliation FFTA n°0976000) | du 30/01/2027 au 31/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://albertville-salle.inscriptarc.fr/",
+    "infos": "Organisé par : 1ere Cie D'albertville | (Affiliation FFTA n°0173227) | du 30/01/2027 au 31/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd62-salle.inscriptarc.fr/",
+    "infos": "Organisé par : La Fleche Airoise | (Affiliation FFTA n°0762291) | du 30/01/2027 au 31/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://rives-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Cie Des Archers De Rives | (Affiliation FFTA n°0138107) | du 30/01/2027 au 31/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://lesulis-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Archers Terre Brulee | (Affiliation FFTA n°0891174) | du 30/01/2027 au 31/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://chptnord-salle-s1s2.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Nord | (Affiliation FFTA n°0759000) | du 30/01/2027 au 31/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cdta-aisne-salle-we1-villers.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Aisne | (Affiliation FFTA n°0702000) | du 30/01/2027 au 31/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd22-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Cotes D'armor | (Affiliation FFTA n°0322000) | du 30/01/2027 au 31/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd86-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Vienne | (Affiliation FFTA n°1086000) | du 30/01/2027 au 31/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://archerschatillonnais-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Les Archers Chatillonnais | (Affiliation FFTA n°0101005) | du 30/01/2027 au 31/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://archerscouturois-tremplin.inscriptarc.fr/",
+    "infos": "Organisé par : Les Archers La Couturois | (Affiliation FFTA n°0762284) | le 24/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd59-salle-jeunes.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Nord | (Affiliation FFTA n°0759000) | le 24/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://chpt-jeunes-76-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Seine Maritime | (Affiliation FFTA n°0976000) | le 24/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://sainsenamienois-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Club De Tir A L'arc De Sains En Amienois | (Affiliation FFTA n°0780308) | du 23/01/2027 au 24/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://sotteville-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Cie Des Archers Sottevillais | (Affiliation FFTA n°0976087) | du 23/01/2027 au 24/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://lesarchersdelovalie-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Les Archers De L Ovalie | (Affiliation FFTA n°0138102) | du 23/01/2027 au 24/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd59-salle-s3-bb.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Nord | (Affiliation FFTA n°0759000) | le 23/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd92-salle-adultes.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Hauts De Seine | (Affiliation FFTA n°0892000) | du 23/01/2027 au 24/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd91-salle.inscriptarc.fr/",
+    "infos": "Organisé par : C.d. Tir A L'arc Essonne | (Affiliation FFTA n°0891000) | le 23/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://lesarchersdelovalie-challengejeunes.inscriptarc.fr/",
+    "infos": "Organisé par : Les Archers De L Ovalie | (Affiliation FFTA n°0138102) | le 23/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd56-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Morbihan | (Affiliation FFTA n°0356000) | du 23/01/2027 au 24/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd91-salle-jeunes.inscriptarc.fr/",
+    "infos": "Organisé par : C.d. Tir A L'arc Essonne | (Affiliation FFTA n°0891000) | le 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://finoise-salle.inscriptarc.fr/",
+    "infos": "Organisé par : La Flèche Finoise | (Affiliation FFTA n°0225127) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://lille-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Cie D'arc De Lille | (Affiliation FFTA n°0759103) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://st-raphael-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnie Des Archers De Saint-raphaël/valescure | (Affiliation FFTA n°1383128) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://brouchy-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Cie D'arc De Brouchy | (Affiliation FFTA n°0780305) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://lievin-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnons Du Tir A L'arc | (Affiliation FFTA n°0762276) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://vaumoise-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Cie D'arc De Vaumoise | (Affiliation FFTA n°0760144) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://rondeaisne-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Ronde De L'aisne | (Département 2) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd75-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Paris | (Affiliation FFTA n°0875000) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://championnat-rsa-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Ronde Du Sud De L'aisne | (Département 2) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd92-salle-jeunes.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Hauts De Seine | (Affiliation FFTA n°0892000) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://finistere-equipe-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Finistere | (Affiliation FFTA n°0329000) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd56-salle-equipes.inscriptarc.fr/",
+    "infos": "Organisé par : Comite Departemental Morbihan | (Affiliation FFTA n°0356000) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://saintquay-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnie D'archers Du Sud Goelo | (Affiliation FFTA n°0322019) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://cd95-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnie D'arc Villiers Le Bel | (Affiliation FFTA n°0895284) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://1acm-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Les Archers Du Canton De Montluel | (Affiliation FFTA n°0101011) | du 16/01/2027 au 17/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://merville-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnie Saint Georges De Merville | (Affiliation FFTA n°0914001) | le 16/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://besancon-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Arc Club Bisontin | (Affiliation FFTA n°0225026) | du 09/01/2027 au 10/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://clairoix-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Compagnie D'arc De Clairoix | (Affiliation FFTA n°0760149) | du 09/01/2027 au 10/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://braine-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Cie D'arc De Braine | (Affiliation FFTA n°0702001) | du 09/01/2027 au 10/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://epouville-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Arc Club D'epouville | (Affiliation FFTA n°0976122) | du 09/01/2027 au 10/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://chevalereuse-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Les Archers De Chevalereuse | (Affiliation FFTA n°0138081) | du 09/01/2027 au 10/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://asal-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Asal | (Affiliation FFTA n°0356118) | du 09/01/2027 au 10/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://vuc-salle.inscriptarc.fr/",
+    "infos": "Organisé par : V.u.c. Tir A L'arc | (Affiliation FFTA n°0759129) | du 09/01/2027 au 10/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://poissy-salle.inscriptarc.fr/",
+    "infos": "Organisé par : As Poissy Tir A L'arc | (Affiliation FFTA n°0878116) | du 09/01/2027 au 10/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://carquefou-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Archers De L'erdre | (Affiliation FFTA n°1244009) | du 09/01/2027 au 10/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://laflecheairoise-salle.inscriptarc.fr/",
+    "infos": "Organisé par : La Fleche Airoise | (Affiliation FFTA n°0762291) | du 09/01/2027 au 10/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://paris-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Les Archers De Paris | (Affiliation FFTA n°0875006) | du 09/01/2027 au 10/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://chevilly-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Cie D'arc Elan | (Affiliation FFTA n°0894249) | du 09/01/2027 au 10/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://chateauneufdufaou-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Les Archers De L'aulne | (Affiliation FFTA n°0329043) | du 02/01/2027 au 03/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "Inscript'Arc",
+    "url": "https://auffay-salle.inscriptarc.fr/",
+    "infos": "Organisé par : Cie Des Archers D Auffay | (Affiliation FFTA n°0976105) | du 02/01/2027 au 03/01/2027 | Mandat | Inscription | Archers Inscrits",
+    "date_ajout": "28/12/2026 13:38"
+  },
+  {
+    "source": "FFTA Officiel",
+    "url": "https://www.ffta.fr/vie-sportive/sante-et-tir-larc-en-competition/les-recommandations-medicales",
+    "infos": "Les recommandations médicales",
+    "date_ajout": "28/12/2026 13:37"
+  },
+  {
     "source": "CD 94 (Val-de-Marne)",
     "url": "https://arc-cd94.fr/mandat-du-concours-de-vincennes/",
     "infos": "Mandat du concours de Vincennes | 20 septembre 2026 | / | La 1ère Compagnie d’arc de Vincennes vous invitent à participer au Concour 2x18m le Samedi 31 Octobre et Dimanche 1 Novembre 2026 ,Sélectif au Championnat de FranceLIEU DU CONCOURS :",
