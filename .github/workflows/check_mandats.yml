@@ -5,12 +5,18 @@ on:
     - cron: '*/30 * * * *'
   workflow_dispatch:
 
+concurrency:
+  group: mandats-scraper
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -19,11 +25,25 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
 
-      - name: Install dependencies
-        run: |
-          pip install -r requirements.txt
-          playwright install --with-deps chromium
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+
+      - name: Install Chromium (Playwright)
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: playwright install --with-deps chromium
+
+      - name: Install Chromium system deps (if cached)
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        run: playwright install-deps chromium
 
       - name: Run scraper
         env:
@@ -31,9 +51,19 @@ jobs:
           WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
         run: python scraper.py
 
+      - name: Validate JSON files
+        run: |
+          python -c "import json; json.load(open('mandats.json', encoding='utf-8')); json.load(open('mandats_vus.json', encoding='utf-8'))"
+
       - name: Commit memory
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add mandats_vus.json mandats.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update mandats" && git push)
+          if git diff --staged --quiet; then
+            echo "Aucun changement détecté."
+          else
+            git commit -m "Update mandats"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push
+          fi
