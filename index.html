@@ -307,7 +307,7 @@
         <div class="brand-badge">10</div>
         <div>
           <h1>Concours &amp; Alertes Mandat</h1>
-          <p>Vue inspirée TenTenTen · Distances calculées depuis Vitry-sur-Seine</p>
+          <p>Résultats complets uniquement (date, ville, discipline) · Distances depuis Vitry-sur-Seine</p>
         </div>
       </div>
       <div class="top-actions">
@@ -328,8 +328,8 @@
     <section class="filters">
       <div class="filters-row">
         <input id="search" type="search" placeholder="Rechercher un club, une ville, un département, une région..." />
-        <select id="depFilter">
-          <option value="">Tous départements</option>
+        <select id="regionFilter">
+          <option value="">Toutes régions</option>
         </select>
         <select id="rayonFilter">
           <option value="">Toutes distances</option>
@@ -364,6 +364,8 @@
     const STORAGE_KEY = "ttt_mandat_alerts_v1";
     const VITRY_LAT = 48.7872;
     const VITRY_LON = 2.3900;
+
+    const UNKNOWN_RE = /^(?:à\s*confirmer|a\s*confirmer|nc|n\/?a|ind[ée]termin[ée]|non\s*pr[ée]cis[ée]|ville\s*[àa]\s*pr[ée]ciser|france)$/i;
 
     const DISCIPLINE_THEMES = {
       "18m":       { color: "#38bdf8", bg: "rgba(56, 189, 248, 0.16)",  border: "rgba(56, 189, 248, 0.45)" },
@@ -529,13 +531,13 @@
     function getRegion(item) {
       if (item.region) return String(item.region).trim();
       const dep = getDep(item);
-      return DEP_TO_REGION[dep] || "Région non précisée";
+      return DEP_TO_REGION[dep] || "";
     }
 
     function formatVilleRegionDep(item) {
-      const ville = String(item.ville || "Ville à préciser").trim();
+      const ville = String(item.ville || "").trim();
       const dep = getDep(item);
-      const region = getRegion(item);
+      const region = getRegion(item) || "Région non précisée";
       const depLabel = dep ? (DEP_NAMES[dep] ? `${dep} - ${DEP_NAMES[dep]}` : dep) : "département inconnu";
       return `${ville} (${region}, ${depLabel})`;
     }
@@ -568,8 +570,17 @@
       if (/beursault/.test(blob)) return "Beursault";
       if (/\b(tae|fita|wa)\b/.test(blob)) return "TAE";
       if (/f[ée]d[ée]ral/.test(blob)) return "Fédéral";
-      if (/25\s*m/.test(blob)) return "25m";
-      return "18m";
+      if (/\b25\s*m\b/.test(blob)) return "25m";
+      if (/\b(?:2\s*x\s*)?18\s*m\b|salle/.test(blob)) return "18m";
+      return "";
+    }
+
+    function isCompleteResult(item) {
+      const hasDate = Boolean(toIcsDateRange(item.date_iso) || (item.date_concours && !UNKNOWN_RE.test(String(item.date_concours).trim())));
+      const ville = String(item.ville || "").trim();
+      const hasVille = Boolean(ville && !UNKNOWN_RE.test(ville));
+      const hasDiscipline = Boolean(detectDiscipline(item));
+      return hasDate && hasVille && hasDiscipline;
     }
 
     function getDisciplineTheme(disc) {
@@ -721,7 +732,7 @@
 
     function render() {
       const q = document.getElementById("search").value.trim().toLowerCase();
-      const dep = document.getElementById("depFilter").value;
+      const region = document.getElementById("regionFilter").value;
       const rayon = parseFloat(document.getElementById("rayonFilter").value || "0");
       const sortBy = document.getElementById("sortBy").value;
 
@@ -729,7 +740,7 @@
       document.getElementById("watchlistTab").textContent = `Mes alertes (${alertCount})`;
 
       let list = state.items.filter(item => {
-        if (isDocNoise(item)) return false;
+        if (isDocNoise(item) || !isCompleteResult(item)) return false;
         const watched = Boolean(state.alerts[item.id]);
         if (state.tab === "ready" && !item.a_mandat) return false;
         if (state.tab === "pending" && item.a_mandat) return false;
@@ -737,7 +748,7 @@
 
         const disc = detectDiscipline(item);
         if (state.discipline !== "Toutes" && disc !== state.discipline) return false;
-        if (dep && getDep(item) !== dep) return false;
+        if (region && getRegion(item) !== region) return false;
 
         const dist = getDistanceVitry(item);
         if (rayon > 0 && (typeof dist !== "number" || dist > rayon)) return false;
@@ -758,11 +769,11 @@
 
       const readyCount = list.filter(x => x.a_mandat).length;
       document.getElementById("stats").textContent =
-        `${list.length} concours · ${readyCount} avec mandat`;
+        `${list.length} concours complets · ${readyCount} avec mandat`;
 
       const grid = document.getElementById("grid");
       if (!list.length) {
-        grid.innerHTML = `<div class="empty">Aucun concours pour ces critères.</div>`;
+        grid.innerHTML = `<div class="empty">Aucun concours complet pour ces critères.</div>`;
         return;
       }
 
@@ -792,7 +803,7 @@
               </div>
               <h2 class="title">${escapeHtml(item.titre || item.infos || "Concours Tir à l'Arc")}</h2>
               <ul class="specs">
-                <li><span class="label">Date</span><span class="val">${escapeHtml(item.date_concours || item.date_iso || "À confirmer")}</span></li>
+                <li><span class="label">Date</span><span class="val">${escapeHtml(item.date_concours || item.date_iso)}</span></li>
                 <li><span class="label">Ville</span><span class="val">${escapeHtml(lieu)}</span></li>
                 <li><span class="label">Discipline</span><span class="val disc-val">${escapeHtml(disc)}</span></li>
                 <li><span class="label">Distance</span><span class="val">${escapeHtml(distText)}</span></li>
@@ -819,25 +830,26 @@
 
     async function init() {
       renderPills();
+      let rawItems = DEMO_ITEMS;
       try {
         const res = await fetch("./mandats.json?t=" + Date.now());
         if (!res.ok) throw new Error("no json");
         const data = await res.json();
-        state.items = Array.isArray(data) && data.length ? data : DEMO_ITEMS;
-      } catch {
-        state.items = DEMO_ITEMS;
-      }
+        if (Array.isArray(data) && data.length) rawItems = data;
+      } catch {}
 
-      const deps = [...new Set(state.items.map(getDep).filter(Boolean))].sort();
-      const depSelect = document.getElementById("depFilter");
-      deps.forEach(d => {
+      state.items = rawItems.filter(item => !isDocNoise(item) && isCompleteResult(item));
+
+      const regions = [...new Set(state.items.map(getRegion).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+      const regionSelect = document.getElementById("regionFilter");
+      regions.forEach(r => {
         const opt = document.createElement("option");
-        opt.value = d;
-        opt.textContent = DEP_NAMES[d] ? `${d} — ${DEP_NAMES[d]}` : `Département ${d}`;
-        depSelect.appendChild(opt);
+        opt.value = r;
+        opt.textContent = r;
+        regionSelect.appendChild(opt);
       });
 
-      ["search", "depFilter", "rayonFilter", "sortBy"].forEach(id => {
+      ["search", "regionFilter", "rayonFilter", "sortBy"].forEach(id => {
         document.getElementById(id).addEventListener("input", render);
         document.getElementById(id).addEventListener("change", render);
       });
