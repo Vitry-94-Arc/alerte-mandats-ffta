@@ -145,7 +145,7 @@
     async function chargerConcours() {
       try {
         const rep = await fetch('mandats.json?v=' + Date.now());
-        if (!rep.ok) throw new Error();
+        if (!rep.ok) throw new Error("Fichier mandats.json introuvable");
         const bruts = await rep.json();
         tousLesConcours = bruts.map(m => ({
           ...m,
@@ -156,7 +156,7 @@
         remplirSources();
         afficher();
       } catch (e) {
-        document.getElementById('compteur').textContent = "Aucun concours chargé. Lancez le workflow dans l'onglet Actions de GitHub.";
+        document.getElementById('compteur').textContent = "Aucun concours chargé (le fichier mandats.json est encore vide ou en cours de création).";
       }
     }
 
@@ -173,3 +173,55 @@
 
     function reinitialiserFiltres() {
       document.getElementById('recherche').value = '';
+      document.getElementById('filtreStatut').value = '';
+      document.getElementById('filtreRegion').value = '';
+      document.getElementById('filtreDiscipline').value = '';
+      document.getElementById('filtreSource').value = '';
+      afficher();
+    }
+
+    function afficher() {
+      const texte = document.getElementById('recherche').value.toLowerCase();
+      const statut = document.getElementById('filtreStatut').value;
+      const region = document.getElementById('filtreRegion').value;
+      const discipline = document.getElementById('filtreDiscipline').value;
+      const source = document.getElementById('filtreSource').value;
+
+      const filtres = tousLesConcours.filter(m =>
+        (!statut || (statut === 'oui' && m.a_mandat) || (statut === 'non' && !m.a_mandat)) &&
+        (!region || m.region === region) &&
+        (!discipline || m.discipline === discipline) &&
+        (!source || m.source === source) &&
+        (!texte || m.infos.toLowerCase().includes(texte) || m.source.toLowerCase().includes(texte))
+      );
+
+      document.getElementById('compteur').textContent = `${filtres.length} concours affiché(s)`;
+      const conteneur = document.getElementById('liste');
+      conteneur.innerHTML = filtres.map(m => `
+        <div class="carte">
+          <div style="flex:1; min-width:260px;">
+            <div class="badges">
+              <span class="badge ${m.a_mandat ? 'badge-ok' : 'badge-attente'}">${m.a_mandat ? '📄 Mandat disponible' : '⏳ Mandat à venir'}</span>
+              <span class="badge badge-source">${m.source}</span>
+              <span class="badge badge-region">${m.region}</span>
+              <span class="badge badge-disc">${m.discipline}</span>
+              <span class="date">Repéré le ${m.date_ajout || ''}</span>
+            </div>
+            <div class="infos">${m.infos}</div>
+          </div>
+          <a class="btn ${m.a_mandat ? '' : 'btn-gris'}" href="${m.url}" target="_blank" rel="noopener">
+            ${m.a_mandat ? '📄 Ouvrir le mandat' : '🔗 Voir la fiche'}
+          </a>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('recherche').addEventListener('input', afficher);
+    document.getElementById('filtreStatut').addEventListener('change', afficher);
+    document.getElementById('filtreRegion').addEventListener('change', afficher);
+    document.getElementById('filtreDiscipline').addEventListener('change', afficher);
+    document.getElementById('filtreSource').addEventListener('change', afficher);
+    chargerConcours();
+  </script>
+</body>
+</html>
