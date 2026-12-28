@@ -445,7 +445,7 @@ def extraire_lieu_depuis_texte(texte):
             ville = ville[0].upper() + ville[1:]
             return cp, ville
 
-    m_par = re.search(r"\b([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\-\s]{2,30})\s*\(((?:0[1-9]\vert{}[1-8]\d\vert{}9[0-5]\vert{}2A\vert{}2B))\)", propre)
+    m_par = re.search(r"\b([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'\-\s]{2,30})\s*\(((?:0[1-9]|[1-8]\d|9[0-5]|2A|2B))\)", propre)
     if m_par:
         ville = m_par.group(1).strip(" -'").title()
         dep = m_par.group(2).upper()
@@ -526,4 +526,438 @@ def analyser_pdf_mandat(url_pdf, source_nom="", infos_fallback=""):
             if dep:
                 cp = f"{dep}000"
 
-        date_fr, date_iso = extraire_date
+        date_fr, date_iso = extraire_date_mandat_fiable(texte_pdf)
+        if not date_fr:
+            date_fr, date_iso = extraire_date_depuis_texte(infos_fallback)
+
+        return (
+            nettoyer_champ_inconnu(cp),
+            nettoyer_champ_inconnu(ville),
+            nettoyer_champ_inconnu(date_fr),
+            date_iso,
+        )
+    except Exception as e:
+        print(f"[Info PDF] Lecture impossible pour {url_pdf} : {e}")
+        return None, None, None, None
+
+
+def correspond_aux_filtres(texte):
+    texte_min = texte.lower()
+    if DISCIPLINES_VOULUES and not any(d.lower() in texte_min for d in DISCIPLINES_VOULUES):
+        return False
+    if DEPARTEMENTS:
+        if not any(re.search(rf"(?:\b|\(){dep}(?:\d{{3}}|\b|\))", texte) for dep in DEPARTEMENTS):
+            return False
+    return True
+
+
+def est_en_france(item):
+    texte = f"{item.get('cp', '')} {item.get('ville', '')} {item.get('infos', '')} {item.get('url', '')}".lower()
+
+    if any(re.search(rf"\b{re.escape(mot)}\b", texte) for mot in PAYS_ET_ZONES_HORS_FRANCE):
+        return False
+
+    url_host = urlparse(item.get("url", "")).netloc.lower()
+    if re.search(r"\.(sg|be|ch|lu|de|it|es|uk|ca|nl|pt|at|pl)$", url_host):
+        return False
+
+    cp = (item.get("cp") or "").strip().upper()
+    dep_cp = cp[:3] if cp.startswith(("97", "98")) else cp[:2]
+    if dep_cp in DEPARTEMENTS_FR:
+        return True
+
+    if re.search(r"\b(world archery|coupe du monde|world cup|international)\b", texte):
+        return False
+
+    if DEPARTEMENTS and any(d.upper() in DEPARTEMENTS_FR for d in DEPARTEMENTS):
+        if any(re.search(rf"(?:\b|\(){re.escape(d.lower())}(?:\d{{3}}|\b|\))", texte) for d in DEPARTEMENTS):
+            return True
+
+    source = (item.get("source") or "").lower()
+    return source.startswith(("ffta", "cr ", "cd "))
+
+
+def est_entree_agregat_ou_incomplete(item):
+    infos = (item.get("infos") or "").strip()
+    infos_min = infos.lower()
+
+    if re.search(
+        r"\b(tous les championnats|tous les concours|toutes les comp[ée]titions|calendrier g[ée]n[ée]ral|liste des mandats)\b",
+        infos_min,
+    ):
+        return True
+
+    if re.search(
+        r"\b(d[ée]partement non pr[ée]cis[ée]|lieu non pr[ée]cis[ée]|date non pr[ée]cis[ée]|non renseign[ée]|à d[ée]finir)\b",
+        infos_min,
+    ):
+        return True
+
+    if re.search(r"\bdu\s+[^,|]{1,40}\s+au\s*(?:,|$|\|)", infos_min):
+        return True
+
+    cp = (item.get("cp") or "").strip()
+    ville = (item.get("ville") or "").strip()
+    if not item.get("a_mandat") and not cp and not ville:
+        return True
+
+    return False
+
+
+def normaliser_texte_comparaison(texte):
+    if not texte:
+        return ""
+    s = unicodedata.normalize("NFD", texte.lower())
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+    s = re.sub(r"https?://\S+", " ", s)
+    s = re.sub(r"[^a-z0-9\s]", " ", s)
+    tokens = [t for t in s.split() if len(t) > 1 and t not in MOTS_VIDE_CONCOURS]
+    return " ".join(tokens)
+
+
+def extraire_discipline_canonique(item):
+    texte = f"{item.get('infos', '')} {item.get('url', '')}".lower()
+    trouvees = [nom for nom, motif in DISCIPLINES_CANONIQUES if re.search(motif, texte)]
+    return ",".join(sorted(set(trouvees)))
+
+
+def score_similarite_concours(a, b):
+    sig_a = normaliser_texte_comparaison(f"{a.get('ville', '')} {a.get('cp', '')} {(a.get('infos', '')[:140])}")
+    sig_b = normaliser_texte_comparaison(f"{b.get('ville', '')} {b.get('cp', '')} {(b.get('infos', '')[:140])}")
+    if not sig_a or not sig_b:
+        return 0.0
+
+    ratio = SequenceMatcher(None, sig_a, sig_b).ratio()
+    set_a, set_b = set(sig_a.split()), set(sig_b.split())
+    jaccard = len(set_a & set_b) / len(set_a | set_b) if (set_a | set_b) else 0.0
+    return max(ratio, jaccard)
+
+
+def sont_concours_similaires(a, b):
+    date_a, date_b = (a.get("date_iso") or ""), (b.get("date_iso") or "")
+    if date_a and date_b and date_a != date_b:
+        return False
+
+    disc_a, disc_b = extraire_discipline_canonique(a), extraire_discipline_canonique(b)
+    if disc_a and disc_b and not (set(disc_a.split(",")) & set(disc_b.split(","))):
+        return False
+
+    meme_lieu = bool(a.get("cp") and a.get("cp") == b.get("cp")) or bool(
+        a.get("ville") and normaliser_texte_comparaison(a["ville"]) == normaliser_texte_comparaison(b.get("ville", ""))
+    )
+    seuil = 0.55 if (date_a and date_b and disc_a and disc_b and meme_lieu) else 0.72
+    return score_similarite_concours(a, b) >= seuil
+
+
+def fusionner_deux_concours(principal, secondaire):
+    score_p = int(bool(principal.get("a_mandat"))) * 10 + len(principal.get("infos", ""))
+    score_s = int(bool(secondaire.get("a_mandat"))) * 10 + len(secondaire.get("infos", ""))
+    base, autre = (principal, secondaire) if score_p >= score_s else (secondaire, principal)
+
+    fusion = dict(base)
+    for champ in ("cp", "ville", "date_concours", "date_iso", "distance_vitry_km"):
+        if not fusion.get(champ) and autre.get(champ) is not None:
+            fusion[champ] = autre[champ]
+
+    if autre.get("a_mandat") and not fusion.get("a_mandat"):
+        fusion["a_mandat"] = True
+        fusion["url"] = autre.get("url") or fusion.get("url")
+    elif not fusion.get("url", "").lower().endswith(".pdf") and autre.get("url", "").lower().endswith(".pdf"):
+        fusion["url"] = autre["url"]
+
+    for cand in (principal.get("date_ajout"), secondaire.get("date_ajout")):
+        try:
+            dt_c = datetime.strptime(cand, "%d/%m/%Y %H:%M")
+            dt_f = datetime.strptime(fusion["date_ajout"], "%d/%m/%Y %H:%M")
+            if dt_c < dt_f:
+                fusion["date_ajout"] = cand
+        except Exception:
+            pass
+
+    sources = []
+    for src in (principal.get("sources") or [principal.get("source")], secondaire.get("sources") or [secondaire.get("source")]):
+        for s in (src if isinstance(src, list) else [src]):
+            if s and s not in sources:
+                sources.append(s)
+    if sources:
+        fusion["sources"] = sources
+
+    return fusion
+
+
+def fusionner_concours_similaires(concours_dict):
+    fusionnes = []
+    for item in concours_dict.values():
+        idx_match = next((i for i, exist in enumerate(fusionnes) if sont_concours_similaires(exist, item)), None)
+        if idx_match is None:
+            fusionnes.append(dict(item))
+        else:
+            fusionnes[idx_match] = fusionner_deux_concours(fusionnes[idx_match], item)
+    return {c["id"]: c for c in fusionnes}
+
+
+def generer_id_stable(source, date_iso, cp, ville, url, infos):
+    base = "|".join([
+        source.strip().lower(),
+        (date_iso or "").strip(),
+        (cp or "").strip(),
+        (ville or "").strip().lower(),
+        normaliser_url(url).lower() if url else re.sub(r"\W+", "", infos.lower())[:80],
+    ])
+    return hashlib.sha256(base.encode("utf-8")).hexdigest()[:16]
+
+
+def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True):
+    trouvailles = []
+    soup = BeautifulSoup(html, "html.parser")
+
+    blocs = soup.select("tr, article, .views-row, .event-item, .concours-item, .card, .download-item, li")
+    ids_locaux = set()
+
+    for bloc in blocs:
+        infos = " | ".join(bloc.stripped_strings)
+        infos = re.sub(r"\s+", " ", infos).strip()
+
+        if len(infos) < 20 or len(infos) > 480:
+            continue
+
+        lien_mandat = None
+        lien_fiche = base_url
+
+        for a in bloc.find_all("a", href=True):
+            txt_a = a.get_text(strip=True).lower()
+            href = a["href"].strip()
+            if not href or href.startswith("#") or href.startswith("javascript:") or href.startswith("mailto:"):
+                continue
+            url_abs = urljoin(base_url, href)
+
+            if (
+                "mandat" in txt_a
+                or "télécharger" in txt_a
+                or "telecharger" in txt_a
+                or href.lower().endswith(".pdf")
+            ):
+                lien_mandat = url_abs
+                break
+            if lien_fiche == base_url:
+                lien_fiche = url_abs
+
+        date_fr, date_iso = extraire_date_depuis_texte(infos)
+        a_mot_cle = re.search(
+            r"\b(18\s*m|2x18|3d|nature|campagne|tae|beursault|salle|ext[ée]rieur|f[ée]d[ée]ral|archers|tir|concours|championnat|mandat|loisirs|jeunes|para)\b",
+            infos,
+            re.I,
+        )
+
+        if not ((date_fr and a_mot_cle) or (lien_mandat and a_mot_cle)):
+            continue
+
+        cp, ville = extraire_lieu_depuis_texte(infos)
+        url_finale = lien_mandat if lien_mandat else lien_fiche
+        uid = generer_id_stable(source_nom, date_iso, cp, ville, url_finale, infos)
+
+        if uid in ids_locaux:
+            continue
+        ids_locaux.add(uid)
+
+        entree = {
+            "id": uid,
+            "source": source_nom,
+            "infos": infos[:280],
+            "a_mandat": bool(lien_mandat),
+            "url": url_finale,
+            "cp": nettoyer_champ_inconnu(cp),
+            "ville": nettoyer_champ_inconnu(ville),
+            "date_concours": nettoyer_champ_inconnu(date_fr),
+            "date_iso": date_iso or "",
+            "filtrer_dep": appliquer_filtre_dep,
+            "date_ajout": datetime.now().strftime("%d/%m/%Y %H:%M"),
+        }
+        if est_entree_agregat_ou_incomplete(entree):
+            continue
+
+        trouvailles.append(entree)
+
+    return trouvailles
+
+
+def scraper_urls_avec_navigateur(liste_pages):
+    resultats = []
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(user_agent=HEADERS["User-Agent"])
+            page = context.new_page()
+
+            for item in liste_pages:
+                try:
+                    page.goto(item["url"], wait_until="networkidle", timeout=30000)
+                    page.wait_for_timeout(2500)
+                    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                    page.wait_for_timeout(1500)
+                    html = page.content()
+                    trouves = extraire_tous_concours(
+                        html, item["url"], item["nom"], appliquer_filtre_dep=item.get("filtrer_dep", True)
+                    )
+                    print(f"[{item['nom']}] -> {len(trouves)} concours trouvés")
+                    resultats.extend(trouves)
+                except Exception as e:
+                    print(f"[Erreur page] {item['nom']} : {e}")
+
+            browser.close()
+    except Exception as e:
+        print(f"[Erreur Chromium] : {e}")
+    return resultats
+
+
+def main():
+    mandats_notifies = set(charger_json(FICHIER_MEMOIRE))
+    anciens_concours = {c.get("id", c.get("url")): c for c in charger_json(FICHIER_WEB)}
+    geocache = charger_geocache()
+    appels_geo_restants = MAX_APPELS_GEOCODAGE_PAR_RUN
+    tous_les_resultats = []
+
+    pages_dynamiques = []
+    for num_page in range(3):
+        url_ffta = f"https://www.ffta.fr/competitions?sort_by=start&sort_order=ASC&page={num_page}"
+        if DEPARTEMENTS:
+            url_ffta += "&" + "&".join([f"dep[]={d}" for d in DEPARTEMENTS])
+        pages_dynamiques.append({"nom": f"FFTA Officiel (p.{num_page + 1})", "url": url_ffta, "filtrer_dep": False})
+
+    pages_dynamiques.extend([
+        {"nom": "CR Île-de-France", "url": "https://tiralarcidf.com/pages/vs_concours.php", "filtrer_dep": True},
+        {"nom": "Inscript'Arc", "url": "https://www.inscriptarc.fr/competitions", "filtrer_dep": True},
+        {"nom": "KiTirOu", "url": "https://kitirou.com/calendrier-ffta", "filtrer_dep": True},
+        {"nom": "CR Auvergne-Rhône-Alpes", "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/", "filtrer_dep": True},
+        {"nom": "CR Grand Est", "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/", "filtrer_dep": True},
+        {"nom": "CR Normandie", "url": "https://tiralarc-normandie.fr/calendrier-hivernal-2026/", "filtrer_dep": True},
+    ])
+
+    tous_les_resultats.extend(scraper_urls_avec_navigateur(pages_dynamiques))
+
+    urls_deja_faites = {normaliser_url(p["url"]) for p in pages_dynamiques}
+    for site in SITES_COMITES:
+        if normaliser_url(site["url"]) in urls_deja_faites:
+            continue
+        try:
+            resp = requests.get(site["url"], headers=HEADERS, timeout=15)
+            resp.raise_for_status()
+            trouves = extraire_tous_concours(resp.text, site["url"], site["nom"], appliquer_filtre_dep=True)
+            if trouves:
+                print(f"[{site['nom']}] -> {len(trouves)} concours trouvés")
+            tous_les_resultats.extend(trouves)
+        except Exception as e:
+            print(f"[Erreur HTTP] {site['nom']} : {e}")
+
+    aujourdhui_iso = datetime.now().strftime("%Y-%m-%d")
+    nouvelles_alertes_whatsapp = []
+    pdfs_lus_ce_run = 0
+
+    for item in tous_les_resultats:
+        cid = item["id"]
+        ancien = anciens_concours.get(cid)
+
+        item["cp"] = nettoyer_champ_inconnu(item.get("cp"))
+        item["ville"] = nettoyer_champ_inconnu(item.get("ville"))
+        item["date_concours"] = nettoyer_champ_inconnu(item.get("date_concours"))
+
+        if ancien:
+            ancien_ville = nettoyer_champ_inconnu(ancien.get("ville"))
+            ancien_cp = nettoyer_champ_inconnu(ancien.get("cp"))
+            ancien_date = nettoyer_champ_inconnu(ancien.get("date_concours"))
+            if ancien_ville and ancien_date:
+                item["cp"] = ancien_cp or item["cp"]
+                item["ville"] = ancien_ville
+                item["date_concours"] = ancien_date
+                item["date_iso"] = ancien.get("date_iso", item["date_iso"])
+                if isinstance(ancien.get("distance_vitry_km"), (int, float)):
+                    item["distance_vitry_km"] = ancien["distance_vitry_km"]
+
+        if item["a_mandat"] and (not item["ville"] or not item["cp"] or not item["date_concours"]) and pdfs_lus_ce_run < 40:
+            cp_pdf, ville_pdf, date_fr_pdf, date_iso_pdf = analyser_pdf_mandat(
+                item["url"],
+                source_nom=item["source"],
+                infos_fallback=item["infos"],
+            )
+            pdfs_lus_ce_run += 1
+            if ville_pdf and not item["ville"]:
+                item["ville"] = ville_pdf
+            if cp_pdf and not item["cp"]:
+                item["cp"] = cp_pdf
+            if date_fr_pdf and not item["date_concours"]:
+                item["date_concours"] = date_fr_pdf
+                item["date_iso"] = date_iso_pdf or item["date_iso"]
+
+            lieu_prefixe = f"{item['cp']} {item['ville']}".strip()
+            if lieu_prefixe and lieu_prefixe not in item["infos"]:
+                item["infos"] = f"{lieu_prefixe} | {item['infos']}"[:300]
+
+        if not est_en_france(item) or est_entree_agregat_ou_incomplete(item):
+            continue
+
+        if item.pop("filtrer_dep", True) and not correspond_aux_filtres(f"{item['cp']} {item['ville']} {item['infos']}"):
+            continue
+
+        appels_geo_restants = enrichir_distance_vitry(item, geocache, appels_geo_restants)
+        item["infos"] = formater_infos_avec_distance(item)
+
+        if ancien:
+            item["date_ajout"] = ancien.get("date_ajout", item["date_ajout"])
+        anciens_concours[cid] = item
+
+        cle_notif = f"{cid}|{normaliser_url(item['url'])}"
+        est_futur = not item.get("date_iso") or item["date_iso"] >= aujourdhui_iso
+        if item["a_mandat"] and est_futur and cle_notif not in mandats_notifies:
+            mandats_notifies.add(cle_notif)
+            nouvelles_alertes_whatsapp.append(item)
+
+    if nouvelles_alertes_whatsapp:
+        if len(nouvelles_alertes_whatsapp) > MAX_ALERTES_DETAILLEES_WHATSAPP:
+            envoyer_whatsapp(
+                f"🎯 *{len(nouvelles_alertes_whatsapp)} nouveaux mandats détectés* (résumé activé pour éviter le spam). Consulte le listing : https://vitry-94-arc.github.io/alerte-mandats-ffta/"
+            )
+        else:
+            for i in range(0, len(nouvelles_alertes_whatsapp), 5):
+                lot = nouvelles_alertes_whatsapp[i:i + 5]
+                lignes = [f"🎯 *Nouveaux mandats disponibles ({len(lot)})* :\n"]
+                for it in lot:
+                    dist_str = f" ({it['distance_vitry_km']} km)" if isinstance(it.get("distance_vitry_km"), (int, float)) else ""
+                    lieu_str = (
+                        f"📍 {it['ville']} ({it['cp'][:2]}){dist_str} — "
+                        if it.get("ville") and it.get("cp")
+                        else (f"📍 {it['ville']}{dist_str} — " if it.get("ville") else "")
+                    )
+                    lignes.append(f"• *{it['source']}* : {lieu_str}{it['infos']}\n📄 {it['url']}\n")
+                envoyer_whatsapp("\n".join(lignes))
+
+    anciens_concours = fusionner_concours_similaires(anciens_concours)
+
+    liste_finale = [
+        c for c in anciens_concours.values()
+        if est_en_france(c)
+        and not est_entree_agregat_ou_incomplete(c)
+        and (not c.get("date_iso") or c["date_iso"] >= aujourdhui_iso)
+    ]
+
+    for c in liste_finale:
+        c["cp"] = nettoyer_champ_inconnu(c.get("cp"))
+        c["ville"] = nettoyer_champ_inconnu(c.get("ville"))
+        c["date_concours"] = nettoyer_champ_inconnu(c.get("date_concours"))
+        appels_geo_restants = enrichir_distance_vitry(c, geocache, appels_geo_restants)
+        c["infos"] = formater_infos_avec_distance(c)
+
+    liste_finale.sort(key=lambda x: (x.get("date_iso") or "9999-12-31", not x.get("a_mandat", False), x.get("id", "")))
+
+    nb_avec_distance = sum(1 for c in liste_finale if isinstance(c.get("distance_vitry_km"), (int, float)))
+
+    sauvegarder_geocache(geocache)
+    sauvegarder_json(FICHIER_MEMOIRE, sorted(mandats_notifies))
+    sauvegarder_json(FICHIER_WEB, liste_finale[:1000])
+    print(
+        f"✅ Terminé : {len(liste_finale)} concours en France à venir enregistrés "
+        f"({nb_avec_distance} avec distance Vitry, {pdfs_lus_ce_run} PDF analysés, {len(nouvelles_alertes_whatsapp)} nouveaux mandats)."
+    )
+
+
+if __name__ == "__main__":
+    main()
