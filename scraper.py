@@ -4,7 +4,7 @@ import json
 import os
 import re
 from datetime import datetime
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 from playwright.sync_api import sync_playwright
@@ -15,6 +15,7 @@ from pypdf import PdfReader
 # ==========================================
 DEPARTEMENTS = []  # Laisser vide [] pour toute la France, ou ex: ["44", "85", "49"]
 DISCIPLINES_VOULUES = []  # Laisser vide [] pour toutes, ou ex: ["18m", "3D", "Nature"]
+MAX_ALERTES_DETAILLEES_WHATSAPP = 25
 
 # ==========================================
 # 2. LISTE DES SITES DE COMITÉS RÉGIONAUX (CR) & DÉPARTEMENTAUX (CD)
@@ -81,15 +82,32 @@ MOIS_VERS_NUM = {
     "décembre": 12, "decembre": 12, "déc": 12, "dec": 12
 }
 
+
 def charger_json(chemin):
     if os.path.exists(chemin):
         with open(chemin, "r", encoding="utf-8") as f:
-            return json.load(f)
+            data = json.load(f)
+            if isinstance(data, list):
+                return data
     return []
 
+
 def sauvegarder_json(chemin, donnees):
-    with open(chemin, "w", encoding="utf-8") as f:
+    tmp = f"{chemin}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(donnees, f, indent=2, ensure_ascii=False)
+    os.replace(tmp, chemin)
+
+
+def normaliser_url(url):
+    if not url:
+        return ""
+    parsed = urlparse(url.strip())
+    netloc = parsed.netloc.lower()
+    path = parsed.path.rstrip("/")
+    query = f"?{parsed.query}" if parsed.query else ""
+    return f"{parsed.scheme.lower()}://{netloc}{path}{query}" if parsed.scheme else url.strip().rstrip("/")
+
 
 def envoyer_whatsapp(message):
     if not WHATSAPP_PHONE or not WHATSAPP_APIKEY:
@@ -97,9 +115,11 @@ def envoyer_whatsapp(message):
         return
     url = f"https://api.callmebot.com/whatsapp.php?phone={WHATSAPP_PHONE}&text={quote(message)}&apikey={WHATSAPP_APIKEY}"
     try:
-        requests.get(url, timeout=15)
+        resp = requests.get(url, timeout=15)
+        resp.raise_for_status()
     except Exception as e:
         print(f"Erreur WhatsApp : {e}")
+
 
 def normaliser_annee(an_str, mois_num):
     maintenant = datetime.now()
@@ -110,9 +130,11 @@ def normaliser_annee(an_str, mois_num):
         return maintenant.year + 1
     return maintenant.year
 
+
 def formater_date_fr(dt):
     j = "1er" if dt.day == 1 else f"{dt.day:02d}"
     return f"{j} {MOIS_FR[dt.month - 1]} {dt.year}"
+
 
 def extraire_date_depuis_texte(texte):
     if not texte:
@@ -120,7 +142,6 @@ def extraire_date_depuis_texte(texte):
 
     propre = re.sub(r"[\r\n\t]+", " ", texte)
 
-    # 1. Plage textuelle : ex "15 et 16 janvier 2027" ou "du 15 au 16 mars 2027"
     m_plage_txt = re.search(
         r"\b(?:du\s+)?(\d{1,2})(?:er)?\s*(?:au|et|&|-)\s*(\d{1,2})(?:er)?\s+(janvier|janv\.?|février|fevrier|févr\.?|mars|avril|avr\.?|mai|juin|juillet|juil\.?|août|aout|septembre|sept\.?|octobre|oct\.?|novembre|nov\.?|décembre|decembre|déc\.?)\s*(\d{4})?\b",
         propre,
@@ -128,8 +149,7 @@ def extraire_date_depuis_texte(texte):
     )
     if m_plage_txt:
         j1, j2 = int(m_plage_txt.group(1)), int(m_plage_txt.group(2))
-        mois_cle = m_plage_txt.group(3).lower().rstrip(".")
-        mois = MOIS_VERS_NUM.get(mois_cle)
+        mois = MOIS_VERS_NUM.get(m_plage_txt.group(3).lower().rstrip("."))
         if mois and 1 <= j1 <= 31 and 1 <= j2 <= 31:
             an = normaliser_annee(m_plage_txt.group(4), mois)
             try:
@@ -140,7 +160,6 @@ def extraire_date_depuis_texte(texte):
             except ValueError:
                 pass
 
-    # 2. Plage numérique : ex "15-16/01/2027" ou "15 au 16/01/2027"
     m_plage_num = re.search(
         r"\b(?:du\s+)?(\d{1,2})\s*(?:au|et|&|-)\s*(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b",
         propre,
@@ -158,7 +177,6 @@ def extraire_date_depuis_texte(texte):
             except ValueError:
                 pass
 
-    # 3. Date textuelle simple : ex "15 janvier 2027" ou "1er mars"
     m_txt = re.search(
         r"\b(\d{1,2})(?:er)?\s+(janvier|janv\.?|février|fevrier|févr\.?|mars|avril|avr\.?|mai|juin|juillet|juil\.?|août|aout|septembre|sept\.?|octobre|oct\.?|novembre|nov\.?|décembre|decembre|déc\.?)\s*(\d{4})?\b",
         propre,
@@ -166,8 +184,7 @@ def extraire_date_depuis_texte(texte):
     )
     if m_txt:
         j = int(m_txt.group(1))
-        mois_cle = m_txt.group(2).lower().rstrip(".")
-        mois = MOIS_VERS_NUM.get(mois_cle)
+        mois = MOIS_VERS_NUM.get(m_txt.group(2).lower().rstrip("."))
         if mois and 1 <= j <= 31:
             an = normaliser_annee(m_txt.group(3), mois)
             try:
@@ -176,7 +193,6 @@ def extraire_date_depuis_texte(texte):
             except ValueError:
                 pass
 
-    # 4. Date numérique simple : ex "15/01/2027" ou "15-01-27"
     m_num = re.search(r"\b(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?\b", propre)
     if m_num:
         j, mois = int(m_num.group(1)), int(m_num.group(2))
@@ -189,6 +205,7 @@ def extraire_date_depuis_texte(texte):
                 pass
 
     return None, None
+
 
 def extraire_lieu_depuis_texte(texte):
     if not texte:
@@ -219,10 +236,14 @@ def extraire_lieu_depuis_texte(texte):
 
     return None, None
 
+
 def analyser_pdf_mandat(url_pdf):
     try:
         resp = requests.get(url_pdf, headers=HEADERS, timeout=12, stream=True)
-        if not resp.ok:
+        resp.raise_for_status()
+
+        ctype = resp.headers.get("content-type", "").lower()
+        if "pdf" not in ctype and not url_pdf.lower().endswith(".pdf"):
             return None, None, None, None
 
         contenu = b""
@@ -232,9 +253,7 @@ def analyser_pdf_mandat(url_pdf):
                 break
 
         reader = PdfReader(io.BytesIO(contenu))
-        texte_pdf = ""
-        for page in reader.pages[:2]:
-            texte_pdf += "\n" + (page.extract_text() or "")
+        texte_pdf = "\n".join((page.extract_text() or "") for page in reader.pages[:2])
 
         cp, ville = extraire_lieu_depuis_texte(texte_pdf)
         date_fr, date_iso = extraire_date_depuis_texte(texte_pdf)
@@ -242,6 +261,7 @@ def analyser_pdf_mandat(url_pdf):
     except Exception as e:
         print(f"[Info PDF] Lecture impossible pour {url_pdf} : {e}")
         return None, None, None, None
+
 
 def correspond_aux_filtres(texte):
     texte_min = texte.lower()
@@ -252,18 +272,23 @@ def correspond_aux_filtres(texte):
             return False
     return True
 
-def generer_id(texte):
-    nettoye = re.sub(r"\W+", "", texte.lower())[:120]
-    return hashlib.md5(nettoye.encode("utf-8")).hexdigest()
+
+def generer_id_stable(source, date_iso, cp, ville, url, infos):
+    base = "|".join([
+        source.strip().lower(),
+        (date_iso or "").strip(),
+        (cp or "").strip(),
+        (ville or "").strip().lower(),
+        normaliser_url(url).lower() if url else re.sub(r"\W+", "", infos.lower())[:80],
+    ])
+    return hashlib.sha256(base.encode("utf-8")).hexdigest()[:16]
+
 
 def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True):
     trouvailles = []
     soup = BeautifulSoup(html, "html.parser")
 
     blocs = soup.select("tr, article, .views-row, .event-item, .concours-item, .card, .download-item, li")
-    if not blocs:
-        blocs = soup.find_all("div")
-
     ids_locaux = set()
 
     for bloc in blocs:
@@ -291,7 +316,7 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
             ):
                 lien_mandat = url_abs
                 break
-            elif lien_fiche == base_url:
+            if lien_fiche == base_url:
                 lien_fiche = url_abs
 
         date_fr, date_iso = extraire_date_depuis_texte(infos)
@@ -304,19 +329,20 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
         if not ((date_fr and a_mot_cle) or (lien_mandat and a_mot_cle)):
             continue
 
-        uid = generer_id(f"{source_nom}_{infos[:100]}")
+        cp, ville = extraire_lieu_depuis_texte(infos)
+        url_finale = lien_mandat if lien_mandat else lien_fiche
+        uid = generer_id_stable(source_nom, date_iso, cp, ville, url_finale, infos)
+
         if uid in ids_locaux:
             continue
         ids_locaux.add(uid)
-
-        cp, ville = extraire_lieu_depuis_texte(infos)
 
         trouvailles.append({
             "id": uid,
             "source": source_nom,
             "infos": infos[:280],
             "a_mandat": bool(lien_mandat),
-            "url": lien_mandat if lien_mandat else lien_fiche,
+            "url": url_finale,
             "cp": cp or "",
             "ville": ville or "",
             "date_concours": date_fr or "",
@@ -326,6 +352,7 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
         })
 
     return trouvailles
+
 
 def scraper_urls_avec_navigateur(liste_pages):
     resultats = []
@@ -355,6 +382,7 @@ def scraper_urls_avec_navigateur(liste_pages):
         print(f"[Erreur Chromium] : {e}")
     return resultats
 
+
 def main():
     mandats_notifies = set(charger_json(FICHIER_MEMOIRE))
     anciens_concours = {c.get("id", c.get("url")): c for c in charger_json(FICHIER_WEB)}
@@ -377,20 +405,21 @@ def main():
 
     tous_les_resultats.extend(scraper_urls_avec_navigateur(pages_dynamiques))
 
-    urls_deja_faites = {p["url"] for p in pages_dynamiques}
+    urls_deja_faites = {normaliser_url(p["url"]) for p in pages_dynamiques}
     for site in SITES_COMITES:
-        if site["url"] in urls_deja_faites:
+        if normaliser_url(site["url"]) in urls_deja_faites:
             continue
         try:
             resp = requests.get(site["url"], headers=HEADERS, timeout=15)
-            if resp.ok:
-                trouves = extraire_tous_concours(resp.text, site["url"], site["nom"], appliquer_filtre_dep=True)
-                if trouves:
-                    print(f"[{site['nom']}] -> {len(trouves)} concours trouvés")
-                tous_les_resultats.extend(trouves)
+            resp.raise_for_status()
+            trouves = extraire_tous_concours(resp.text, site["url"], site["nom"], appliquer_filtre_dep=True)
+            if trouves:
+                print(f"[{site['nom']}] -> {len(trouves)} concours trouvés")
+            tous_les_resultats.extend(trouves)
         except Exception as e:
             print(f"[Erreur HTTP] {site['nom']} : {e}")
 
+    aujourdhui_iso = datetime.now().strftime("%Y-%m-%d")
     nouvelles_alertes_whatsapp = []
     pdfs_lus_ce_run = 0
 
@@ -425,31 +454,38 @@ def main():
             item["date_ajout"] = ancien.get("date_ajout", item["date_ajout"])
         anciens_concours[cid] = item
 
-        if item["a_mandat"] and item["url"] not in mandats_notifies:
-            mandats_notifies.add(item["url"])
+        cle_notif = f"{cid}|{normaliser_url(item['url'])}"
+        est_futur = not item.get("date_iso") or item["date_iso"] >= aujourdhui_iso
+        if item["a_mandat"] and est_futur and cle_notif not in mandats_notifies:
+            mandats_notifies.add(cle_notif)
             nouvelles_alertes_whatsapp.append(item)
 
     if nouvelles_alertes_whatsapp:
-        for i in range(0, len(nouvelles_alertes_whatsapp), 5):
-            lot = nouvelles_alertes_whatsapp[i:i + 5]
-            lignes = [f"🎯 *Nouveaux mandats disponibles ({len(lot)})* :\n"]
-            for it in lot:
-                date_str = f"📅 {it['date_concours']} | " if it.get("date_concours") else ""
-                lieu_str = f"📍 {it['ville']} ({it['cp'][:2]}) — " if it.get("ville") and it.get("cp") else (f"📍 {it['ville']} — " if it.get("ville") else "")
-                lignes.append(f"• *{it['source']}* : {date_str}{lieu_str}{it['infos']}\n📄 {it['url']}\n")
-            envoyer_whatsapp("\n".join(lignes))
+        if len(nouvelles_alertes_whatsapp) > MAX_ALERTES_DETAILLEES_WHATSAPP:
+            envoyer_whatsapp(
+                f"🎯 *{len(nouvelles_alertes_whatsapp)} nouveaux mandats détectés* (résumé activé pour éviter le spam). Consulte le listing : https://vitry-94-arc.github.io/alerte-mandats-ffta/"
+            )
+        else:
+            for i in range(0, len(nouvelles_alertes_whatsapp), 5):
+                lot = nouvelles_alertes_whatsapp[i:i + 5]
+                lignes = [f"🎯 *Nouveaux mandats disponibles ({len(lot)})* :\n"]
+                for it in lot:
+                    date_str = f"📅 {it['date_concours']} | " if it.get("date_concours") else ""
+                    lieu_str = f"📍 {it['ville']} ({it['cp'][:2]}) — " if it.get("ville") and it.get("cp") else (f"📍 {it['ville']} — " if it.get("ville") else "")
+                    lignes.append(f"• *{it['source']}* : {date_str}{lieu_str}{it['infos']}\n📄 {it['url']}\n")
+                envoyer_whatsapp("\n".join(lignes))
 
-    aujourdhui_iso = datetime.now().strftime("%Y-%m-%d")
     liste_finale = [
         c for c in anciens_concours.values()
         if not c.get("date_iso") or c["date_iso"] >= aujourdhui_iso
     ]
 
-    liste_finale.sort(key=lambda x: (x.get("date_iso") or "9999-12-31", not x.get("a_mandat", False)))
+    liste_finale.sort(key=lambda x: (x.get("date_iso") or "9999-12-31", not x.get("a_mandat", False), x.get("id", "")))
 
-    sauvegarder_json(FICHIER_MEMOIRE, list(mandats_notifies))
+    sauvegarder_json(FICHIER_MEMOIRE, sorted(mandats_notifies))
     sauvegarder_json(FICHIER_WEB, liste_finale[:1000])
     print(f"✅ Terminé : {len(liste_finale)} concours à venir enregistrés ({pdfs_lus_ce_run} PDF analysés, {len(nouvelles_alertes_whatsapp)} nouveaux mandats).")
+
 
 if __name__ == "__main__":
     main()
