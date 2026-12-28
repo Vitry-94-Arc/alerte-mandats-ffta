@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mandats Tir à l'Arc - Tableau de bord</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f9; color: #1e293b; margin: 0; padding: 20px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { background: #0f172a; color: white; padding: 20px 24px; border-radius: 12px; margin-bottom: 20px; }
+    header h1 { margin: 0 0 6px 0; font-size: 1.5rem; }
+    header p { margin: 0; color: #94a3b8; font-size: 0.9rem; }
+    .filtres { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    input, select { padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; background: white; }
+    input { flex: 1; min-width: 240px; }
+    .stats { font-size: 0.9rem; color: #475569; margin-bottom: 12px; font-weight: 600; }
+    .carte { background: white; border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .badge { display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 0.78rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 6px; }
+    .date { color: #64748b; font-size: 0.8rem; margin-left: 8px; }
+    .infos { font-size: 0.95rem; line-height: 1.4; }
+    .btn { background: #2563eb; color: white; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+    .btn:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎯 Veille Mandats Tir à l'Arc</h1>
+      <p>Mise à jour automatique toutes les 30 minutes (FFTA, Inscript'Arc, KiTirOu & Comités)</p>
+    </header>
+
+    <div class="filtres">
+      <input type="text" id="recherche" placeholder="Filtrer par ville, club, département (ex: 44, Nantes, 18m, 3D)...">
+      <select id="filtreSource">
+        <option value="">Toutes les sources</option>
+      </select>
+    </div>
+
+    <div class="stats" id="compteur">Chargement des mandats...</div>
+    <div id="liste"></div>
+  </div>
+
+  <script>
+    let tousLesMandats = [];
+
+    async function chargerMandats() {
+      try {
+        const rep = await fetch('mandats.json?v=' + Date.now());
+        if (!rep.ok) throw new Error();
+        tousLesMandats = await rep.json();
+        remplirSources();
+        afficher();
+      } catch (e) {
+        document.getElementById('compteur').textContent = "Aucun mandat enregistré pour le moment. Lancez le workflow dans l'onglet Actions.";
+      }
+    }
+
+    function remplirSources() {
+      const select = document.getElementById('filtreSource');
+      const sources = [...new Set(tousLesMandats.map(m => m.source))];
+      sources.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        select.appendChild(opt);
+      });
+    }
+
+    function afficher() {
+      const texte = document.getElementById('recherche').value.toLowerCase();
+      const source = document.getElementById('filtreSource').value;
+      const filtres = tousLesMandats.filter(m =>
+        (!source || m.source === source) &&
+        (!texte || m.infos.toLowerCase().includes(texte) || m.source.toLowerCase().includes(texte))
+      );
+
+      document.getElementById('compteur').textContent = `${filtres.length} mandat(s) affiché(s)`;
+      const conteneur = document.getElementById('liste');
+      conteneur.innerHTML = filtres.map(m => `
+        <div class="carte">
+          <div>
+            <div><span class="badge">${m.source}</span><span class="date">Détecté le ${m.date_ajout || ''}</span></div>
+            <div class="infos">${m.infos}</div>
+          </div>
+          <a class="btn" href="${m.url}" target="_blank" rel="noopener">📄 Voir le mandat</a>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('recherche').addEventListener('input', afficher);
+    document.getElementById('filtreSource').addEventListener('change', afficher);
+    chargerMandats();
+  </script>
+</body>
+</html>
