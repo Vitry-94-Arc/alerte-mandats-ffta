@@ -712,9 +712,9 @@ def main():
                 item["date_concours"] = date_fr_pdf
                 item["date_iso"] = date_iso_pdf
 
-            if ville_pdf or date_fr_pdf:
-                prefixe_infos = " | ".join(x for x in [item["date_concours"], f"{item['cp']} {item['ville']}".strip()] if x)
-                item["infos"] = f"{prefixe_infos} | {item['infos']}"[:300]
+            lieu_prefixe = f"{item['cp']} {item['ville']}".strip()
+            if lieu_prefixe and lieu_prefixe not in item["infos"]:
+                item["infos"] = f"{lieu_prefixe} | {item['infos']}"[:300]
 
         if not est_en_france(item) or est_entree_agregat_ou_incomplete(item):
             continue
@@ -745,14 +745,13 @@ def main():
                 lot = nouvelles_alertes_whatsapp[i:i + 5]
                 lignes = [f"🎯 *Nouveaux mandats disponibles ({len(lot)})* :\n"]
                 for it in lot:
-                    date_str = f"📅 {it['date_concours']} | " if it.get("date_concours") else ""
                     dist_str = f" ({it['distance_vitry_km']} km)" if isinstance(it.get("distance_vitry_km"), (int, float)) else ""
                     lieu_str = (
                         f"📍 {it['ville']} ({it['cp'][:2]}){dist_str} — "
                         if it.get("ville") and it.get("cp")
                         else (f"📍 {it['ville']}{dist_str} — " if it.get("ville") else "")
                     )
-                    lignes.append(f"• *{it['source']}* : {date_str}{lieu_str}{it['infos']}\n📄 {it['url']}\n")
+                    lignes.append(f"• *{it['source']}* : {lieu_str}{it['infos']}\n📄 {it['url']}\n")
                 envoyer_whatsapp("\n".join(lignes))
 
     anciens_concours = fusionner_concours_similaires(anciens_concours)
