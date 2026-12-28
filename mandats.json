@@ -1,8 +1,20 @@
 [
   {
+    "id": "12c8292a64863353",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Le 02 janvier 2027 | TIR EN SALLE à COMPIEGNE | Tir à 18m | Individuel | LES ARCHERS DE COMPIEGNE | (COMPIEGNE) | Mail | Site | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111c33651aeefd.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "28/12/2026 15:31"
+  },
+  {
     "id": "16b2b13573ee0c6995712b08b3310df8",
     "source": "FFTA Officiel (p.1)",
-    "infos": "02 janvier 2027 | 60200 Compiegne | Le 02 janvier 2027 | TIR EN SALLE à COMPIEGNE | Tir à 18m | Individuel | LES ARCHERS DE COMPIEGNE | (COMPIEGNE) | Mail | Site | Mandat | Détail",
+    "infos": "02 janvier 2027 | 60200 Compiegne | Le 02 janvier 2027 | TIR EN SALLE à COMPIEGNE | Tir à 18m | Individuel | LES ARCHERS DE COMPIEGNE | (COMPIEGNE) | Mail | Site | Mandat | Détail | 🧭 76.3 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111c33651aeefd.pdf",
     "cp": "60200",
@@ -16,9 +28,21 @@
     ]
   },
   {
+    "id": "1a83b0d85df6df08",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Le 02 janvier 2027 | TIR À 18 M à HARDRICOURT | Tir à 18m | Individuel | CIE D'ARC D'HARDRICOURT | (HARDRICOURT) | Mail | Site | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111a13e12ca175.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "28/12/2026 15:31"
+  },
+  {
     "id": "9d2d5a49595e931c0dc21a68719f47cb",
     "source": "FFTA Officiel (p.1)",
-    "infos": "02 janvier 2027 | 78250 Hardricourt Horaires des Tirs | Le 02 janvier 2027 | TIR À 18 M à HARDRICOURT | Tir à 18m | Individuel | CIE D'ARC D'HARDRICOURT | (HARDRICOURT) | Mail | Site | Mandat | Détail",
+    "infos": "02 janvier 2027 | 78250 Hardricourt Horaires des Tirs | Le 02 janvier 2027 | TIR À 18 M à HARDRICOURT | Tir à 18m | Individuel | CIE D'ARC D'HARDRICOURT | (HARDRICOURT) | Mail | Site | Mandat | Détail | 🧭 43.6 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111a13e12ca175.pdf",
     "cp": "78250",
@@ -34,7 +58,7 @@
   {
     "id": "05812251ef5ae4204ad120bf9cb40f08",
     "source": "FFTA Officiel (p.1)",
-    "infos": "Du 02 au 03 janvier 2027 | 78990 Elancourt Agrément Nr | Du 02 au 03 janvier 2027 | TIR A 18 M à ELANCOURT | Tir à 18m | Individuel | CIE D ARC D ELANCOURT | (ELANCOURT) | Mail | Site | Mandat | Détail",
+    "infos": "Du 02 au 03 janvier 2027 | 78990 Elancourt Agrément Nr | Du 02 au 03 janvier 2027 | TIR A 18 M à ELANCOURT | Tir à 18m | Individuel | CIE D ARC D ELANCOURT | (ELANCOURT) | Mail | Site | Mandat | Détail | 🧭 31.5 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11176492bb6cbc.pdf",
     "cp": "78990",
@@ -48,9 +72,21 @@
     ]
   },
   {
+    "id": "074bb8287191a8eb",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Le 03 janvier 2027 | CONCOURS SALLE LUÇON à LUÇON | Tir à 18m | Individuel | ARCHERS RICHELIEU | (LUCON) | Mail | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111fd2b4ad12b4.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "03 janvier 2027",
+    "date_iso": "2027-01-03",
+    "date_ajout": "28/12/2026 15:31"
+  },
+  {
     "id": "2cf7b34dc84cde99b1716dcee0adeae5",
     "source": "FFTA Officiel (p.1)",
-    "infos": "03 janvier 2027 | 85400 Sainte Gemme la Plaine | Le 03 janvier 2027 | CONCOURS SALLE LUÇON à LUÇON | Tir à 18m | Individuel | ARCHERS RICHELIEU | (LUCON) | Mail | Mandat | Détail",
+    "infos": "03 janvier 2027 | 85400 Sainte Gemme la Plaine | Le 03 janvier 2027 | CONCOURS SALLE LUÇON à LUÇON | Tir à 18m | Individuel | ARCHERS RICHELIEU | (LUCON) | Mail | Mandat | Détail | 🧭 367.5 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111fd2b4ad12b4.pdf",
     "cp": "85400",
@@ -64,9 +100,33 @@
     ]
   },
   {
+    "id": "2f268238598c0b90",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Du 01 au 03 janvier 2027 | DRAVEIL SALLE à DRAVEIL | Tir à 18m | Individuel | ARCHERS DE DRAVEIL SENART VAL DE SEINE | (DRAVEIL) | Mail | Site | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f6828f6bcb.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 1er au 03 janvier 2027",
+    "date_iso": "2027-01-03",
+    "date_ajout": "28/12/2026 15:31"
+  },
+  {
+    "id": "2f7c73facef8428a",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Le 03 janvier 2027 | DEBUTANTS à HARDRICOURT | Loisirs débutant | Individuel | CIE D'ARC D'HARDRICOURT | (HARDRICOURT) | Mail | Site | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111a13d4b77837.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "03 janvier 2027",
+    "date_iso": "2027-01-03",
+    "date_ajout": "28/12/2026 15:31"
+  },
+  {
     "id": "3c83f9075812baacc8f00a50547510a5",
     "source": "FFTA Officiel (p.1)",
-    "infos": "Du 02 au 03 janvier 2027 | 39100 Dole Départ | Du 02 au 03 janvier 2027 | TIR 18M À DOLE à DOLE | Tir à 18m | Individuel | SOCIETE DE L'ARC DE DOLE 1E COMPAGNIE | (DOLE) | Mail | Site | Mandat | Détail",
+    "infos": "Du 02 au 03 janvier 2027 | 39100 Dole Départ | Du 02 au 03 janvier 2027 | TIR 18M À DOLE à DOLE | Tir à 18m | Individuel | SOCIETE DE L'ARC DE DOLE 1E COMPAGNIE | (DOLE) | Mail | Site | Mandat | Détail | 🧭 299.3 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11229f03f4e7d7.pdf",
     "cp": "39100",
@@ -82,7 +142,7 @@
   {
     "id": "4916ca71031748022332719948e23716",
     "source": "FFTA Officiel (p.1)",
-    "infos": "03 janvier 2027 | 60200 Compiegne | Le 03 janvier 2027 | TIR EN SALLE à COMPIEGNE | Tir à 18m | Individuel | LES ARCHERS DE COMPIEGNE | (COMPIEGNE) | Mail | Site | Mandat | Détail",
+    "infos": "03 janvier 2027 | 60200 Compiegne | Le 03 janvier 2027 | TIR EN SALLE à COMPIEGNE | Tir à 18m | Individuel | LES ARCHERS DE COMPIEGNE | (COMPIEGNE) | Mail | Site | Mandat | Détail | 🧭 76.3 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11206d35db1685.pdf",
     "cp": "60200",
@@ -111,24 +171,21 @@
     ]
   },
   {
-    "id": "53338c1947001adf",
+    "id": "67ba6036d5e57b45",
     "source": "FFTA Officiel (p.1)",
-    "infos": "Du 02 au 03 janvier 2027 | Du 02 au 03 janvier 2027 | TIR À 18M DE JANVIER à MOUANS-SARTOUX | Tir à 18m | Individuel | CIE DES ARCHERS DU PARC | (MOUANS SARTOUX) | Mail | Site | Mandat | Détail",
+    "infos": "Le 03 janvier 2027 | TIR EN SALLE à COMPIEGNE | Tir à 18m | Individuel | LES ARCHERS DE COMPIEGNE | (COMPIEGNE) | Mail | Site | Mandat | Détail",
     "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f9885b270bb.pdf",
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11206d35db1685.pdf",
     "cp": "",
     "ville": "",
-    "date_concours": "Du 02 au 03 janvier 2027",
+    "date_concours": "03 janvier 2027",
     "date_iso": "2027-01-03",
-    "date_ajout": "28/12/2026 14:05",
-    "sources": [
-      "FFTA Officiel (p.1)"
-    ]
+    "date_ajout": "28/12/2026 15:31"
   },
   {
     "id": "7dd731c9d0ed380cffab95e60fbe7e74",
     "source": "FFTA Officiel (p.1)",
-    "infos": "03 janvier 2027 | 53170 Meslay du Maine | Le 03 janvier 2027 | TIR A 18 M à MESLAY DU MAINE | Tir à 18m | Individuel | CIE ST GEORGES DE MESLAY DU MAINE | (MESLAY DU MAINE) | Mail | Mandat | Détail",
+    "infos": "03 janvier 2027 | 53170 Meslay du Maine | Le 03 janvier 2027 | TIR A 18 M à MESLAY DU MAINE | Tir à 18m | Individuel | CIE ST GEORGES DE MESLAY DU MAINE | (MESLAY DU MAINE) | Mail | Mandat | Détail | 🧭 236.3 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11237ce453ef65.pdf",
     "cp": "53170",
@@ -142,9 +199,33 @@
     ]
   },
   {
+    "id": "848b07bfd8e49b7c",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Du 02 au 03 janvier 2027 | TIR A 18 M à ELANCOURT | Tir à 18m | Individuel | CIE D ARC D ELANCOURT | (ELANCOURT) | Mail | Site | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11176492bb6cbc.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 02 au 03 janvier 2027",
+    "date_iso": "2027-01-03",
+    "date_ajout": "28/12/2026 15:31"
+  },
+  {
+    "id": "886451ef9e8d9fd3",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Du 02 au 03 janvier 2027 | TIR 18M À DOLE à DOLE | Tir à 18m | Individuel | SOCIETE DE L'ARC DE DOLE 1E COMPAGNIE | (DOLE) | Mail | Site | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11229f03f4e7d7.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 02 au 03 janvier 2027",
+    "date_iso": "2027-01-03",
+    "date_ajout": "28/12/2026 15:31"
+  },
+  {
     "id": "8c721915c6ffde39",
     "source": "FFTA Officiel (p.1)",
-    "infos": "Du 02 au 03 janvier 2027 | 2X18M AVEC DUELS à AMIENS | Tir à 18m | Individuel | CIE ARCHERS DE MOREUIL | (AMIENS) | Mail | Site | Mandat | Détail",
+    "infos": "Du 02 au 03 janvier 2027 | 2X18M AVEC DUELS à AMIENS | Tir à 18m | Individuel | CIE ARCHERS DE MOREUIL | (AMIENS) | Mail | Site | Mandat | Détail | 🧭 120.5 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111fd71449a309.pdf",
     "cp": "80330",
@@ -157,7 +238,7 @@
   {
     "id": "9256622c32d294db7bdc9a898e9430f3",
     "source": "FFTA Officiel (p.1)",
-    "infos": "03 janvier 2027 | 56700 Kervignac | Le 03 janvier 2027 | CHALLENGE DES CHAMPIONS à KERVIGNAC | Loisirs débutant et confirmé | Individuel | ARCHERS DE KERVIGNAC | (KERVIGNAC) | Mail | Site | Mandat | Détail",
+    "infos": "03 janvier 2027 | 56700 Kervignac | Le 03 janvier 2027 | CHALLENGE DES CHAMPIONS à KERVIGNAC | Loisirs débutant et confirmé | Individuel | ARCHERS DE KERVIGNAC | (KERVIGNAC) | Mail | Site | Mandat | Détail | 🧭 432.5 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111cd88c0a466.pdf",
     "cp": "56700",
@@ -173,7 +254,7 @@
   {
     "id": "9da3f4947566870bbbe8d04448a835c2",
     "source": "FFTA Officiel (p.1)",
-    "infos": "Du 02 au 03 janvier 2027 | 84270 Vedène - Cie | Du 02 au 03 janvier 2027 | SALLE JANVIER VEDENE à VEDENE | Tir à 18m | Individuel | COMPAGNIE D'ARC DE VEDENE | (VEDENE) | Mail | Site | Mandat | Détail",
+    "infos": "Du 02 au 03 janvier 2027 | 84270 Vedène - Cie | Du 02 au 03 janvier 2027 | SALLE JANVIER VEDENE à VEDENE | Tir à 18m | Individuel | COMPAGNIE D'ARC DE VEDENE | (VEDENE) | Mail | Site | Mandat | Détail | 🧭 568.9 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111ec541beb8a6.pdf",
     "cp": "84270",
@@ -189,7 +270,7 @@
   {
     "id": "a48540be6e782d67d8964803061a2b3b",
     "source": "FFTA Officiel (p.1)",
-    "infos": "03 janvier 2027 | 78250 Hardricourt Horaires des Tirs | Le 03 janvier 2027 | DEBUTANTS à HARDRICOURT | Loisirs débutant | Individuel | CIE D'ARC D'HARDRICOURT | (HARDRICOURT) | Mail | Site | Mandat | Détail",
+    "infos": "03 janvier 2027 | 78250 Hardricourt Horaires des Tirs | Le 03 janvier 2027 | DEBUTANTS à HARDRICOURT | Loisirs débutant | Individuel | CIE D'ARC D'HARDRICOURT | (HARDRICOURT) | Mail | Site | Mandat | Détail | 🧭 43.6 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111a13d4b77837.pdf",
     "cp": "78250",
@@ -205,7 +286,7 @@
   {
     "id": "b0c5199e4b6ae33f4aba613ed8016bdc",
     "source": "FFTA Officiel (p.1)",
-    "infos": "Du 1er au 03 janvier 2027 | 91210 Draveil | Du 01 au 03 janvier 2027 | DRAVEIL SALLE à DRAVEIL | Tir à 18m | Individuel | ARCHERS DE DRAVEIL SENART VAL DE SEINE | (DRAVEIL) | Mail | Site | Mandat | Détail",
+    "infos": "Du 1er au 03 janvier 2027 | 91210 Draveil | Du 01 au 03 janvier 2027 | DRAVEIL SALLE à DRAVEIL | Tir à 18m | Individuel | ARCHERS DE DRAVEIL SENART VAL DE SEINE | (DRAVEIL) | Mail | Site | Mandat | Détail | 🧭 12.3 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f6828f6bcb.pdf",
     "cp": "91210",
@@ -217,6 +298,18 @@
     "sources": [
       "FFTA Officiel (p.1)"
     ]
+  },
+  {
+    "id": "d655c2d2aec8b9fa",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Du 02 au 03 janvier 2027 | SALLE JANVIER VEDENE à VEDENE | Tir à 18m | Individuel | COMPAGNIE D'ARC DE VEDENE | (VEDENE) | Mail | Site | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111ec541beb8a6.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 02 au 03 janvier 2027",
+    "date_iso": "2027-01-03",
+    "date_ajout": "28/12/2026 15:31"
   },
   {
     "id": "39662fb8fc7f007def55d980944d7619",
@@ -251,7 +344,7 @@
   {
     "id": "1e2591287722ede4",
     "source": "FFTA Officiel (p.3)",
-    "infos": "09 janvier 2027 | 44110 Chateaubriant | Le 09 janvier 2027 | 2X18M VALIDE+PARA à CHATEAUBRIANT | Tir à 18m | Individuel | ARCHERS DE LA MEE | (CHATEAUBRIANT) | Mail | Site | Mandat | Détail",
+    "infos": "Le 09 janvier 2027 | 2X18M VALIDE+PARA à CHATEAUBRIANT | Tir à 18m | Individuel | ARCHERS DE LA MEE | (CHATEAUBRIANT) | Mail | Site | Mandat | Détail | 🧭 303.8 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111bce73f6cdd1.pdf",
     "cp": "44110",
@@ -259,10 +352,7 @@
     "date_concours": "09 janvier 2027",
     "date_iso": "2027-01-09",
     "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 303.8,
-    "sources": [
-      "FFTA Officiel (p.3)"
-    ]
+    "distance_vitry_km": 303.8
   },
   {
     "id": "21f6ca67c841eeea",
@@ -274,10 +364,31 @@
     "ville": "",
     "date_concours": "09 janvier 2027",
     "date_iso": "2027-01-09",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CD 28 (Eure-et-Loir)"
-    ]
+    "date_ajout": "28/12/2026 14:06"
+  },
+  {
+    "id": "5b44f50f03f83b30",
+    "source": "FFTA Officiel (p.1)",
+    "infos": "Du 08 au 09 janvier 2027 | CONCOURS 18M JANVIER 2027 à RUELLE SUR TOUVRE | Tir à 18m | Individuel | LES ARCHERS DE LA TOUVRE | (RUELLE SUR TOUVRE) | Mail | Site | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1123a67dc1b.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 08 au 09 janvier 2027",
+    "date_iso": "2027-01-09",
+    "date_ajout": "28/12/2026 15:31"
+  },
+  {
+    "id": "6aa6e5de1e047096",
+    "source": "CR Grand Est",
+    "infos": "CONCOURS AMICAL 2027 | à | VARANGEVILLE | - | le 9 janvier 2027 | Mandat",
+    "a_mandat": true,
+    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027109.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "09 janvier 2027",
+    "date_iso": "2027-01-09",
+    "date_ajout": "28/12/2026 15:32"
   },
   {
     "id": "6e8dda22bf53684fdf4ac32f1a456336",
@@ -357,20 +468,23 @@
   {
     "id": "bc503605d8cfa48e",
     "source": "FFTA Officiel (p.3)",
-    "infos": "09 janvier 2027 | 27190 Conches en Ouche | Le 09 janvier 2027 | ACC CONCOURS DEBUTANTS SALLE à GYMNASE PIERRE COUBERTIN CONCHES EN OUCHE | Loisirs débutant | Individuel | ARCHERIE CLUB CONCHOISE | (CONCHES EN OUCHE) | Mail | Site | Mandat | Détail",
+    "infos": "Le 09 janvier 2027 | ACC CONCOURS DEBUTANTS SALLE à GYMNASE PIERRE COUBERTIN CONCHES EN OUCHE | Loisirs débutant | Individuel | ARCHERIE CLUB CONCHOISE | (CONCHES EN OUCHE) | Mail | Site | Mandat | Détail | 🧭 108.2 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11186dc11f8539.pdf",
     "cp": "27190",
     "ville": "Conches en Ouche",
     "date_concours": "09 janvier 2027",
     "date_iso": "2027-01-09",
-    "date_ajout": "28/12/2026 15:02",
-    "distance_vitry_km": 108.2
+    "date_ajout": "28/12/2026 14:06",
+    "distance_vitry_km": 108.2,
+    "sources": [
+      "FFTA Officiel (p.3)"
+    ]
   },
   {
     "id": "c0b87a6ad08bf6f2",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "09 janvier 2027 | Loisirs Débutant | COMPETITION - SPECIALE DEBUTANT | Individuel Loisirs débutants 2027 | Rencontre débutants toutes catégories | ESPALY-SAINT-MARCEL (43) | 43 | Mandat",
+    "infos": "09 janvier 2027 | Loisirs Débutant | COMPETITION - SPECIALE DEBUTANT | Individuel Loisirs débutants 2027 | Rencontre débutants toutes catégories | ESPALY-SAINT-MARCEL (43) | 43 | Mandat | 🧭 430.5 km de Vitry",
     "a_mandat": true,
     "url": "http://extranet.ffta.fr/medias/documents_epreuves/1121ab039f5578.pdf",
     "cp": "43000",
@@ -386,7 +500,7 @@
   {
     "id": "d7ff0b12c310cdcb90eccf14f779f91f",
     "source": "FFTA Officiel (p.2)",
-    "infos": "09 janvier 2027 | 07000 Moulinages De Viviers | Le 09 janvier 2027 | SPECIAL DÉBUTANTS à VIVIERS | Loisirs débutant | Individuel | CIE DES ARCHERS DE ROQUEPLANE | (VIVIERS) | Mail | Site | Mandat | Détail",
+    "infos": "09 janvier 2027 | 07000 Moulinages De Viviers | Le 09 janvier 2027 | SPECIAL DÉBUTANTS à VIVIERS | Loisirs débutant | Individuel | CIE DES ARCHERS DE ROQUEPLANE | (VIVIERS) | Mail | Site | Mandat | Détail | 🧭 479.2 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111e5203cdac2e.pdf",
     "cp": "07000",
@@ -400,16 +514,16 @@
     ]
   },
   {
-    "id": "e1ea4434c1e31e28f31e28b05dd81824",
-    "source": "FFTA Officiel (p.3)",
-    "infos": "Le 09 janvier 2027 | ACC CONCOURS DEBUTANTS SALLE à GYMNASE PIERRE COUBERTIN CONCHES EN OUCHE | Loisirs débutant | Individuel | ARCHERIE CLUB CONCHOISE | (CONCHES EN OUCHE) | Mail | Site | Mandat | Détail",
+    "id": "da9f5687b93c3a8e",
+    "source": "FFTA Officiel (p.2)",
+    "infos": "Le 09 janvier 2027 | SPECIAL DÉBUTANTS à VIVIERS | Loisirs débutant | Individuel | CIE DES ARCHERS DE ROQUEPLANE | (VIVIERS) | Mail | Site | Mandat | Détail",
     "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11186dc11f8539.pdf",
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111e5203cdac2e.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "09 janvier 2027",
     "date_iso": "2027-01-09",
-    "date_ajout": "28/12/2026 14:06"
+    "date_ajout": "28/12/2026 15:31"
   },
   {
     "id": "0309f3f524ea8e8a",
@@ -421,15 +535,12 @@
     "ville": "",
     "date_concours": "10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:07",
-    "sources": [
-      "CD 83 (Var)"
-    ]
+    "date_ajout": "28/12/2026 14:07"
   },
   {
     "id": "04e37776fc4b47f70f0c5c2a2e45e519",
     "source": "FFTA Officiel (p.2)",
-    "infos": "Du 09 au 10 janvier 2027 | 85000 À Saint Gervais | Du 09 au 10 janvier 2027 | 3D INDOOR à SAINT GERVAIS | Loisirs débutant et confirmé | Individuel | ARCHERY LEGACY VENDÉE | (BEAUVOIR SUR MER) | Mail | Site | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | 85000 À Saint Gervais | Du 09 au 10 janvier 2027 | 3D INDOOR à SAINT GERVAIS | Loisirs débutant et confirmé | Individuel | ARCHERY LEGACY VENDÉE | (BEAUVOIR SUR MER) | Mail | Site | Mandat | Détail | 🧭 370.7 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f7044fb6140.pdf",
     "cp": "85000",
@@ -452,10 +563,7 @@
     "ville": "",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "070a6da6de7a9fbf9aef1028a7354a1a",
@@ -470,21 +578,6 @@
     "date_ajout": "28/12/2026 14:06",
     "sources": [
       "FFTA Officiel (p.3)"
-    ]
-  },
-  {
-    "id": "0ff47621438a54fd9956e8e2681ccc89",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "09-10 janvier 2027 | Tir à 18m | TOURNOI DE CHEVALEREUSE | Individuel Tir à 18m 2027 | 2X18M | MONESTIER DE CLERMONT | 38 | Mandat",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/112269e2d97532.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
     ]
   },
   {
@@ -503,16 +596,31 @@
     ]
   },
   {
-    "id": "266771e5543929fa4916c5c9ef5137c6",
-    "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | ACC CONCOURS SALLE 3 DEPARTS à GYMNASE PIERRE COUBERTIN CONCHES EN OUCHE | Tir à 18m | Individuel | ARCHERIE CLUB CONCHOISE | (CONCHES EN OUCHE) | Mail | Site | Mandat | Détail",
+    "id": "16328d7dce485726",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "10 janvier 2027 | Tir à 18m | TIR EN SALLE | Individuel Tir à 18m 2027 | 2X18M | AURILLAC | 15 | Mandat",
     "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11186da3ca0acf.pdf",
+    "url": "http://extranet.ffta.fr/medias/documents_epreuves/111cb5914cc69d.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 15:32"
+  },
+  {
+    "id": "20bc7e29377ba68d",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "09-10 janvier 2027 | Tir à 18m | TOURNOI DU LÉMAN SALLE + CRJ | Individuel Tir à 18m 2027 | 2X18M | THONON LES BAINS | 74 | Mandat",
+    "a_mandat": true,
+    "url": "http://extranet.ffta.fr/medias/documents_epreuves/1123d61563de93.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06"
+    "date_ajout": "28/12/2026 14:06",
+    "sources": [
+      "CR Auvergne-Rhône-Alpes"
+    ]
   },
   {
     "id": "26fd458c79b4cc59",
@@ -532,14 +640,14 @@
   {
     "id": "2a0e41004de89e70",
     "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | 53000 Laval Modalités du Concours | Du 09 au 10 janvier 2027 | COMPAGNIE ST GEORGES DE LAVAL à LAVAL | Tir à 18m | Individuel | CIE ST GEORGES DE LAVAL | (LAVAL) | Mail | Site | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | COMPAGNIE ST GEORGES DE LAVAL à LAVAL | Tir à 18m | Individuel | CIE ST GEORGES DE LAVAL | (LAVAL) | Mail | Site | Mandat | Détail | 🧭 246.0 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1122621566846c.pdf",
     "cp": "53000",
     "ville": "Laval Modalités du Concours",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:02",
+    "date_ajout": "28/12/2026 14:06",
     "distance_vitry_km": 246.0,
     "sources": [
       "FFTA Officiel (p.3)"
@@ -548,7 +656,7 @@
   {
     "id": "2a3a591801e38239766d310fc7bc9f4a",
     "source": "FFTA Officiel (p.2)",
-    "infos": "Du 09 au 10 janvier 2027 | 87100 Limoges | Du 09 au 10 janvier 2027 | CONCOURS SALLE à LIMOGES | Tir à 18m | Individuel | LIMOGES-COUZEIX ARC CLUB | (LIMOGES) | Mail | Site | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | 87100 Limoges | Du 09 au 10 janvier 2027 | CONCOURS SALLE à LIMOGES | Tir à 18m | Individuel | LIMOGES-COUZEIX ARC CLUB | (LIMOGES) | Mail | Site | Mandat | Détail | 🧭 337.6 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11230ce5f6a66.pdf",
     "cp": "87100",
@@ -564,7 +672,7 @@
   {
     "id": "2f388300bbb2b568",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Du 09 au 10 janvier 2027 | 69800 Saint-Priest Coordonnées | 09-10 janvier 2027 | Para-tir à l'arc à 18m | SALLE 2027 + CRJ | Individuel Para-tir à l'arc à 18m 2027 | ST PRIEST | 69 | Mandat",
+    "infos": "09-10 janvier 2027 | Para-tir à l'arc à 18m | SALLE 2027 + CRJ | Individuel Para-tir à l'arc à 18m 2027 | ST PRIEST | 69 | Mandat | 🧭 393.5 km de Vitry",
     "a_mandat": true,
     "url": "https://www.tirarc-auvergnerhonealpes.fr/wp-content/mandats/2027_01_09-10_Para-tir à l'arc à 18m_ST PRIEST.pdf",
     "cp": "69800",
@@ -572,10 +680,7 @@
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
     "date_ajout": "28/12/2026 15:02",
-    "distance_vitry_km": 393.5,
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "distance_vitry_km": 393.5
   },
   {
     "id": "3030043d65bf9df7",
@@ -610,7 +715,7 @@
   {
     "id": "39873b7edba3f1e9",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Du 09 au 10 janvier 2027 | 07000 Moulinages De Viviers | 09-10 janvier 2027 | Tir à 18m | CONCOURS SALLE | Individuel Tir à 18m 2027 | 2X18M | VIVIERS | 07 | Mandat",
+    "infos": "09-10 janvier 2027 | Tir à 18m | CONCOURS SALLE | Individuel Tir à 18m 2027 | 2X18M | VIVIERS | 07 | Mandat | 🧭 479.2 km de Vitry",
     "a_mandat": true,
     "url": "http://extranet.ffta.fr/medias/documents_epreuves/111e5205e9f026.pdf",
     "cp": "07000",
@@ -632,35 +737,41 @@
     "date_iso": "2027-01-10",
     "date_ajout": "28/12/2026 14:06",
     "sources": [
-      "FFTA Officiel (p.3)",
-      "FFTA Officiel (p.2)"
+      "FFTA Officiel (p.3)"
     ]
   },
   {
     "id": "3c85a276ddfa6dc6",
     "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | 27190 Conches en Ouche | Du 09 au 10 janvier 2027 | ACC CONCOURS SALLE 3 DEPARTS à GYMNASE PIERRE COUBERTIN CONCHES EN OUCHE | Tir à 18m | Individuel | ARCHERIE CLUB CONCHOISE | (CONCHES EN OUCHE) | Mail | Site | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | ACC CONCOURS SALLE 3 DEPARTS à GYMNASE PIERRE COUBERTIN CONCHES EN OUCHE | Tir à 18m | Individuel | ARCHERIE CLUB CONCHOISE | (CONCHES EN OUCHE) | Mail | Site | Mandat | Détail | 🧭 108.2 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11186da3ca0acf.pdf",
     "cp": "27190",
     "ville": "Conches en Ouche",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:02",
-    "distance_vitry_km": 108.2
+    "date_ajout": "28/12/2026 14:06",
+    "distance_vitry_km": 108.2,
+    "sources": [
+      "FFTA Officiel (p.3)"
+    ]
   },
   {
     "id": "3cc87a45f3f60295",
     "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | 94550 Chevilly-Larue Coordonnées | Du 09 au 10 janvier 2027 | TIR 2X18M CHEVILLY LARUE à CHEVILLY LARUE | Para-tir à l'arc à 18m | Individuel | CIE D'ARC ELAN | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | TIR 2X18M CHEVILLY LARUE à CHEVILLY LARUE | Para-tir à l'arc à 18m | Individuel | CIE D'ARC ELAN | Mandat | Détail | 🧭 2.6 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1122c751eb15b5.pdf",
     "cp": "94550",
     "ville": "Chevilly-Larue Coordonnées",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:02",
-    "distance_vitry_km": 2.6
+    "date_ajout": "28/12/2026 14:06",
+    "distance_vitry_km": 2.6,
+    "sources": [
+      "FFTA Officiel (p.3)",
+      "FFTA Officiel (p.2)"
+    ]
   },
   {
     "id": "480c5cbebb1ba7e8ac391ae1f4d805e1",
@@ -680,15 +791,18 @@
   {
     "id": "48d317ba2af9cd88",
     "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | 72200 La Fleche | Du 09 au 10 janvier 2027 | CONCOURS SALLE JANVIER à LA FLECHE | Tir à 18m | Individuel | COMPAGNIE D'ARC DE LA FLECHE | (LA FLECHE) | Mail | Site | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | CONCOURS SALLE JANVIER à LA FLECHE | Tir à 18m | Individuel | COMPAGNIE D'ARC DE LA FLECHE | (LA FLECHE) | Mail | Site | Mandat | Détail | 🧭 218.4 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111e224ab94df.pdf",
     "cp": "72200",
     "ville": "La Fleche",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:02",
-    "distance_vitry_km": 218.4
+    "date_ajout": "28/12/2026 14:06",
+    "distance_vitry_km": 218.4,
+    "sources": [
+      "FFTA Officiel (p.3)"
+    ]
   },
   {
     "id": "48f9e3d277d8a3dd",
@@ -700,10 +814,19 @@
     "ville": "",
     "date_concours": "10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "date_ajout": "28/12/2026 14:06"
+  },
+  {
+    "id": "49894e380038e399",
+    "source": "FFTA Officiel (p.2)",
+    "infos": "Du 09 au 10 janvier 2027 | CONCOURS SALLE à SAINT BENOIT | Tir à 18m | Individuel | CIE ARCHERS DU BOIS D'AMOUR | (ST BENOIT) | Mail | Site | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111fce3374ab41.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 09 au 10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 15:31"
   },
   {
     "id": "4d73166f3d7c460f",
@@ -715,58 +838,24 @@
     "ville": "",
     "date_concours": "10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est"
-    ]
-  },
-  {
-    "id": "558bf188166877d55da55339c6c6aed4",
-    "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | CONCOURS DE LA LEZARDE 2027 à EPOUVILLE | Tir à 18m | Individuel | ARC CLUB D'EPOUVILLE | (EPOUVILLE) | Mail | Site | Mandat | Détail",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111dc7c43b0d9a.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
     "date_ajout": "28/12/2026 14:06"
   },
   {
-    "id": "58b1e656389eb31d8842015e1c4dd297",
-    "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | TIR 2X18M CHEVILLY LARUE à CHEVILLY LARUE | Tir à 18m | Individuel | CIE D'ARC ELAN | (CHEVILLY LARUE) | Mail | Site | Détail",
+    "id": "5570f4b123c27937",
+    "source": "FFTA Officiel (p.2)",
+    "infos": "Du 09 au 10 janvier 2027 | TIR À 18M à MAZIERES EN GATINE | Tir à 18m | Individuel | LES ARCHERS DE GATINE | (CHAMPDENIERS ST DENIS) | Mail | Site | Mandat | Détail",
     "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1122c751eb15b5.pdf",
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/112158c1af9ecf.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "FFTA Officiel (p.3)",
-      "FFTA Officiel (p.2)"
-    ]
-  },
-  {
-    "id": "5d6759a18503878d0e7bd86c855f9df2",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "09-10 janvier 2027 | Tir à 18m | TIR EN SALLE 2 X 18 | Individuel Tir à 18m 2027 | 2X18M | PREVESSIN MOENS | 01 | Mandat",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/11211cb367de1d.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "date_ajout": "28/12/2026 15:31"
   },
   {
     "id": "61ee9b659adbf2b5",
     "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | 77400 Lagny sur Marne | Du 09 au 10 janvier 2027 | LAGNY SALLE 2027 à LAGNY SUR MARNE | Tir à 18m | Individuel | LES CHEVALIERS DE JEANNE D'ARC | (LAGNY SUR MARNE) | Mail | Site | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | LAGNY SALLE 2027 à LAGNY SUR MARNE | Tir à 18m | Individuel | LES CHEVALIERS DE JEANNE D'ARC | (LAGNY SUR MARNE) | Mail | Site | Mandat | Détail | 🧭 25.0 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111d51c4e5d5fe.pdf",
     "cp": "77400",
@@ -774,23 +863,31 @@
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
     "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 25.0,
-    "sources": [
-      "FFTA Officiel (p.3)",
-      "FFTA Officiel (p.2)"
-    ]
+    "distance_vitry_km": 25.0
+  },
+  {
+    "id": "628d1e777bcb30f4",
+    "source": "FFTA Officiel (p.2)",
+    "infos": "Du 09 au 10 janvier 2027 | CHAMPIONNAT DES LANDES - TIR À 18M à BISCARROSSE | Tir à 18m | Individuel | BISCARROSSE OLYMPIQUE | (BISCARROSSE) | Mail | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11229cff9daab.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 09 au 10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 15:31"
   },
   {
     "id": "67e5f7f5454bac51",
     "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | 44190 St Hilaire de Clisson | Du 09 au 10 janvier 2027 | 2 FOIS 18M SELECTIF CHAMPIONNAT DE FRANCE à MAISDON SUR SEVRE | Tir à 18m | Individuel | LA FLECHE RAGONNAISE | (CHATEAU THEBAUD) | Mail | Site | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | 2 FOIS 18M SELECTIF CHAMPIONNAT DE FRANCE à MAISDON SUR SEVRE | Tir à 18m | Individuel | LA FLECHE RAGONNAISE | (CHATEAU THEBAUD) | Mail | Site | Mandat | Détail | 🧭 336.4 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111e6a32f2962.pdf",
     "cp": "44190",
     "ville": "St Hilaire de Clisson",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:02",
+    "date_ajout": "28/12/2026 14:06",
     "distance_vitry_km": 336.4,
     "sources": [
       "FFTA Officiel (p.3)"
@@ -799,15 +896,18 @@
   {
     "id": "6a8aba8daf7319ac",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Du 09 au 10 janvier 2027 | 38650 Monestier de Clermont Affiliation | 09-10 janvier 2027 | Tir à 18m | TOURNOI DE CHEVALEREUSE | Individuel Tir à 18m 2027 | 2X18M | MONESTIER DE CLERMONT | 38 | Mandat",
+    "infos": "09-10 janvier 2027 | Tir à 18m | TOURNOI DE CHEVALEREUSE | Individuel Tir à 18m 2027 | 2X18M | MONESTIER DE CLERMONT | 38 | Mandat | 🧭 495.8 km de Vitry",
     "a_mandat": true,
     "url": "http://extranet.ffta.fr/medias/documents_epreuves/112269e2d97532.pdf",
     "cp": "38650",
     "ville": "Monestier de Clermont Affiliation",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:02",
-    "distance_vitry_km": 495.8
+    "date_ajout": "28/12/2026 14:06",
+    "distance_vitry_km": 495.8,
+    "sources": [
+      "CR Auvergne-Rhône-Alpes"
+    ]
   },
   {
     "id": "6c65aa9b9fb223a1c8f92fad410cb7d5",
@@ -825,6 +925,18 @@
     ]
   },
   {
+    "id": "7626ba7f9ce16531",
+    "source": "FFTA Officiel (p.2)",
+    "infos": "Du 09 au 10 janvier 2027 | TIR SALLE 2X18M à LAA-MONDRANS | Tir à 18m | Individuel | L'ARC MONDRANS | (LAA MONDRANS) | Mail | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1122a00450d2f7.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 09 au 10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 15:31"
+  },
+  {
     "id": "7c11c19364dda021",
     "source": "CR Grand Est",
     "infos": "SALLE SAINTE MENEHOULD | à | SAINTE MENEHOULD | - | du 9 au 10 janvier 2027 | Mandat",
@@ -834,15 +946,12 @@
     "ville": "",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "7d99ad5960f8e21fd3bd9c2611df599e",
     "source": "FFTA Officiel (p.2)",
-    "infos": "Du 09 au 10 janvier 2027 | 64300 Laà-Mondrans Buvette | Du 09 au 10 janvier 2027 | TIR SALLE 2X18M à LAA-MONDRANS | Tir à 18m | Individuel | L'ARC MONDRANS | (LAA MONDRANS) | Mail | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | 64300 Laà-Mondrans Buvette | Du 09 au 10 janvier 2027 | TIR SALLE 2X18M à LAA-MONDRANS | Tir à 18m | Individuel | L'ARC MONDRANS | (LAA MONDRANS) | Mail | Mandat | Détail | 🧭 640.8 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1122a00450d2f7.pdf",
     "cp": "64300",
@@ -856,9 +965,36 @@
     ]
   },
   {
+    "id": "7f565113ee10c2fa",
+    "source": "FFTA Officiel (p.2)",
+    "infos": "Du 09 au 10 janvier 2027 | 3D INDOOR à SAINT GERVAIS | Loisirs débutant et confirmé | Individuel | ARCHERY LEGACY VENDÉE | (BEAUVOIR SUR MER) | Mail | Site | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f7044fb6140.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 09 au 10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 15:31"
+  },
+  {
+    "id": "8331f5836633341b",
+    "source": "FFTA Officiel (p.2)",
+    "infos": "Du 09 au 10 janvier 2027 | 2X18M ARGENT SUR SAULDRE à ARGENT SUR SAULDRE | Tir à 18m | Individuel | LA FLECHE D'ARGENT | (ARGENT SUR SAULDRE) | Mail | Site | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111c4533a2dcb4.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 09 au 10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 15:31",
+    "sources": [
+      "FFTA Officiel (p.2)"
+    ]
+  },
+  {
     "id": "9916658e98bac5c9",
     "source": "FFTA Officiel (p.2)",
-    "infos": "Du 09 au 10 janvier 2027 | TIR EN SALLE 2X18M à MARMANDE | Tir à 18m | Individuel | ARCHERS CLUB MARMANDAIS | (MARMANDE) | Mail | Site | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | TIR EN SALLE 2X18M à MARMANDE | Tir à 18m | Individuel | ARCHERS CLUB MARMANDAIS | (MARMANDE) | Mail | Site | Mandat | Détail | 🧭 505.7 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111d83c2b1cbf9.pdf",
     "cp": "47200",
@@ -886,7 +1022,7 @@
   {
     "id": "a09d231007f9e816",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "09-10 janvier 2027 | Tir à 18m | TIR À 18M | Individuel Tir à 18m 2027 | 2X18M | ESPALY-SAINT-MARCEL (43) | 43 | Mandat",
+    "infos": "09-10 janvier 2027 | Tir à 18m | TIR À 18M | Individuel Tir à 18m 2027 | 2X18M | ESPALY-SAINT-MARCEL (43) | 43 | Mandat | 🧭 430.5 km de Vitry",
     "a_mandat": true,
     "url": "http://extranet.ffta.fr/medias/documents_epreuves/1121ab01d256c0.pdf",
     "cp": "43000",
@@ -894,25 +1030,7 @@
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
     "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 430.5,
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
-  },
-  {
-    "id": "a4816827dac24b5521bf890f154b4b7a",
-    "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | 2 FOIS 18M SELECTIF CHAMPIONNAT DE FRANCE à MAISDON SUR SEVRE | Tir à 18m | Individuel | LA FLECHE RAGONNAISE | (CHATEAU THEBAUD) | Mail | Site | Mandat | Détail",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111e6a32f2962.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "FFTA Officiel (p.3)"
-    ]
+    "distance_vitry_km": 430.5
   },
   {
     "id": "a5ccb3492f608169",
@@ -924,28 +1042,40 @@
     "ville": "",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "FFTA Officiel (p.3)"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "aa57bcf6d56d3b75",
     "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | 76610 Le Havre E-Mail | Du 09 au 10 janvier 2027 | CONCOURS DE LA LEZARDE 2027 à EPOUVILLE | Tir à 18m | Individuel | ARC CLUB D'EPOUVILLE | (EPOUVILLE) | Mail | Site | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | CONCOURS DE LA LEZARDE 2027 à EPOUVILLE | Tir à 18m | Individuel | ARC CLUB D'EPOUVILLE | (EPOUVILLE) | Mail | Site | Mandat | Détail | 🧭 182.8 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111dc7c43b0d9a.pdf",
     "cp": "76610",
     "ville": "Le Havre E-Mail",
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:02",
-    "distance_vitry_km": 182.8
+    "date_ajout": "28/12/2026 14:06",
+    "distance_vitry_km": 182.8,
+    "sources": [
+      "FFTA Officiel (p.3)"
+    ]
+  },
+  {
+    "id": "b20312237376079a",
+    "source": "FFTA Officiel (p.2)",
+    "infos": "Du 09 au 10 janvier 2027 | CONCOURS SALLE à LIMOGES | Tir à 18m | Individuel | LIMOGES-COUZEIX ARC CLUB | (LIMOGES) | Mail | Site | Mandat | Détail",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11230ce5f6a66.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 09 au 10 janvier 2027",
+    "date_iso": "2027-01-10",
+    "date_ajout": "28/12/2026 15:31"
   },
   {
     "id": "bacc4d5e994f092e",
     "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | 85000 Concours Salle De Chantonnay | Du 09 au 10 janvier 2027 | CONCOURS SALLE 18 MÈTRES à CHANTONNAY | Tir à 18m | Individuel | CLUB DES ARCHERS DE CHANTONNAY | (CHANTONNAY) | Mail | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | CONCOURS SALLE 18 MÈTRES à CHANTONNAY | Tir à 18m | Individuel | CLUB DES ARCHERS DE CHANTONNAY | (CHANTONNAY) | Mail | Mandat | Détail | 🧭 370.5 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1124d9a215c7e8.pdf",
     "cp": "85000",
@@ -953,30 +1083,12 @@
     "date_concours": "Du 09 au 10 janvier 2027",
     "date_iso": "2027-01-10",
     "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 370.5,
-    "sources": [
-      "FFTA Officiel (p.3)"
-    ]
-  },
-  {
-    "id": "c116b4812b450dba2f435e25eaf8cc89",
-    "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | CONCOURS SALLE JANVIER à LA FLECHE | Tir à 18m | Individuel | COMPAGNIE D'ARC DE LA FLECHE | (LA FLECHE) | Mail | Site | Mandat | Détail",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111e224ab94df.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "FFTA Officiel (p.3)"
-    ]
+    "distance_vitry_km": 370.5
   },
   {
     "id": "c3b083a7aba51355",
     "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | 61100 Flers Coordonnées | Du 09 au 10 janvier 2027 | CHAMPIONNAT DE L'ORNE INDIVIDUEL à FLERS | Tir à 18m | Individuel | PETITE A | (FLERS) | Mail | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | CHAMPIONNAT DE L'ORNE INDIVIDUEL à FLERS | Tir à 18m | Individuel | PETITE A | (FLERS) | Mail | Mandat | Détail | 🧭 216.5 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/112370af1403f.pdf",
     "cp": "61100",
@@ -987,24 +1099,9 @@
     "distance_vitry_km": 216.5
   },
   {
-    "id": "c64033979a02d9d8d73cde5f7189f4bc",
-    "source": "FFTA Officiel (p.3)",
-    "infos": "Du 09 au 10 janvier 2027 | COMPAGNIE ST GEORGES DE LAVAL à LAVAL | Tir à 18m | Individuel | CIE ST GEORGES DE LAVAL | (LAVAL) | Mail | Site | Mandat | Détail",
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1122621566846c.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "FFTA Officiel (p.3)"
-    ]
-  },
-  {
     "id": "c958f2526c936712dc328017ed17d258",
     "source": "FFTA Officiel (p.2)",
-    "infos": "Du 09 au 10 janvier 2027 | 79310 Mazières en Gâtine Sébastien Pierre | Du 09 au 10 janvier 2027 | TIR À 18M à MAZIERES EN GATINE | Tir à 18m | Individuel | LES ARCHERS DE GATINE | (CHAMPDENIERS ST DENIS) | Mail | Site | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | 79310 Mazières en Gâtine Sébastien Pierre | Du 09 au 10 janvier 2027 | TIR À 18M à MAZIERES EN GATINE | Tir à 18m | Individuel | LES ARCHERS DE GATINE | (CHAMPDENIERS ST DENIS) | Mail | Site | Mandat | Détail | 🧭 324.8 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/112158c1af9ecf.pdf",
     "cp": "79310",
@@ -1027,15 +1124,12 @@
     "ville": "",
     "date_concours": "10 janvier 2027",
     "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CD 34 (Hérault)"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "f53f4e108f5f42f6668f46d20d6e72d4",
     "source": "FFTA Officiel (p.2)",
-    "infos": "Du 09 au 10 janvier 2027 | 40600 Biscarrosse | Du 09 au 10 janvier 2027 | CHAMPIONNAT DES LANDES - TIR À 18M à BISCARROSSE | Tir à 18m | Individuel | BISCARROSSE OLYMPIQUE | (BISCARROSSE) | Mail | Mandat | Détail",
+    "infos": "Du 09 au 10 janvier 2027 | 40600 Biscarrosse | Du 09 au 10 janvier 2027 | CHAMPIONNAT DES LANDES - TIR À 18M à BISCARROSSE | Tir à 18m | Individuel | BISCARROSSE OLYMPIQUE | (BISCARROSSE) | Mail | Mandat | Détail | 🧭 556.1 km de Vitry",
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11229cff9daab.pdf",
     "cp": "40600",
@@ -1049,21 +1143,6 @@
     ]
   },
   {
-    "id": "f72a50ed61558184",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "Du 09 au 10 janvier 2027 | 09-10 janvier 2027 | Tir à 18m | 2 X 18 M EN SALLE + CRJ | Individuel Tir à 18m 2027 | 2X18M | CHAMALIERES | 63 | Mandat",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/1121bd25216915.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 09 au 10 janvier 2027",
-    "date_iso": "2027-01-10",
-    "date_ajout": "28/12/2026 15:02",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
-  },
-  {
     "id": "4a5b7a70379c85d5",
     "source": "CD 34 (Hérault)",
     "infos": "11 janvier : | Pérols | – 2x18m en salle",
@@ -1073,10 +1152,7 @@
     "ville": "",
     "date_concours": "11 janvier 2027",
     "date_iso": "2027-01-11",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CD 34 (Hérault)"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "64ca216cf3e6a6e8",
@@ -1088,10 +1164,7 @@
     "ville": "",
     "date_concours": "13 janvier 2027",
     "date_iso": "2027-01-13",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "0b7792da443c969a",
@@ -1103,10 +1176,7 @@
     "ville": "",
     "date_concours": "16 janvier 2027",
     "date_iso": "2027-01-16",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "105a0526f33658bb",
@@ -1118,10 +1188,7 @@
     "ville": "",
     "date_concours": "16 janvier 2027",
     "date_iso": "2027-01-16",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "1a3b838af643435f89406c7208762507",
@@ -1163,10 +1230,7 @@
     "ville": "",
     "date_concours": "16 janvier 2027",
     "date_iso": "2027-01-16",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CD 28 (Eure-et-Loir)"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "9582eead39dee69c60a938b5665168aa",
@@ -1193,10 +1257,7 @@
     "ville": "",
     "date_concours": "Du 16 au 17 janvier 2027",
     "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "114371e34e29023f3ea5cfe2710c1331",
@@ -1283,10 +1344,7 @@
     "ville": "",
     "date_concours": "Du 16 au 17 janvier 2027",
     "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "5283bb132cfbfe08bde3f6a9f8e3d0f7",
@@ -1343,10 +1401,7 @@
     "ville": "",
     "date_concours": "17 janvier 2027",
     "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "732059e59d30eefe93721ed606a5536c",
@@ -1388,10 +1443,7 @@
     "ville": "",
     "date_concours": "Du 16 au 17 janvier 2027",
     "date_iso": "2027-01-17",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "c33ba5517fbb27eed702c6bef6093630",
@@ -1433,10 +1485,7 @@
     "ville": "",
     "date_concours": "23 janvier 2027",
     "date_iso": "2027-01-23",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "50e24780e12d0123",
@@ -1448,10 +1497,7 @@
     "ville": "",
     "date_concours": "23 janvier 2027",
     "date_iso": "2027-01-23",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "5d47c335b5fc2fbc7009d30819487f20",
@@ -1471,7 +1517,7 @@
   {
     "id": "699e8cc419d9bbe4",
     "source": "CR Grand Est",
-    "infos": "SPECIAL JEUNES ET ADULTES DEBUTANTS | à | 67170 BRUMATH | - | le 23 janvier 2027 | Mandat",
+    "infos": "SPECIAL JEUNES ET ADULTES DEBUTANTS | à | 67170 BRUMATH | - | le 23 janvier 2027 | Mandat | 🧭 389.7 km de Vitry",
     "a_mandat": true,
     "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027137.pdf",
     "cp": "67170",
@@ -1479,10 +1525,7 @@
     "date_concours": "23 janvier 2027",
     "date_iso": "2027-01-23",
     "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 389.7,
-    "sources": [
-      "CR Grand Est"
-    ]
+    "distance_vitry_km": 389.7
   },
   {
     "id": "da9accba4112f4aa",
@@ -1494,10 +1537,7 @@
     "ville": "",
     "date_concours": "23 janvier 2027",
     "date_iso": "2027-01-23",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "0e240ff4085b9127",
@@ -1524,10 +1564,7 @@
     "ville": "",
     "date_concours": "24 janvier 2027",
     "date_iso": "2027-01-24",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "46d4668c247af788",
@@ -1539,26 +1576,7 @@
     "ville": "",
     "date_concours": "24 janvier 2027",
     "date_iso": "2027-01-24",
-    "date_ajout": "28/12/2026 14:07",
-    "sources": [
-      "CD 83 (Var)"
-    ]
-  },
-  {
-    "id": "4f99ad463b71a5f92bac21ec0cf6b5aa",
-    "source": "CR Grand Est",
-    "infos": "CONCOURS TIR A 18M - CD 67 JEUNES | à | 67170 BRUMATH | - | le 24 janvier 2027 | Mandat",
-    "a_mandat": true,
-    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027139.pdf",
-    "cp": "67170",
-    "ville": "Brumath",
-    "date_concours": "24 janvier 2027",
-    "date_iso": "2027-01-24",
-    "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 389.7,
-    "sources": [
-      "CR Grand Est"
-    ]
+    "date_ajout": "28/12/2026 14:07"
   },
   {
     "id": "6f5cabc7931b5d8457ed41d134f3bc2b",
@@ -1591,6 +1609,22 @@
     ]
   },
   {
+    "id": "c3d4d8070c610036",
+    "source": "CR Grand Est",
+    "infos": "CONCOURS TIR A 18M - CD 67 JEUNES | à | 67170 BRUMATH | - | le 24 janvier 2027 | Mandat | 🧭 389.7 km de Vitry",
+    "a_mandat": true,
+    "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/mandats/2027139.pdf",
+    "cp": "67170",
+    "ville": "Brumath",
+    "date_concours": "24 janvier 2027",
+    "date_iso": "2027-01-24",
+    "date_ajout": "28/12/2026 14:06",
+    "distance_vitry_km": 389.7,
+    "sources": [
+      "CR Grand Est"
+    ]
+  },
+  {
     "id": "6aa27217f499346040b7ce5ba0b9e3a2",
     "source": "CD 34 (Hérault)",
     "infos": "24 et 25 janvier : | Frontignan | – 2x18m en salle – Championnat départemental",
@@ -1615,10 +1649,7 @@
     "ville": "",
     "date_concours": "30 janvier 2027",
     "date_iso": "2027-01-30",
-    "date_ajout": "28/12/2026 14:07",
-    "sources": [
-      "CD 83 (Var)"
-    ]
+    "date_ajout": "28/12/2026 14:07"
   },
   {
     "id": "5d4104367b02ad6e1ff15293f20f5209",
@@ -1660,25 +1691,7 @@
     "ville": "",
     "date_concours": "Du 30 au 31 janvier 2027",
     "date_iso": "2027-01-31",
-    "date_ajout": "28/12/2026 14:07",
-    "sources": [
-      "CD 95 (Val-d'Oise)"
-    ]
-  },
-  {
-    "id": "240d5af5d3219285",
-    "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "30-31 janvier 2027 | Para-tir à l'arc à 18m | CONCOURS 2X18M INDIVIDUEL | Individuel Para-tir à l'arc à 18m 2027 | RIVES | 38 | Mandat",
-    "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/112253e1a10078.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "Du 30 au 31 janvier 2027",
-    "date_iso": "2027-01-31",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "date_ajout": "28/12/2026 14:07"
   },
   {
     "id": "714ebafa64f09c63f12bfd836ced5fd1",
@@ -1705,10 +1718,7 @@
     "ville": "",
     "date_concours": "Du 30 au 31 janvier 2027",
     "date_iso": "2027-01-31",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "8d3b38a4e58c58500c9e56af9fa037b0",
@@ -1726,16 +1736,16 @@
     ]
   },
   {
-    "id": "9ce6211b994f5f7e",
+    "id": "dd308b5fe2c4500f",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "30-31 janvier 2027 | Tir à 18m | 2X18M ALBERTVILLE | Individuel Tir à 18m 2027 | 2X18M | ALBERTVILLE | 73 | Mandat",
+    "infos": "30-31 janvier 2027 | Tir à 18m | CONCOURS 2X18M INDIVIDUEL | Individuel Tir à 18m 2027 | 2X18M | RIVES | 38 | Mandat",
     "a_mandat": true,
-    "url": "http://extranet.ffta.fr/medias/documents_epreuves/11263c549d2062.pdf",
+    "url": "http://extranet.ffta.fr/medias/documents_epreuves/112253d30d124b.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "Du 30 au 31 janvier 2027",
     "date_iso": "2027-01-31",
-    "date_ajout": "28/12/2026 15:02"
+    "date_ajout": "28/12/2026 15:32"
   },
   {
     "id": "e28feaee00b7c80e",
@@ -1753,6 +1763,21 @@
     ]
   },
   {
+    "id": "ee5e8d2babac1043",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "30-31 janvier 2027 | Para-tir à l'arc à 18m | 2X18M ALBERTVILLE | Individuel Para-tir à l'arc à 18m 2027 | ALBERTVILLE | 73 | Mandat",
+    "a_mandat": true,
+    "url": "http://extranet.ffta.fr/medias/documents_epreuves/11263c522aaf5b.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "Du 30 au 31 janvier 2027",
+    "date_iso": "2027-01-31",
+    "date_ajout": "28/12/2026 15:02",
+    "sources": [
+      "CR Auvergne-Rhône-Alpes"
+    ]
+  },
+  {
     "id": "68e3886ccc312775",
     "source": "CR Grand Est",
     "infos": "CR JEUNES 2027 | à | VILLERS-LÈS-NANCY | - | le 6 février 2027 | Mandat",
@@ -1762,10 +1787,7 @@
     "ville": "",
     "date_concours": "06 février 2027",
     "date_iso": "2027-02-06",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "817b1fb799a21a23c3254a12fb47e23a",
@@ -1783,6 +1805,18 @@
     ]
   },
   {
+    "id": "13159e64ff04d462",
+    "source": "CR Auvergne-Rhône-Alpes",
+    "infos": "07 février 2027 | Tir à 18m | SCRATCH SELECTIF + DUELS | Individuel Tir à 18m 2027 | 2X18M | LOZANNE | 69 | Mandat",
+    "a_mandat": true,
+    "url": "http://extranet.ffta.fr/medias/documents_epreuves/112694951b8b45.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "07 février 2027",
+    "date_iso": "2027-02-07",
+    "date_ajout": "28/12/2026 15:32"
+  },
+  {
     "id": "653c57bbb8536130",
     "source": "CR Grand Est",
     "infos": "CR ADULTES 2027 | à | VILLERS-LÈS-NANCY | - | le 7 février 2027 | Mandat",
@@ -1792,10 +1826,7 @@
     "ville": "",
     "date_concours": "07 février 2027",
     "date_iso": "2027-02-07",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "6aab978a6875f85b",
@@ -1807,10 +1838,7 @@
     "ville": "",
     "date_concours": "07 février 2027",
     "date_iso": "2027-02-07",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "810d0944b08b2e5b68189a309b4c7653",
@@ -1852,10 +1880,7 @@
     "ville": "",
     "date_concours": "13 février 2027",
     "date_iso": "2027-02-13",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Grand Est"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "e8650022645a9037",
@@ -1867,10 +1892,7 @@
     "ville": "",
     "date_concours": "13 février 2027",
     "date_iso": "2027-02-13",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CD 28 (Eure-et-Loir)"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "4f19d89acf194518",
@@ -1882,10 +1904,7 @@
     "ville": "",
     "date_concours": "14 février 2027",
     "date_iso": "2027-02-14",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CD 28 (Eure-et-Loir)"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "c672985bbf6b7d95e4474befdf2905a6",
@@ -1920,7 +1939,7 @@
   {
     "id": "ea3b0feda9d84640c71612095510a96d",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "10-11 avril 2027 | Tir en Campagne | ARROW HEAD TRICASTIN 2027 | Individuel Tir en Campagne 2027 | 12 CONNUES + 12 INCONNUES | ProFirst | Arrow Head | SAINT-PAUL-TROIS-CHÂTEAUX | 26",
+    "infos": "10-11 avril 2027 | Tir en Campagne | ARROW HEAD TRICASTIN 2027 | Individuel Tir en Campagne 2027 | 12 CONNUES + 12 INCONNUES | ProFirst | Arrow Head | SAINT-PAUL-TROIS-CHÂTEAUX | 26 | 🧭 336.3 km de Vitry",
     "a_mandat": false,
     "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
     "cp": "63300",
@@ -1958,10 +1977,7 @@
     "ville": "",
     "date_concours": "19 avril 2027",
     "date_iso": "2027-04-19",
-    "date_ajout": "28/12/2026 14:07",
-    "sources": [
-      "CD 62 (Pas-de-Calais)"
-    ]
+    "date_ajout": "28/12/2026 14:07"
   },
   {
     "id": "57ac207539d7ef33371d335c8df60017",
@@ -1981,7 +1997,7 @@
   {
     "id": "81d7330cd9beb25e",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "24 avril 2027 | Tir en Campagne | CAMPAGNE BOIS NOIRS JOUR 1 | Individuel Tir en Campagne 2027 | 12 CONNUES + 12 INCONNUES | ProFirst | NOIRETABLE (42) | 69",
+    "infos": "24 avril 2027 | Tir en Campagne | CAMPAGNE BOIS NOIRS JOUR 1 | Individuel Tir en Campagne 2027 | 12 CONNUES + 12 INCONNUES | ProFirst | NOIRETABLE (42) | 69 | 🧭 400.0 km de Vitry",
     "a_mandat": false,
     "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
     "cp": "42000",
@@ -1989,15 +2005,12 @@
     "date_concours": "24 avril 2027",
     "date_iso": "2027-04-24",
     "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 400.0,
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "distance_vitry_km": 400.0
   },
   {
     "id": "c663ab131dc6930b",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "25 avril 2027 | Tir en Campagne | CAMPAGNE BOIS NOIRS JOUR 2 | Individuel Tir en Campagne 2027 | 12 CONNUES + 12 INCONNUES | ProFirst | NOIRETABLE (42) | 69",
+    "infos": "25 avril 2027 | Tir en Campagne | CAMPAGNE BOIS NOIRS JOUR 2 | Individuel Tir en Campagne 2027 | 12 CONNUES + 12 INCONNUES | ProFirst | NOIRETABLE (42) | 69 | 🧭 400.0 km de Vitry",
     "a_mandat": false,
     "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
     "cp": "42000",
@@ -2005,10 +2018,7 @@
     "date_concours": "25 avril 2027",
     "date_iso": "2027-04-25",
     "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 400.0,
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "distance_vitry_km": 400.0
   },
   {
     "id": "8bd1007fbde5027d704ad53439571fd2",
@@ -2035,10 +2045,7 @@
     "ville": "",
     "date_concours": "Du 03 au 04 mai 2027",
     "date_iso": "2027-05-04",
-    "date_ajout": "28/12/2026 14:07",
-    "sources": [
-      "CD 62 (Pas-de-Calais)"
-    ]
+    "date_ajout": "28/12/2026 14:07"
   },
   {
     "id": "15abb8c93baa5a4a",
@@ -2050,10 +2057,7 @@
     "ville": "",
     "date_concours": "Du 22 au 23 mai 2027",
     "date_iso": "2027-05-23",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "08daecdbacd02f33",
@@ -2065,10 +2069,7 @@
     "ville": "",
     "date_concours": "24 mai 2027",
     "date_iso": "2027-05-24",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CD 34 (Hérault)"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "3b76fcc8131e4548",
@@ -2080,15 +2081,12 @@
     "ville": "",
     "date_concours": "31 mai 2027",
     "date_iso": "2027-05-31",
-    "date_ajout": "28/12/2026 14:06",
-    "sources": [
-      "CD 34 (Hérault)"
-    ]
+    "date_ajout": "28/12/2026 14:06"
   },
   {
     "id": "26722586e4ccba42",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "13 juin 2027 | Tir à l'Arc Extérieur | CONCOURS TAE | Individuel Tir TAE 2027 | Tir à l'Arc Extérieur | THONES (74) | 74",
+    "infos": "13 juin 2027 | Tir à l'Arc Extérieur | CONCOURS TAE | Individuel Tir TAE 2027 | Tir à l'Arc Extérieur | THONES (74) | 74 | 🧭 426.6 km de Vitry",
     "a_mandat": false,
     "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
     "cp": "74000",
@@ -2096,15 +2094,12 @@
     "date_concours": "13 juin 2027",
     "date_iso": "2027-06-13",
     "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 426.6,
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "distance_vitry_km": 426.6
   },
   {
     "id": "8f20609fb09b4247",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "26-27 juin 2027 | Tir 3D | TIR 3D AUX GARNIERS | Individuel Tir sur cible 3D 2027 | 1 X 24 CIBLES | 63300 THIERS | 63",
+    "infos": "26-27 juin 2027 | Tir 3D | TIR 3D AUX GARNIERS | Individuel Tir sur cible 3D 2027 | 1 X 24 CIBLES | 63300 THIERS | 63 | 🧭 336.3 km de Vitry",
     "a_mandat": false,
     "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
     "cp": "63300",
@@ -2112,15 +2107,12 @@
     "date_concours": "Du 26 au 27 juin 2027",
     "date_iso": "2027-06-27",
     "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 336.3,
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "distance_vitry_km": 336.3
   },
   {
     "id": "7718bd2063968f9a",
     "source": "CR Auvergne-Rhône-Alpes",
-    "infos": "03-04 juillet 2027 | Tir à l'Arc Extérieur | Régional | REGIONAL TAE DI JEUNES | Individuel Tir TAE 2027 | Tir à l'Arc Extérieur | ANNEMASSE (74) | 74",
+    "infos": "03-04 juillet 2027 | Tir à l'Arc Extérieur | Régional | REGIONAL TAE DI JEUNES | Individuel Tir TAE 2027 | Tir à l'Arc Extérieur | ANNEMASSE (74) | 74 | 🧭 426.7 km de Vitry",
     "a_mandat": false,
     "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/",
     "cp": "74000",
@@ -2128,10 +2120,7 @@
     "date_concours": "Du 03 au 04 juillet 2027",
     "date_iso": "2027-07-04",
     "date_ajout": "28/12/2026 14:06",
-    "distance_vitry_km": 426.7,
-    "sources": [
-      "CR Auvergne-Rhône-Alpes"
-    ]
+    "distance_vitry_km": 426.7
   },
   {
     "id": "00c198c9b531af24",
@@ -2143,10 +2132,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "01870361f5a430e02647f57d4bf9ce4a",
@@ -2194,6 +2180,18 @@
     ]
   },
   {
+    "id": "0b2114959d96e117",
+    "source": "CD 95 (Val-d'Oise)",
+    "infos": "Beursault – Viarmes – 10_11_12/04/2026 – | Mandat | Résultats",
+    "a_mandat": true,
+    "url": "https://www.arccd95.fr/wp-content/uploads/2026/01/260412-Mandat-Beursault-Viarmes.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "",
+    "date_iso": "",
+    "date_ajout": "28/12/2026 15:32"
+  },
+  {
     "id": "0b42d95a970c905261c88b635a8a9209",
     "source": "CD 94 (Val-de-Marne)",
     "infos": "Sportive | Règlement des Championnats Départementaux | Quotas cd94 Salle",
@@ -2215,10 +2213,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CD 95 (Val-d'Oise)"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "100deed1753498b28ad9db5e5a613c4e",
@@ -2226,7 +2221,10 @@
     "infos": "Mandat Championnat Départemental Salle à18m | 5 décembre 2026 | / | Le Comité Départemental de Tir à l’Arc du Val de Marne & L’US Villejuif ont le plaisir de vous inviter au CHAMPIONNAT DEPARTEMENTAL SALLE à 18m qualificatif pour le championnat... | Lire+",
     "a_mandat": true,
     "url": "https://arc-cd94.fr/championnat-departemental-tir-a-18m/",
-    "date_ajout": "28/12/2026 13:46"
+    "date_ajout": "28/12/2026 13:46",
+    "cp": "",
+    "ville": "",
+    "date_concours": ""
   },
   {
     "id": "10400b345e11a65125fe9497049c7fd2",
@@ -2295,10 +2293,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Nouvelle-Aquitaine"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "181340281c1c664a",
@@ -2310,10 +2305,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "1a450b63596b5c88",
@@ -2325,10 +2317,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "1ab8421f4e61d951",
@@ -2340,10 +2329,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "1c90b4fc46b83de0",
@@ -2355,10 +2341,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Pays de la Loire"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "1eb76bcac8a07133",
@@ -2370,10 +2353,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CD 95 (Val-d'Oise)"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "210ed93509fb0f68ed3906aaa8e61914",
@@ -2400,18 +2380,6 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 15:03"
-  },
-  {
-    "id": "212abfd4ef9599cdbbc29f18539a055c",
-    "source": "CD 95 (Val-d'Oise)",
-    "infos": "Beursault – Méry sur Oise -17_18_19/04/2026 – | Mandat | Résultats",
-    "a_mandat": true,
-    "url": "https://www.arccd95.fr/wp-content/uploads/2026/01/260419-Mandat-Beursault-Mery.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
     "date_ajout": "28/12/2026 14:24",
     "sources": [
       "CD 95 (Val-d'Oise)"
@@ -2427,10 +2395,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CD 95 (Val-d'Oise)"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "262042e77c115ab9db926520a2005651",
@@ -2457,10 +2422,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "2e3fee7355797078",
@@ -2484,10 +2446,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CD 95 (Val-d'Oise)"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "3af5be07db71f15657dee94fc175e832",
@@ -2547,21 +2506,6 @@
     "date_ajout": "28/12/2026 15:03"
   },
   {
-    "id": "45db3f1e9ee87099",
-    "source": "CD 95 (Val-d'Oise)",
-    "infos": "Salle – Sannois 11_12/10/2025 – | Mandat | Résultats",
-    "a_mandat": true,
-    "url": "https://www.arccd95.fr/wp-content/uploads/2025/06/251012-Mandat-Salle-Sannois.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CD 95 (Val-d'Oise)"
-    ]
-  },
-  {
     "id": "4743ea3509691d47",
     "source": "FFTA Officiel (p.2)",
     "infos": "Santé et tir à l'arc en compétition | Lutte contre le dopage | Les recommandations médicales | Autorisation d’usage à des fins thérapeutiques (AUT)",
@@ -2584,7 +2528,10 @@
     "infos": "CD 35 Tir à 18m par Équipe et Doubles Mixtes | Préinscription voir dans le menu | 16 & 17 janvier 2027 | MANDAT | QUOTAS",
     "a_mandat": true,
     "url": "https://cd35tiralarc.com/media/uploaded/sites/18264/kcupload/files/Saison%2026-27/1-Mandats/1-Salle/CD35%20Mandat%202027_tir18m_Equipe_Tinteniac.pdf",
-    "date_ajout": "28/12/2026 13:46"
+    "date_ajout": "28/12/2026 13:46",
+    "cp": "",
+    "ville": "",
+    "date_concours": ""
   },
   {
     "id": "4a7a2aa28c42091117141a20c42e618d",
@@ -2694,7 +2641,10 @@
     "infos": "Mandat Salle 2 x 18 m de Chevilly Larue | 9 novembre 2026 | / | La Compagnie d’Arc Elan de Chevilly-Larue A le plaisir de vous inviter à participer à son Concours Salle 2 x 18 m et Para Tir à l’Arc. Concours sélectifs aux... | Lire+",
     "a_mandat": true,
     "url": "https://arc-cd94.fr/mandat-chevilly-larue/",
-    "date_ajout": "28/12/2026 13:46"
+    "date_ajout": "28/12/2026 13:46",
+    "cp": "",
+    "ville": "",
+    "date_concours": ""
   },
   {
     "id": "5a43f60d475c8e69",
@@ -2706,7 +2656,10 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 15:03"
+    "date_ajout": "28/12/2026 15:03",
+    "sources": [
+      "CR Bretagne"
+    ]
   },
   {
     "id": "5b189362277dd6be851db156e2bc52d5",
@@ -2733,10 +2686,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CD 94 (Val-de-Marne)"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "60c1455d5a0d9f08",
@@ -2763,10 +2713,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "69c1cfa108ffd283",
@@ -2823,6 +2770,21 @@
     "date_ajout": "28/12/2026 15:03"
   },
   {
+    "id": "7b348d4b4c209ab0",
+    "source": "CR Bretagne",
+    "infos": "7 & 8 | DOMLOUP | Mandat | Individuel | Equipes",
+    "a_mandat": true,
+    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-DOMLOUP-7-et-8-novembre-2026.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "",
+    "date_iso": "",
+    "date_ajout": "28/12/2026 15:18",
+    "sources": [
+      "CR Bretagne"
+    ]
+  },
+  {
     "id": "7b586bfeb80d942f",
     "source": "CR Bretagne",
     "infos": "2 & 3 | TINTENIAC | Mandat | Inscriptions",
@@ -2859,10 +2821,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CD 95 (Val-d'Oise)"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "7e563b160c86510d",
@@ -2946,10 +2905,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "89c29197b4d1ad97",
@@ -2976,10 +2932,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "9366729103b97226",
@@ -3036,10 +2989,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "ab2828a68f25551d",
@@ -3051,10 +3001,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CD 95 (Val-d'Oise)"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "abaf907be9aa8549d5e393b2d99d8018",
@@ -3062,21 +3009,6 @@
     "infos": "14 & 15 | CESSON-SEVIGNE | Mandat | Individuel",
     "a_mandat": true,
     "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-CESSON-SEVIGNE-14-et-15-novembre-2026.pdf",
-    "cp": "",
-    "ville": "",
-    "date_concours": "",
-    "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
-  },
-  {
-    "id": "ad5c918d9da27977a1e354fae8a1d504",
-    "source": "CR Bretagne",
-    "infos": "28 & 29 | PAIMPOL | Mandat | Individuel | Equipes",
-    "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-PAIMPOL-28-et-29-novembre-2026.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "",
@@ -3153,10 +3085,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "b716b564b3e541f1f73577922a4e3319",
@@ -3183,10 +3112,7 @@
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 14:24",
-    "sources": [
-      "CR Bretagne"
-    ]
+    "date_ajout": "28/12/2026 14:24"
   },
   {
     "id": "cc911b1b9b4984cf",
@@ -3240,16 +3166,19 @@
     "date_ajout": "28/12/2026 15:03"
   },
   {
-    "id": "f7e278d54edbf011",
-    "source": "CR Bretagne",
-    "infos": "18 | DOMLOUP | Mandat | Individuel",
+    "id": "dcc33b951af39728",
+    "source": "CD 95 (Val-d'Oise)",
+    "infos": "Beursault – Pontoise 10_11_12/10/2025 – | Mandat | Résultats",
     "a_mandat": true,
-    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/10/Mandat-TIRA18M-DOMLOUP-18-novembre-2026.pdf",
+    "url": "https://www.arccd95.fr/wp-content/uploads/2025/09/251012-Mandat-Beursault-Pontoise.pdf",
     "cp": "",
     "ville": "",
     "date_concours": "",
     "date_iso": "",
-    "date_ajout": "28/12/2026 15:18"
+    "date_ajout": "28/12/2026 14:24",
+    "sources": [
+      "CD 95 (Val-d'Oise)"
+    ]
   },
   {
     "id": "fc61c155ec3be954",
