@@ -203,6 +203,17 @@ def enrichir_distance_vitry(item, geocache, appels_restants):
     return appels_restants - 1
 
 
+def formater_infos_avec_distance(item):
+    infos = (item.get("infos") or "").strip()
+    dist = item.get("distance_vitry_km")
+    if not isinstance(dist, (int, float)):
+        return infos
+    tag = f"🧭 {dist} km de Vitry"
+    if "km de Vitry" in infos:
+        return re.sub(r"🧭\s*\d+(?:\.\d+)?\s*km de Vitry", tag, infos)
+    return f"{infos} | {tag}" if infos else tag
+
+
 def normaliser_url(url):
     if not url:
         return ""
@@ -712,6 +723,7 @@ def main():
             continue
 
         appels_geo_restants = enrichir_distance_vitry(item, geocache, appels_geo_restants)
+        item["infos"] = formater_infos_avec_distance(item)
 
         if ancien:
             item["date_ajout"] = ancien.get("date_ajout", item["date_ajout"])
@@ -754,6 +766,7 @@ def main():
 
     for c in liste_finale:
         appels_geo_restants = enrichir_distance_vitry(c, geocache, appels_geo_restants)
+        c["infos"] = formater_infos_avec_distance(c)
 
     liste_finale.sort(key=lambda x: (x.get("date_iso") or "9999-12-31", not x.get("a_mandat", False), x.get("id", "")))
 
