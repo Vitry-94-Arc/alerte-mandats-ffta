@@ -247,21 +247,6 @@
       border-radius: 999px;
       white-space: nowrap;
     }
-    .source-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: #cbd5e1;
-      white-space: nowrap;
-    }
-    .source-badge.ffta {
-      border-color: rgba(56, 189, 248, 0.5);
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.12);
-    }
     .title {
       margin: 0 0 10px;
       font-size: 1.03rem;
@@ -298,6 +283,9 @@
       gap: 8px;
       padding-top: 10px;
       border-top: 1px solid var(--border);
+    }
+    .card-foot.no-alert {
+      justify-content: flex-end;
     }
     .card-actions {
       display: flex;
@@ -833,13 +821,10 @@
         const hasDate = Boolean(toIcsDateRange(item.date_iso));
         const displayTitle = getDisplayTitle(item);
         const titleHtml = displayTitle ? `<h2 class="title">${escapeHtml(displayTitle)}</h2>` : "";
-        const src = item.source || "TenTenTen";
-        const srcClass = src === "FFTA" ? "source-badge ffta" : "source-badge";
 
-        const alertClass = watched ? (isReady ? "alert-ready" : "alert-on") : "";
-        const alertText = watched
-          ? (isReady ? "✅ Mandat dispo" : "🔔 Alerte active")
-          : "🔔 Alerte mandat";
+        const alertHtml = isReady
+          ? ""
+          : `<button class="${watched ? "alert-on" : ""}" data-alert="${escapeHtml(item.id)}" type="button">${watched ? "🔔 Alerte active" : "🔔 Alerte mandat"}</button>`;
 
         const cardStyle = `--disc-color:${theme.color};--disc-bg:${theme.bg};--disc-border:${theme.border};`;
 
@@ -851,7 +836,6 @@
                   <span class="date-pill">📅 ${escapeHtml(dateLabel)}</span>
                   <span class="disc-badge">${escapeHtml(disc)}</span>
                 </div>
-                <span class="${srcClass}">${escapeHtml(src)}</span>
               </div>
               ${titleHtml}
               <ul class="specs">
@@ -859,8 +843,8 @@
                 <li><span class="icon" aria-hidden="true">🧭</span><span class="val">${escapeHtml(distText)}</span></li>
               </ul>
             </div>
-            <div class="card-foot">
-              <button class="${alertClass}" data-alert="${escapeHtml(item.id)}" type="button">${alertText}</button>
+            <div class="card-foot ${isReady ? "no-alert" : ""}">
+              ${alertHtml}
               <div class="card-actions">
                 <button data-ics="${escapeHtml(item.id)}" type="button" ${hasDate ? "" : "disabled"} title="Ajouter à l'agenda (.ics)">📅 .ics</button>
                 ${item.url ? `<a class="btn primary" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${isReady ? "Voir mandat" : "Fiche"}</a>` : ""}
