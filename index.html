@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mandats Tir à l'Arc - Recherche et Filtres</title>
+  <title>Calendrier & Mandats Tir à l'Arc</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f9; color: #1e293b; margin: 0; padding: 20px; }
-    .container { max-width: 1020px; margin: 0 auto; }
+    .container { max-width: 1100px; margin: 0 auto; }
     header { background: #0f172a; color: white; padding: 22px 24px; border-radius: 12px; margin-bottom: 20px; }
     header h1 { margin: 0 0 6px 0; font-size: 1.5rem; }
     header p { margin: 0; color: #94a3b8; font-size: 0.9rem; }
-    .filtres { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    @media (max-width: 768px) { .filtres { grid-template-columns: 1fr; } }
-    input, select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; background: white; width: 100%; box-sizing: border-box; }
+    .filtres { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .filtres { grid-template-columns: 1fr; } }
+    input, select { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; background: white; width: 100%; box-sizing: border-box; }
     .barre-infos { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
     .stats { font-size: 0.9rem; color: #475569; font-weight: 600; }
     .btn-reset { background: #e2e8f0; color: #334155; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
@@ -23,38 +23,48 @@
     .badge-source { background: #e0f2fe; color: #0369a1; }
     .badge-region { background: #fef3c7; color: #92400e; }
     .badge-disc { background: #dcfce7; color: #166534; }
+    .badge-ok { background: #dbeafe; color: #1d4ed8; }
+    .badge-attente { background: #f1f5f9; color: #64748b; }
     .date { color: #64748b; font-size: 0.8rem; }
     .infos { font-size: 0.95rem; line-height: 1.45; }
     .btn { background: #2563eb; color: white; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
     .btn:hover { background: #1d4ed8; }
+    .btn-gris { background: #64748b; }
+    .btn-gris:hover { background: #475569; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>🎯 Veille Mandats Tir à l'Arc</h1>
-      <p>Recherche multi-sources mise à jour toutes les 30 minutes (FFTA, Inscript'Arc, KiTirOu & Comités)</p>
+      <h1>🎯 Calendrier & Mandats Tir à l'Arc</h1>
+      <p>Tous les concours (avec et sans mandat) • Mise à jour automatique toutes les 30 minutes</p>
     </header>
 
     <div class="filtres">
-      <input type="text" id="recherche" placeholder="Ville, club, code postal (ex: Nantes, 44, sélectif)...">
+      <input type="text" id="recherche" placeholder="Ville, club, code postal (ex: Nantes, 44)...">
       
+      <select id="filtreStatut">
+        <option value="">Tous les concours</option>
+        <option value="oui">📄 Avec mandat PDF</option>
+        <option value="non">⏳ Sans mandat (à venir)</option>
+      </select>
+
       <select id="filtreRegion">
         <option value="">Toutes les régions</option>
         <option value="Pays de la Loire">Pays de la Loire (44, 49, 53, 72, 85)</option>
         <option value="Bretagne">Bretagne (22, 29, 35, 56)</option>
-        <option value="Nouvelle-Aquitaine">Nouvelle-Aquitaine (16..87)</option>
-        <option value="Centre-Val de Loire">Centre-Val de Loire (18, 28, 36, 37, 41, 45)</option>
-        <option value="Normandie">Normandie (14, 27, 50, 61, 76)</option>
-        <option value="Île-de-France">Île-de-France (75..95)</option>
-        <option value="Hauts-de-France">Hauts-de-France (02, 59, 60, 62, 80)</option>
-        <option value="Grand Est">Grand Est (08..88)</option>
-        <option value="Bourgogne-Franche-Comté">Bourgogne-Franche-Comté (21..90)</option>
-        <option value="Auvergne-Rhône-Alpes">Auvergne-Rhône-Alpes (01..74)</option>
-        <option value="Occitanie">Occitanie (09..82)</option>
-        <option value="Provence-Alpes-Côte d'Azur">PACA (04, 05, 06, 13, 83, 84)</option>
-        <option value="Corse">Corse (2A, 2B, 20)</option>
-        <option value="Outre-Mer">Outre-Mer (971..976)</option>
+        <option value="Nouvelle-Aquitaine">Nouvelle-Aquitaine</option>
+        <option value="Centre-Val de Loire">Centre-Val de Loire</option>
+        <option value="Normandie">Normandie</option>
+        <option value="Île-de-France">Île-de-France</option>
+        <option value="Hauts-de-France">Hauts-de-France</option>
+        <option value="Grand Est">Grand Est</option>
+        <option value="Bourgogne-Franche-Comté">Bourgogne-Franche-Comté</option>
+        <option value="Auvergne-Rhône-Alpes">Auvergne-Rhône-Alpes</option>
+        <option value="Occitanie">Occitanie</option>
+        <option value="Provence-Alpes-Côte d'Azur">PACA</option>
+        <option value="Corse">Corse</option>
+        <option value="Outre-Mer">Outre-Mer</option>
       </select>
 
       <select id="filtreDiscipline">
@@ -75,7 +85,7 @@
     </div>
 
     <div class="barre-infos">
-      <div class="stats" id="compteur">Chargement des mandats...</div>
+      <div class="stats" id="compteur">Chargement des concours...</div>
       <button class="btn-reset" onclick="reinitialiserFiltres()">Réinitialiser les filtres</button>
     </div>
 
@@ -83,7 +93,7 @@
   </div>
 
   <script>
-    let tousLesMandats = [];
+    let tousLesConcours = [];
 
     const DEP_VERS_REGION = {
       "44":"Pays de la Loire","49":"Pays de la Loire","53":"Pays de la Loire","72":"Pays de la Loire","85":"Pays de la Loire",
@@ -110,7 +120,6 @@
       if (/paca/i.test(texte)) return "Provence-Alpes-Côte d'Azur";
       if (/idf|île-de-france|ile-de-france/i.test(texte)) return "Île-de-France";
 
-      // Recherche code postal (ex: 44310) ou département entre parenthèses (44) ou CD 44
       const matchCP = texte.match(/\b(\d{2})\d{3}\b/);
       if (matchCP && DEP_VERS_REGION[matchCP[1]]) return DEP_VERS_REGION[matchCP[1]];
 
@@ -133,26 +142,27 @@
       return "Autre discipline";
     }
 
-    async function chargerMandats() {
+    async function chargerConcours() {
       try {
         const rep = await fetch('mandats.json?v=' + Date.now());
         if (!rep.ok) throw new Error();
         const bruts = await rep.json();
-        tousLesMandats = bruts.map(m => ({
+        tousLesConcours = bruts.map(m => ({
           ...m,
+          a_mandat: m.a_mandat !== undefined ? m.a_mandat : true,
           region: detecterRegion(m),
           discipline: detecterDiscipline(m)
         }));
         remplirSources();
         afficher();
       } catch (e) {
-        document.getElementById('compteur').textContent = "Aucun mandat chargé. Lancez le workflow dans l'onglet Actions de GitHub.";
+        document.getElementById('compteur').textContent = "Aucun concours chargé. Lancez le workflow dans l'onglet Actions de GitHub.";
       }
     }
 
     function remplirSources() {
       const select = document.getElementById('filtreSource');
-      const sources = [...new Set(tousLesMandats.map(m => m.source))];
+      const sources = [...new Set(tousLesConcours.map(m => m.source))];
       sources.forEach(s => {
         const opt = document.createElement('option');
         opt.value = s;
@@ -163,10 +173,3 @@
 
     function reinitialiserFiltres() {
       document.getElementById('recherche').value = '';
-      document.getElementById('filtreRegion').value = '';
-      document.getElementById('filtreDiscipline').value = '';
-      document.getElementById('filtreSource').value = '';
-      afficher();
-    }
-
-    function afficher() {
