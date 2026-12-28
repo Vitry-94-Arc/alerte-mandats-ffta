@@ -15,6 +15,9 @@
       --border: #dde4ec;
       --badge-pdf: #1d4ed8;
       --badge-pdf-bg: #eff6ff;
+      --alert-bg: #fff7ed;
+      --alert-border: #fdba74;
+      --alert-text: #9a3412;
     }
     * { box-sizing: border-box; }
     body {
@@ -44,7 +47,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
-      margin: -16px 0 20px;
+      margin: -16px 0 16px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
     }
     input, select {
@@ -56,13 +59,36 @@
       background: #fff;
       color: var(--text);
     }
-    .stats {
+    .alert-banner {
+      display: none;
+      background: var(--alert-bg);
+      border: 1px solid var(--alert-border);
+      color: var(--alert-text);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .alert-banner.visible { display: flex; }
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
+      justify-content: space-between;
       gap: 10px;
       margin-bottom: 14px;
+      align-items: center;
+    }
+    .stats {
       font-size: 0.9rem;
       color: var(--muted);
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .list {
       display: grid;
@@ -77,6 +103,10 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+    .card.alert-ready {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.25);
     }
     .card-top {
       display: flex;
@@ -115,6 +145,10 @@
       background: var(--badge-pdf-bg);
       color: var(--badge-pdf);
     }
+    .badge.ready {
+      background: #dcfce7;
+      color: #166534;
+    }
     .lieu {
       font-weight: 600;
       font-size: 1rem;
@@ -136,7 +170,15 @@
       border-top: 1px solid #eef2f6;
       padding-top: 10px;
     }
-    a.btn {
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, a.btn {
+      cursor: pointer;
+      border: 1px solid transparent;
       text-decoration: none;
       background: var(--accent);
       color: #fff;
@@ -145,7 +187,22 @@
       font-weight: 600;
       font-size: 0.85rem;
     }
-    a.btn:hover { opacity: 0.92; }
+    button.secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    button.alert-btn.active {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+    button.alert-btn.ready {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #16a34a;
+    }
+    button:hover, a.btn:hover { opacity: 0.92; }
   </style>
 </head>
 <body>
@@ -190,12 +247,30 @@
       </select>
     </section>
 
-    <div class="stats" id="stats">Chargement…</div>
+    <div class="alert-banner" id="alertBanner">
+      <span id="alertBannerText"></span>
+      <button class="secondary" id="dismissBannerBtn" type="button">Marquer comme vu</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="stats" id="stats">Chargement…</div>
+      <div class="toolbar-actions">
+        <button class="secondary" id="watchlistToggleBtn" type="button">🔔 Mes alertes (0)</button>
+        <button class="secondary" id="notifPermBtn" type="button">Activer notifications</button>
+      </div>
+    </div>
+
     <section class="list" id="list"></section>
   </main>
 
   <script>
-    const state = { items: [] };
+    const STORAGE_KEY = "mandats_alertes_v1";
+    const state = {
+      items: [],
+      alerts: loadAlerts(),
+      onlyWatchlist: false,
+      newlyAvailableIds: new Set(),
+    };
 
     const DISCIPLINES_PATTERNS = {
       "18m": /\b(?:2\s*x\s*)?18\s*m\b|\bsalle\b/i,
@@ -242,6 +317,78 @@
       "971": "Guadeloupe", "972": "Martinique", "973": "Guyane",
       "974": "La Réunion", "976": "Mayotte",
     };
+
+    function loadAlerts() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return raw && typeof raw === "object" ? raw : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAlerts() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.alerts));
+    }
+
+    function getItemKey(item) {
+      return item.id || `${item.date_iso || ""}|${item.ville || ""}|${item.url || ""}`;
+    }
+
+    function checkNewlyAvailableMandates() {
+      const newly = [];
+      for (const it of state.items) {
+        const key = getItemKey(it);
+        const entry = state.alerts[key];
+        if (entry && it.a_mandat && !entry.notified) {
+          entry.notified = true;
+          newly.push(it);
+          state.newlyAvailableIds.add(key);
+        }
+      }
+      if (newly.length) {
+        saveAlerts();
+        const banner = document.getElementById("alertBanner");
+        const txt = document.getElementById("alertBannerText");
+        const names = newly.slice(0, 3).map(x => x.ville || x.source).join(", ");
+        txt.textContent = `🔔 ${newly.length} mandat(s) désormais disponible(s) sur tes alertes : ${names}${newly.length > 3 ? "…" : ""}`;
+        banner.classList.add("visible");
+
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("Mandat tir à l'arc disponible", {
+            body: `${newly.length} concours suivi(s) ont maintenant un mandat PDF.`,
+          });
+        }
+      }
+    }
+
+    async function toggleAlert(key) {
+      const item = state.items.find(it => getItemKey(it) === key);
+      if (!item) return;
+
+      if (state.alerts[key]) {
+        delete state.alerts[key];
+        state.newlyAvailableIds.delete(key);
+      } else {
+        if ("Notification" in window && Notification.permission === "default") {
+          try { await Notification.requestPermission(); } catch {}
+        }
+        state.alerts[key] = {
+          addedAt: Date.now(),
+          notified: Boolean(item.a_mandat),
+        };
+      }
+      saveAlerts();
+      updateWatchlistButton();
+      render();
+    }
+
+    function updateWatchlistButton() {
+      const count = Object.keys(state.alerts).length;
+      const btn = document.getElementById("watchlistToggleBtn");
+      btn.textContent = state.onlyWatchlist ? `🔔 Mes alertes (${count}) · Actif` : `🔔 Mes alertes (${count})`;
+      btn.classList.toggle("active", state.onlyWatchlist);
+    }
 
     function matchesDiscipline(item, selected) {
       if (!selected) return true;
@@ -323,6 +470,8 @@
       const sortBy = document.getElementById("sortBy").value;
 
       let filtered = state.items.filter(it => {
+        const key = getItemKey(it);
+        if (state.onlyWatchlist && !state.alerts[key]) return false;
         if (mandatMode === "oui" && !it.a_mandat) return false;
         if (!matchesDiscipline(it, discipline)) return false;
         const itRegion = getRegion(it);
@@ -358,6 +507,9 @@
       }
 
       list.innerHTML = filtered.map(it => {
+        const key = getItemKey(it);
+        const isWatched = Boolean(state.alerts[key]);
+        const isReady = isWatched && Boolean(it.a_mandat);
         const dist = getDistance(it);
         const itDep = getDep(it);
         const itRegion = getRegion(it);
@@ -371,25 +523,40 @@
 
         const infosPropres = nettoyerInfos(it.infos);
 
+        const alertBtnClass = isReady
+          ? "alert-btn ready"
+          : (isWatched ? "alert-btn active" : "secondary alert-btn");
+        const alertBtnLabel = isReady
+          ? "✅ Mandat dispo (suivi)"
+          : (isWatched ? "🔔 Alerte active" : "🔔 Alerte mandat");
+
         return `
-          <article class="card">
+          <article class="card ${isReady ? "alert-ready" : ""}">
             <div class="card-top">
               <span class="date-pill">📅 ${escapeHtml(it.date_concours || it.date_iso || "Date à préciser")}</span>
               <div class="badges">
                 ${itRegion ? `<span class="badge">${escapeHtml(itRegion)}</span>` : ""}
                 ${dist !== null ? `<span class="badge dist">🧭 ${dist} km de Vitry</span>` : ""}
                 ${it.a_mandat ? `<span class="badge pdf">PDF Mandat</span>` : `<span class="badge">Sans mandat</span>`}
+                ${isReady ? `<span class="badge ready">Mandat disponible</span>` : ""}
               </div>
             </div>
             <div class="lieu">${lieuText}</div>
             ${infosPropres ? `<div class="infos">${escapeHtml(infosPropres)}</div>` : ""}
             <div class="card-bottom">
               <span>Source : ${escapeHtml(sources)}</span>
-              ${it.url ? `<a class="btn" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">Ouvrir</a>` : ""}
+              <div class="actions">
+                <button class="${alertBtnClass}" type="button" data-alert-key="${escapeHtml(key)}">${alertBtnLabel}</button>
+                ${it.url ? `<a class="btn" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">Ouvrir</a>` : ""}
+              </div>
             </div>
           </article>
         `;
       }).join("");
+
+      list.querySelectorAll("[data-alert-key]").forEach(btn => {
+        btn.addEventListener("click", () => toggleAlert(btn.getAttribute("data-alert-key")));
+      });
     }
 
     async function init() {
@@ -412,6 +579,25 @@
           document.getElementById(id).addEventListener("change", render);
         });
 
+        document.getElementById("watchlistToggleBtn").addEventListener("click", () => {
+          state.onlyWatchlist = !state.onlyWatchlist;
+          updateWatchlistButton();
+          render();
+        });
+
+        document.getElementById("notifPermBtn").addEventListener("click", async () => {
+          if (!("Notification" in window)) return;
+          const perm = await Notification.requestPermission();
+          document.getElementById("notifPermBtn").textContent =
+            perm === "granted" ? "Notifications actives" : "Notifications refusées";
+        });
+
+        document.getElementById("dismissBannerBtn").addEventListener("click", () => {
+          document.getElementById("alertBanner").classList.remove("visible");
+        });
+
+        updateWatchlistButton();
+        checkNewlyAvailableMandates();
         render();
       } catch (err) {
         document.getElementById("stats").textContent = "Erreur de chargement de mandats.json.";
