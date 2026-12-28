@@ -16,51 +16,18 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfReader
 
 # ==========================================
-# 1. CONFIGURATION DES FILTRES
+# 1. CONFIGURATION DES FILTRES & SOURCE UNIQUE
 # ==========================================
 DEPARTEMENTS = []  # Laisser vide [] pour toute la France, ou ex: ["44", "85", "49"]
 DISCIPLINES_VOULUES = []  # Laisser vide [] pour toutes, ou ex: ["18m", "3D", "Nature"]
 MAX_ALERTES_DETAILLEES_WHATSAPP = 25
 
+SOURCE_TENTENTEN = {"nom": "TenTenTen", "url": "https://tententen-archery.com/competitions"}
+
 VITRY_LAT = 48.7872
 VITRY_LON = 2.3900
 FICHIER_GEOCACHE = "geocache_vitry.json"
 MAX_APPELS_GEOCODAGE_PAR_RUN = 120
-PAGES_FFTA_MAX = 12
-
-# ==========================================
-# 2. LISTE DES SITES DE COMITÉS RÉGIONAUX (CR) & DÉPARTEMENTAUX (CD)
-# ==========================================
-SITES_COMITES = [
-    {"nom": "CR Bretagne", "url": "https://tiralarcbretagne.fr/?page_id=103"},
-    {"nom": "CR Île-de-France", "url": "https://tiralarcidf.com/pages/vs_concours.php"},
-    {"nom": "CR Île-de-France (Accueil)", "url": "https://tiralarcidf.com/"},
-    {"nom": "CR Auvergne-Rhône-Alpes", "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/"},
-    {"nom": "CR Hauts-de-France", "url": "https://www.arc-hauts-de-france.com/competitions/"},
-    {"nom": "CR Grand Est", "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/"},
-    {"nom": "CR Normandie", "url": "https://tiralarc-normandie.fr/calendrier-hivernal-2026/"},
-    {"nom": "CR Nouvelle-Aquitaine", "url": "https://www.crnata.fr/calendrier-general-ete-2025/"},
-    {"nom": "CR Centre-Val de Loire", "url": "https://www.tiralarc-centrevaldeloire.fr/"},
-    {"nom": "CR Pays de la Loire", "url": "https://www.paysdelaloire-tiralarc.fr/"},
-    {"nom": "CR Occitanie", "url": "https://www.tiralarc-occitanie.fr/"},
-    {"nom": "CR Bourgogne-Franche-Comté", "url": "https://www.tiralarc-bfc.fr/"},
-    {"nom": "CR PACA", "url": "https://www.tiralarc-paca.fr/"},
-    {"nom": "CD 28 (Eure-et-Loir)", "url": "https://www.archers28.fr/index.php/calendrier-cd28"},
-    {"nom": "CD 34 (Hérault)", "url": "https://www.cd34tirarc.com/mandats-des-concours/"},
-    {"nom": "CD 35 (Ille-et-Vilaine)", "url": "https://www.cd35tiralarc.com/evenements"},
-    {"nom": "CD 44 (Loire-Atlantique)", "url": "https://www.cd44tiralarc.fr/"},
-    {"nom": "CD 45 (Loiret)", "url": "https://tiralarccd45.jimdoweb.com/le-calendrier-les-mandats/concours-r%C3%A9gionaux/"},
-    {"nom": "CD 49 (Maine-et-Loire)", "url": "https://www.cd49tiralarc.fr/"},
-    {"nom": "CD 56 (Morbihan)", "url": "https://www.cd56tiralarc.fr/"},
-    {"nom": "CD 62 (Pas-de-Calais)", "url": "https://cdta62.fr/download-category/mandats/"},
-    {"nom": "CD 78 (Yvelines)", "url": "https://www.tiralarc78.fr/"},
-    {"nom": "CD 83 (Var)", "url": "https://www.cdar83.fr/en-savoir-plus/mandats-168723"},
-    {"nom": "CD 85 (Vendée)", "url": "https://www.cd85tiralarc.fr/"},
-    {"nom": "CD 91 (Essonne)", "url": "https://www.tiralarc91.fr/"},
-    {"nom": "CD 92 (Hauts-de-Seine)", "url": "https://www.tiralarc92.com/en-savoir-plus/mandats-et-resultats-78700"},
-    {"nom": "CD 94 (Val-de-Marne)", "url": "https://arc-cd94.fr/mandats/"},
-    {"nom": "CD 95 (Val-d'Oise)", "url": "https://www.arccd95.fr/concours-2025-2026/"},
-]
 
 WHATSAPP_PHONE = os.environ.get("WHATSAPP_PHONE")
 WHATSAPP_APIKEY = os.environ.get("WHATSAPP_APIKEY")
@@ -629,8 +596,7 @@ def est_en_france(item):
         if any(re.search(rf"(?:\b|\(){re.escape(d.lower())}(?:\d{{3}}|\b|\))", texte) for d in DEPARTEMENTS):
             return True
 
-    source = (item.get("source") or "").lower()
-    return source.startswith(("ffta", "cr ", "cd ", "tententen"))
+    return True
 
 
 def est_entree_agregat_ou_incomplete(item):
@@ -855,7 +821,7 @@ def extraire_tous_concours(html, base_url, source_nom, appliquer_filtre_dep=True
     return trouvailles
 
 
-def scraper_urls_avec_navigateur(liste_pages):
+def scraper_tententen_avec_navigateur():
     resultats = []
     try:
         with sync_playwright() as p:
@@ -863,20 +829,19 @@ def scraper_urls_avec_navigateur(liste_pages):
             context = browser.new_context(user_agent=HEADERS["User-Agent"])
             page = context.new_page()
 
-            for item in liste_pages:
-                try:
-                    page.goto(item["url"], wait_until="networkidle", timeout=30000)
-                    page.wait_for_timeout(2500)
-                    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-                    page.wait_for_timeout(1500)
-                    html = page.content()
-                    trouves = extraire_tous_concours(
-                        html, item["url"], item["nom"], appliquer_filtre_dep=item.get("filtrer_dep", True)
-                    )
-                    print(f"[{item['nom']}] -> {len(trouves)} concours trouvés")
-                    resultats.extend(trouves)
-                except Exception as e:
-                    print(f"[Erreur page] {item['nom']} : {e}")
+            try:
+                page.goto(SOURCE_TENTENTEN["url"], wait_until="networkidle", timeout=30000)
+                page.wait_for_timeout(2500)
+                page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                page.wait_for_timeout(1500)
+                html = page.content()
+                trouves = extraire_tous_concours(
+                    html, SOURCE_TENTENTEN["url"], SOURCE_TENTENTEN["nom"], appliquer_filtre_dep=True
+                )
+                print(f"[{SOURCE_TENTENTEN['nom']}] -> {len(trouves)} concours trouvés")
+                resultats.extend(trouves)
+            except Exception as e:
+                print(f"[Erreur page] {SOURCE_TENTENTEN['nom']} : {e}")
 
             browser.close()
     except Exception as e:
@@ -889,40 +854,8 @@ def main():
     anciens_concours = {c.get("id", c.get("url")): c for c in charger_json(FICHIER_WEB)}
     geocache = charger_geocache()
     appels_geo_restants = MAX_APPELS_GEOCODAGE_PAR_RUN
-    tous_les_resultats = []
 
-    pages_dynamiques = []
-    for num_page in range(PAGES_FFTA_MAX):
-        url_ffta = f"https://www.ffta.fr/competitions?sort_by=start&sort_order=ASC&page={num_page}"
-        if DEPARTEMENTS:
-            url_ffta += "&" + "&".join([f"dep[]={d}" for d in DEPARTEMENTS])
-        pages_dynamiques.append({"nom": f"FFTA Officiel (p.{num_page + 1})", "url": url_ffta, "filtrer_dep": False})
-
-    pages_dynamiques.extend([
-        {"nom": "TenTenTen", "url": "https://tententen-archery.com/competitions", "filtrer_dep": True},
-        {"nom": "CR Île-de-France", "url": "https://tiralarcidf.com/pages/vs_concours.php", "filtrer_dep": True},
-        {"nom": "Inscript'Arc", "url": "https://www.inscriptarc.fr/competitions", "filtrer_dep": True},
-        {"nom": "KiTirOu", "url": "https://kitirou.com/calendrier-ffta", "filtrer_dep": True},
-        {"nom": "CR Auvergne-Rhône-Alpes", "url": "https://www.tirarc-auvergnerhonealpes.fr/calendrier/", "filtrer_dep": True},
-        {"nom": "CR Grand Est", "url": "https://dev.tiralarc-grand-est.fr/vie-sportive/", "filtrer_dep": True},
-        {"nom": "CR Normandie", "url": "https://tiralarc-normandie.fr/calendrier-hivernal-2026/", "filtrer_dep": True},
-    ])
-
-    tous_les_resultats.extend(scraper_urls_avec_navigateur(pages_dynamiques))
-
-    urls_deja_faites = {normaliser_url(p["url"]) for p in pages_dynamiques}
-    for site in SITES_COMITES:
-        if normaliser_url(site["url"]) in urls_deja_faites:
-            continue
-        try:
-            resp = requests.get(site["url"], headers=HEADERS, timeout=15)
-            resp.raise_for_status()
-            trouves = extraire_tous_concours(resp.text, site["url"], site["nom"], appliquer_filtre_dep=True)
-            if trouves:
-                print(f"[{site['nom']}] -> {len(trouves)} concours trouvés")
-            tous_les_resultats.extend(trouves)
-        except Exception as e:
-            print(f"[Erreur HTTP] {site['nom']} : {e}")
+    tous_les_resultats = scraper_tententen_avec_navigateur()
 
     aujourdhui_iso = datetime.now().strftime("%Y-%m-%d")
     nouvelles_alertes_whatsapp = []
@@ -1026,7 +959,7 @@ def main():
     sauvegarder_json(FICHIER_MEMOIRE, sorted(mandats_notifies))
     sauvegarder_json(FICHIER_WEB, liste_finale[:1000])
     print(
-        f"✅ Terminé : {len(liste_finale)} concours en France à venir enregistrés "
+        f"✅ Terminé : {len(liste_finale)} concours TenTenTen en France à venir enregistrés "
         f"({nb_avec_distance} avec distance Vitry, {pdfs_lus_ce_run} PDF analysés, {len(nouvelles_alertes_whatsapp)} nouveaux mandats)."
     )
 
