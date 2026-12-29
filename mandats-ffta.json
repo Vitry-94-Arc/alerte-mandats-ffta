@@ -39,27 +39,27 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-03--val-de-scie-concours-2x18m-auffay-va",
+    "id": "ffta-2027-01-03-76720-val-de-scie-concours-2x18m-auffay-va",
     "titre": "CONCOURS 2X18M AUFFAY à VAL DE SCIE",
     "ville": "VAL DE SCIE",
-    "cp": "",
+    "cp": "76720",
     "date_concours": "2027-01-03",
     "date_iso": "2027-01-03",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 137.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26271",
+    "url": "https://www.ffta.fr/index.php/epreuve/26271",
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-02--val-de-scie-concours-2x18m-auffay-va",
+    "id": "ffta-2027-01-02-76720-val-de-scie-concours-2x18m-auffay-va",
     "titre": "CONCOURS 2X18M AUFFAY à VAL DE SCIE",
     "ville": "VAL DE SCIE",
-    "cp": "",
+    "cp": "76720",
     "date_concours": "2027-01-02",
     "date_iso": "2027-01-02",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 137.6,
     "a_mandat": false,
     "url": "https://www.ffta.fr/index.php/epreuve/26272",
     "source": "FFTA"
@@ -100,7 +100,7 @@
     "discipline": "18m",
     "distance_vitry_km": 462.7,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26826",
+    "url": "https://www.ffta.fr/index.php/epreuve/26826",
     "source": "FFTA"
   },
   {
@@ -113,7 +113,7 @@
     "discipline": "18m",
     "distance_vitry_km": 314.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26827",
+    "url": "https://www.ffta.fr/index.php/epreuve/26827",
     "source": "FFTA"
   },
   {
@@ -230,20 +230,20 @@
     "discipline": "18m",
     "distance_vitry_km": 297.2,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26829",
+    "url": "https://www.ffta.fr/index.php/epreuve/26829",
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-07--rennes-tir-a-18-m-ffsu-rennes",
+    "id": "ffta-2027-01-07-35000-rennes-tir-a-18-m-ffsu-rennes",
     "titre": "TIR A 18 M FFSU à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-01-07",
     "date_iso": "2027-01-07",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26830",
+    "url": "https://www.ffta.fr/index.php/epreuve/26830",
     "source": "FFTA"
   },
   {
@@ -269,7 +269,7 @@
     "discipline": "18m",
     "distance_vitry_km": 540.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/25723",
+    "url": "https://www.ffta.fr/index.php/epreuve/25723",
     "source": "FFTA"
   },
   {
@@ -286,14 +286,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-08--rennes-tir-en-salle-rennes",
+    "id": "ffta-2027-01-08-35000-rennes-tir-en-salle-rennes",
     "titre": "TIR EN SALLE à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-01-08",
     "date_iso": "2027-01-08",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26832",
     "source": "FFTA"
@@ -308,7 +308,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28340",
+    "url": "https://www.ffta.fr/index.php/epreuve/28340",
     "source": "FFTA"
   },
   {
@@ -416,14 +416,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-10--la-ferte-saint-aubin-tir-a-18m-la-ferte-saint",
+    "id": "ffta-2027-01-10-45240-la-ferte-saint-aubin-tir-a-18m-la-ferte-saint",
     "titre": "TIR A 18M LA FERTE SAINT AUBIN à LA FERTE SAINT AUBIN",
     "ville": "LA FERTE SAINT AUBIN",
-    "cp": "",
+    "cp": "45240",
     "date_concours": "2027-01-10",
     "date_iso": "2027-01-10",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 124.6,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11239d8456502a.pdf",
     "source": "FFTA"
@@ -468,14 +468,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-10--les-pieux-aap-tir-a-18m-2027-les-p",
+    "id": "ffta-2027-01-10-50340-les-pieux-aap-tir-a-18m-2027-les-p",
     "titre": "AAP TIR A 18M 2027 à LES PIEUX",
     "ville": "LES PIEUX",
-    "cp": "",
+    "cp": "50340",
     "date_concours": "2027-01-10",
     "date_iso": "2027-01-10",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 315.9,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26273",
     "source": "FFTA"
@@ -702,14 +702,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-09--angers-departemental-jeunes-ang",
+    "id": "ffta-2027-01-09-49000-angers-departemental-jeunes-ang",
     "titre": "DEPARTEMENTAL JEUNES  à ANGERS",
     "ville": "ANGERS",
-    "cp": "",
+    "cp": "49000",
     "date_concours": "2027-01-09",
     "date_iso": "2027-01-09",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 262.8,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1125202f4c57f.pdf",
     "source": "FFTA"
@@ -858,27 +858,27 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-09--rennes-tir-a-18-m-rennes",
+    "id": "ffta-2027-01-09-35000-rennes-tir-a-18-m-rennes",
     "titre": "TIR A 18 M à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-01-09",
     "date_iso": "2027-01-09",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26839",
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-09--rennes-para-tir-a-18-m-rennes",
+    "id": "ffta-2027-01-09-35000-rennes-para-tir-a-18-m-rennes",
     "titre": "PARA TIR A 18 M à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-01-09",
     "date_iso": "2027-01-09",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26840",
     "source": "FFTA"
@@ -962,27 +962,27 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-10--perpignan-selectif-salle-tir-a-18-",
+    "id": "ffta-2027-01-10-66000-perpignan-selectif-salle-tir-a-18-",
     "titre": "SELECTIF SALLE TIR A 18 METRES à PERPIGNAN",
     "ville": "PERPIGNAN",
-    "cp": "",
+    "cp": "66000",
     "date_concours": "2027-01-10",
     "date_iso": "2027-01-10",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 678.1,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1123ca457d86a9.pdf",
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-10--tarbes-salle-tarbes-tarbes",
+    "id": "ffta-2027-01-10-65000-tarbes-salle-tarbes-tarbes",
     "titre": "SALLE TARBES à TARBES",
     "ville": "TARBES",
-    "cp": "",
+    "cp": "65000",
     "date_concours": "2027-01-10",
     "date_iso": "2027-01-10",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 642.5,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/112288dd5503c.pdf",
     "source": "FFTA"
@@ -1014,14 +1014,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-09--saint-genies-de-malgoires-challenge-en-salle-st-ge",
+    "id": "ffta-2027-01-09-30190-saint-genies-de-malgoires-challenge-en-salle-st-ge",
     "titre": "CHALLENGE EN SALLE ST GENIES à SAINT GENIES DE MALGOIRES",
     "ville": "SAINT GENIES DE MALGOIRES",
-    "cp": "",
+    "cp": "30190",
     "date_concours": "2027-01-09",
     "date_iso": "2027-01-09",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 556.0,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/27111",
     "source": "FFTA"
@@ -1092,27 +1092,27 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-10--sainte-menehould-salle-sainte-menehould-s",
+    "id": "ffta-2027-01-10-51800-sainte-menehould-salle-sainte-menehould-s",
     "titre": "SALLE SAINTE MENEHOULD à SAINTE MENEHOULD",
     "ville": "SAINTE MENEHOULD",
-    "cp": "",
+    "cp": "51800",
     "date_concours": "2027-01-10",
     "date_iso": "2027-01-10",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 188.8,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/112065a32a83d3.pdf",
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-10--bar-sur-aube-tir-en-salle-bar-sur-aub",
+    "id": "ffta-2027-01-10-10200-bar-sur-aube-tir-en-salle-bar-sur-aub",
     "titre": "TIR EN SALLE  à BAR SUR AUBE",
     "ville": "BAR SUR AUBE",
-    "cp": "",
+    "cp": "10200",
     "date_concours": "2027-01-10",
     "date_iso": "2027-01-10",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 182.1,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/27386",
     "source": "FFTA"
@@ -1196,14 +1196,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-10--chamalieres-2-x-18-m-en-salle-crj-ch",
+    "id": "ffta-2027-01-10-63400-chamalieres-2-x-18-m-en-salle-crj-ch",
     "titre": "2 X 18 M EN SALLE + CRJ à CHAMALIERES",
     "ville": "CHAMALIERES",
-    "cp": "",
+    "cp": "63400",
     "date_concours": "2027-01-10",
     "date_iso": "2027-01-10",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 338.8,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1121bd25216915.pdf",
     "source": "FFTA"
@@ -1287,14 +1287,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-10--fontenay-aux-roses-tir-18-m-salle-fontenay-",
+    "id": "ffta-2027-01-10-92260-fontenay-aux-roses-tir-18-m-salle-fontenay-",
     "titre": "TIR 18 M SALLE à FONTENAY AUX ROSES",
     "ville": "FONTENAY AUX ROSES",
-    "cp": "",
+    "cp": "92260",
     "date_concours": "2027-01-10",
     "date_iso": "2027-01-10",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 7.5,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111c50f3ae50ec.pdf",
     "source": "FFTA"
@@ -1322,7 +1322,7 @@
     "discipline": "3D",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27793",
+    "url": "https://www.ffta.fr/epreuve/27793",
     "source": "FFTA"
   },
   {
@@ -1508,14 +1508,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-10--saint-genies-de-malgoires-tir-en-salle-st-genies-s",
+    "id": "ffta-2027-01-10-30190-saint-genies-de-malgoires-tir-en-salle-st-genies-s",
     "titre": "TIR EN SALLE ST GENIES à SAINT GENIES DE MALGOIRES",
     "ville": "SAINT GENIES DE MALGOIRES",
-    "cp": "",
+    "cp": "30190",
     "date_concours": "2027-01-10",
     "date_iso": "2027-01-10",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 556.0,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1122f97fa16c2.pdf",
     "source": "FFTA"
@@ -1608,7 +1608,7 @@
     "discipline": "3D",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27794",
+    "url": "https://www.ffta.fr/epreuve/27794",
     "source": "FFTA"
   },
   {
@@ -1625,14 +1625,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-13--riom-competition-tir-a-18m-cr",
+    "id": "ffta-2027-01-13-63200-riom-competition-tir-a-18m-cr",
     "titre": "COMPETITION TIR A 18M + CRJ à RIOM",
     "ville": "RIOM",
-    "cp": "",
+    "cp": "63200",
     "date_concours": "2027-01-13",
     "date_iso": "2027-01-13",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 326.5,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11254901c1ce69.pdf",
     "source": "FFTA"
@@ -1651,14 +1651,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-15--rennes-tir-a-18-m-rennes",
+    "id": "ffta-2027-01-15-35000-rennes-tir-a-18-m-rennes",
     "titre": "TIR A 18 M à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-01-15",
     "date_iso": "2027-01-15",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26845",
     "source": "FFTA"
@@ -1794,14 +1794,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-17--offranville-concours-francois-braun-",
+    "id": "ffta-2027-01-17-76550-offranville-concours-francois-braun-",
     "titre": "CONCOURS FRANCOIS BRAUN à OFFRANVILLE",
     "ville": "OFFRANVILLE",
-    "cp": "",
+    "cp": "76550",
     "date_concours": "2027-01-17",
     "date_iso": "2027-01-17",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 155.5,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/111fd2838460c5.pdf",
     "source": "FFTA"
@@ -2080,14 +2080,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-17--baden-championnat-cd56-de-tir-",
+    "id": "ffta-2027-01-17-56870-baden-championnat-cd56-de-tir-",
     "titre": "CHAMPIONNAT CD56 DE TIR A 18 M PAR EQUIPE à BADEN",
     "ville": "BADEN",
-    "cp": "",
+    "cp": "56870",
     "date_concours": "2027-01-17",
     "date_iso": "2027-01-17",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 413.7,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26848",
     "source": "FFTA"
@@ -2106,14 +2106,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-17--saint-quay-portrieux-tir-18m-saint-quay-portr",
+    "id": "ffta-2027-01-17-22410-saint-quay-portrieux-tir-18m-saint-quay-portr",
     "titre": "TIR À 18M SAINT QUAY PORTRIEUX à SAINT QUAY PORTRIEUX",
     "ville": "SAINT QUAY PORTRIEUX",
-    "cp": "",
+    "cp": "22410",
     "date_concours": "2027-01-17",
     "date_iso": "2027-01-17",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 383.9,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1122fdbaf4cfd.pdf",
     "source": "FFTA"
@@ -2158,14 +2158,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-17--dijon-tir-en-salle-dijon",
+    "id": "ffta-2027-01-17-21000-dijon-tir-en-salle-dijon",
     "titre": "TIR EN SALLE à DIJON",
     "ville": "DIJON",
-    "cp": "",
+    "cp": "21000",
     "date_concours": "2027-01-17",
     "date_iso": "2027-01-17",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 254.4,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26958",
     "source": "FFTA"
@@ -2249,14 +2249,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-17--lille-concours-compagnie-d-arc",
+    "id": "ffta-2027-01-17-59000-lille-concours-compagnie-d-arc",
     "titre": "CONCOURS COMPAGNIE D'ARC DE LILLE à LILLE",
     "ville": "LILLE",
-    "cp": "",
+    "cp": "59000",
     "date_concours": "2027-01-17",
     "date_iso": "2027-01-17",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 210.4,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1122fb036ffb66.pdf",
     "source": "FFTA"
@@ -2314,14 +2314,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-17--charleville-m-zi-res-challenge-de-la-nouvelle",
+    "id": "ffta-2027-01-17-08000-charleville-m-zi-res-challenge-de-la-nouvelle",
     "titre": "CHALLENGE DE LA NOUVELLE ANNÉE à CHARLEVILLE-MÉZIÈRES",
     "ville": "CHARLEVILLE-MÉZIÈRES",
-    "cp": "",
+    "cp": "08000",
     "date_concours": "2027-01-17",
     "date_iso": "2027-01-17",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 202.5,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1123cee1fe666d.pdf",
     "source": "FFTA"
@@ -2479,7 +2479,7 @@
     "discipline": "3D",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/29611",
+    "url": "https://www.ffta.fr/epreuve/29611",
     "source": "FFTA"
   },
   {
@@ -2492,7 +2492,7 @@
     "discipline": "3D",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/29612",
+    "url": "https://www.ffta.fr/epreuve/29612",
     "source": "FFTA"
   },
   {
@@ -2639,14 +2639,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-17--l-isle-jourdain-concours-salle-2x18m-l-i",
+    "id": "ffta-2027-01-17-32600-l-isle-jourdain-concours-salle-2x18m-l-i",
     "titre": "CONCOURS SALLE 2X18M à L'ISLE-JOURDAIN",
     "ville": "L'ISLE-JOURDAIN",
-    "cp": "",
+    "cp": "32600",
     "date_concours": "2027-01-17",
     "date_iso": "2027-01-17",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 583.7,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1123b3e463d0e2.pdf",
     "source": "FFTA"
@@ -2782,27 +2782,27 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-22--rennes-champ-cd35-d-parts-1-5-r",
+    "id": "ffta-2027-01-22-35000-rennes-champ-cd35-d-parts-1-5-r",
     "titre": "CHAMP. CD35 DÉPARTS 1 À 5 à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-01-22",
     "date_iso": "2027-01-22",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/28815",
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-22--rennes-tir-a-18-m-rennes",
+    "id": "ffta-2027-01-22-35000-rennes-tir-a-18-m-rennes",
     "titre": "TIR A 18 M à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-01-22",
     "date_iso": "2027-01-22",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26856",
     "source": "FFTA"
@@ -3389,7 +3389,7 @@
     "discipline": "18m",
     "distance_vitry_km": 278.3,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27412",
+    "url": "https://www.ffta.fr/epreuve/27412",
     "source": "FFTA"
   },
   {
@@ -3402,7 +3402,7 @@
     "discipline": "18m",
     "distance_vitry_km": 102.0,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27413",
+    "url": "https://www.ffta.fr/epreuve/27413",
     "source": "FFTA"
   },
   {
@@ -3506,7 +3506,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27684",
+    "url": "https://www.ffta.fr/epreuve/27684",
     "source": "FFTA"
   },
   {
@@ -3519,7 +3519,7 @@
     "discipline": "18m",
     "distance_vitry_km": 433.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27746",
+    "url": "https://www.ffta.fr/epreuve/27746",
     "source": "FFTA"
   },
   {
@@ -3532,7 +3532,7 @@
     "discipline": "TAE",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27804",
+    "url": "https://www.ffta.fr/epreuve/27804",
     "source": "FFTA"
   },
   {
@@ -3588,16 +3588,16 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-24--rennes-champ-cd35-d-parts-6-et-",
+    "id": "ffta-2027-01-24-35000-rennes-champ-cd35-d-parts-6-et-",
     "titre": "CHAMP. CD35 DÉPARTS 6 ET 7 + DUELS à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-01-24",
     "date_iso": "2027-01-24",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/28817",
+    "url": "https://www.ffta.fr/epreuve/28817",
     "source": "FFTA"
   },
   {
@@ -3610,7 +3610,7 @@
     "discipline": "18m",
     "distance_vitry_km": 394.1,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/25570",
+    "url": "https://www.ffta.fr/epreuve/25570",
     "source": "FFTA"
   },
   {
@@ -3649,7 +3649,7 @@
     "discipline": "Beursault",
     "distance_vitry_km": 12.4,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/25704",
+    "url": "https://www.ffta.fr/epreuve/25704",
     "source": "FFTA"
   },
   {
@@ -3674,8 +3674,8 @@
     "date_iso": "2027-01-24",
     "discipline": "TAE",
     "distance_vitry_km": 206.9,
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26160",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1126d95273dad.pdf",
     "source": "FFTA"
   },
   {
@@ -3688,7 +3688,7 @@
     "discipline": "18m",
     "distance_vitry_km": 118.5,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26300",
+    "url": "https://www.ffta.fr/epreuve/26300",
     "source": "FFTA"
   },
   {
@@ -3701,7 +3701,7 @@
     "discipline": "18m",
     "distance_vitry_km": 265.8,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26301",
+    "url": "https://www.ffta.fr/epreuve/26301",
     "source": "FFTA"
   },
   {
@@ -3727,7 +3727,7 @@
     "discipline": "18m",
     "distance_vitry_km": 677.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26710",
+    "url": "https://www.ffta.fr/epreuve/26710",
     "source": "FFTA"
   },
   {
@@ -3740,7 +3740,7 @@
     "discipline": "18m",
     "distance_vitry_km": 455.3,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26861",
+    "url": "https://www.ffta.fr/epreuve/26861",
     "source": "FFTA"
   },
   {
@@ -3753,7 +3753,7 @@
     "discipline": "18m",
     "distance_vitry_km": 290.8,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26965",
+    "url": "https://www.ffta.fr/epreuve/26965",
     "source": "FFTA"
   },
   {
@@ -3766,7 +3766,7 @@
     "discipline": "18m",
     "distance_vitry_km": 333.5,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26966",
+    "url": "https://www.ffta.fr/epreuve/26966",
     "source": "FFTA"
   },
   {
@@ -3779,7 +3779,7 @@
     "discipline": "18m",
     "distance_vitry_km": 6850.2,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26986",
+    "url": "https://www.ffta.fr/epreuve/26986",
     "source": "FFTA"
   },
   {
@@ -3792,7 +3792,7 @@
     "discipline": "18m",
     "distance_vitry_km": 131.8,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27133",
+    "url": "https://www.ffta.fr/epreuve/27133",
     "source": "FFTA"
   },
   {
@@ -3831,7 +3831,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27417",
+    "url": "https://www.ffta.fr/epreuve/27417",
     "source": "FFTA"
   },
   {
@@ -3844,7 +3844,7 @@
     "discipline": "TAE",
     "distance_vitry_km": 16720.1,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/28192",
+    "url": "https://www.ffta.fr/epreuve/28192",
     "source": "FFTA"
   },
   {
@@ -3857,7 +3857,7 @@
     "discipline": "Beursault",
     "distance_vitry_km": 218.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/28822",
+    "url": "https://www.ffta.fr/epreuve/28822",
     "source": "FFTA"
   },
   {
@@ -3874,16 +3874,16 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-29--rennes-tir-a-18-m-rennes",
+    "id": "ffta-2027-01-29-35000-rennes-tir-a-18-m-rennes",
     "titre": "TIR A 18 M à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-01-29",
     "date_iso": "2027-01-29",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26862",
+    "url": "https://www.ffta.fr/epreuve/26862",
     "source": "FFTA"
   },
   {
@@ -3896,7 +3896,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/25572",
+    "url": "https://www.ffta.fr/epreuve/25572",
     "source": "FFTA"
   },
   {
@@ -3909,7 +3909,7 @@
     "discipline": "18m",
     "distance_vitry_km": 497.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/25573",
+    "url": "https://www.ffta.fr/epreuve/25573",
     "source": "FFTA"
   },
   {
@@ -3926,29 +3926,29 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-30--biarritz-18-m-salle-jeune-cd-biar",
+    "id": "ffta-2027-01-30-64200-biarritz-18-m-salle-jeune-cd-biar",
     "titre": "18 M SALLE JEUNE CD à BIARRITZ",
     "ville": "BIARRITZ",
-    "cp": "",
+    "cp": "64200",
     "date_concours": "2027-01-30",
     "date_iso": "2027-01-30",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 664.5,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1124e1a310eff6.pdf",
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-30--biarritz-18-m-salle-para-cd-biarr",
+    "id": "ffta-2027-01-30-64200-biarritz-18-m-salle-para-cd-biarr",
     "titre": "18 M SALLE PARA CD à BIARRITZ",
     "ville": "BIARRITZ",
-    "cp": "",
+    "cp": "64200",
     "date_concours": "2027-01-30",
     "date_iso": "2027-01-30",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 664.5,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/25980",
+    "url": "https://www.ffta.fr/epreuve/25980",
     "source": "FFTA"
   },
   {
@@ -3961,7 +3961,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26060",
+    "url": "https://www.ffta.fr/epreuve/26060",
     "source": "FFTA"
   },
   {
@@ -3974,7 +3974,7 @@
     "discipline": "18m",
     "distance_vitry_km": 206.4,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26123",
+    "url": "https://www.ffta.fr/epreuve/26123",
     "source": "FFTA"
   },
   {
@@ -3987,7 +3987,7 @@
     "discipline": "18m",
     "distance_vitry_km": 190.1,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26125",
+    "url": "https://www.ffta.fr/epreuve/26125",
     "source": "FFTA"
   },
   {
@@ -4000,7 +4000,7 @@
     "discipline": "18m",
     "distance_vitry_km": 210.2,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26161",
+    "url": "https://www.ffta.fr/epreuve/26161",
     "source": "FFTA"
   },
   {
@@ -4013,7 +4013,7 @@
     "discipline": "18m",
     "distance_vitry_km": 190.0,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26303",
+    "url": "https://www.ffta.fr/epreuve/26303",
     "source": "FFTA"
   },
   {
@@ -4026,7 +4026,7 @@
     "discipline": "18m",
     "distance_vitry_km": 281.8,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26304",
+    "url": "https://www.ffta.fr/epreuve/26304",
     "source": "FFTA"
   },
   {
@@ -4390,7 +4390,7 @@
     "discipline": "18m",
     "distance_vitry_km": 373.3,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27595",
+    "url": "https://www.ffta.fr/epreuve/27595",
     "source": "FFTA"
   },
   {
@@ -4416,18 +4416,18 @@
     "discipline": "18m",
     "distance_vitry_km": 426.3,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27597",
+    "url": "https://www.ffta.fr/epreuve/27597",
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-30--rennes-tir-a-18-m-groupe-region",
+    "id": "ffta-2027-01-30-35000-rennes-tir-a-18-m-groupe-region",
     "titre": "TIR A 18 M GROUPE REGIONAL à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-01-30",
     "date_iso": "2027-01-30",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/27862",
     "source": "FFTA"
@@ -4524,14 +4524,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-31--biarritz-18-m-salle-cd-adultes-bi",
+    "id": "ffta-2027-01-31-64200-biarritz-18-m-salle-cd-adultes-bi",
     "titre": "18 M SALLE CD ADULTES à BIARRITZ",
     "ville": "BIARRITZ",
-    "cp": "",
+    "cp": "64200",
     "date_concours": "2027-01-31",
     "date_iso": "2027-01-31",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 664.5,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1124e192e9d2b4.pdf",
     "source": "FFTA"
@@ -4624,18 +4624,18 @@
     "discipline": "18m",
     "distance_vitry_km": 593.4,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27140",
+    "url": "https://www.ffta.fr/index.php/epreuve/27140",
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-31--perpignan-championnat-departementa",
+    "id": "ffta-2027-01-31-66000-perpignan-championnat-departementa",
     "titre": "CHAMPIONNAT DEPARTEMENTAL SALLE 2027 à PERPIGNAN",
     "ville": "PERPIGNAN",
-    "cp": "",
+    "cp": "66000",
     "date_concours": "2027-01-31",
     "date_iso": "2027-01-31",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 678.1,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/27142",
     "source": "FFTA"
@@ -4706,14 +4706,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-02-05--rennes-tir-a-18-m-rennes",
+    "id": "ffta-2027-02-05-35000-rennes-tir-a-18-m-rennes",
     "titre": "TIR A 18 M à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-02-05",
     "date_iso": "2027-02-05",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26869",
     "source": "FFTA"
@@ -5000,8 +5000,8 @@
     "date_iso": "2027-02-07",
     "discipline": "3D",
     "distance_vitry_km": 581.5,
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/25575",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1126d588dfca1.pdf",
     "source": "FFTA"
   },
   {
@@ -5239,14 +5239,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-02-14--auxonne-bfc-jeunes-auxonne",
+    "id": "ffta-2027-02-14-21130-auxonne-bfc-jeunes-auxonne",
     "titre": "BFC JEUNES à AUXONNE",
     "ville": "AUXONNE",
-    "cp": "",
+    "cp": "21130",
     "date_concours": "2027-02-14",
     "date_iso": "2027-02-14",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 286.3,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26974",
     "source": "FFTA"
@@ -5408,14 +5408,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-02-14--perpignan-championnat-regional-adu",
+    "id": "ffta-2027-02-14-66000-perpignan-championnat-regional-adu",
     "titre": "CHAMPIONNAT REGIONAL ADULTES ARC A POULIES + PARA à PERPIGNAN",
     "ville": "PERPIGNAN",
-    "cp": "",
+    "cp": "66000",
     "date_concours": "2027-02-14",
     "date_iso": "2027-02-14",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 678.1,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1125b345e063de.pdf",
     "source": "FFTA"
@@ -5902,14 +5902,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-03-07--rouen-concours-nature-21-cible",
+    "id": "ffta-2027-03-07-76000-rouen-concours-nature-21-cible",
     "titre": "CONCOURS NATURE 21 CIBLES-2 DEPARTS à ROUEN",
     "ville": "ROUEN",
-    "cp": "",
+    "cp": "76000",
     "date_concours": "2027-03-07",
     "date_iso": "2027-03-07",
     "discipline": "Nature",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 119.3,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26314",
     "source": "FFTA"
@@ -6002,7 +6002,7 @@
     "discipline": "TAE",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/28341",
+    "url": "https://www.ffta.fr/epreuve/28341",
     "source": "FFTA"
   },
   {
@@ -6015,7 +6015,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27702",
+    "url": "https://www.ffta.fr/epreuve/27702",
     "source": "FFTA"
   },
   {
@@ -6405,7 +6405,7 @@
     "discipline": "TAE",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/28344",
+    "url": "https://www.ffta.fr/epreuve/28344",
     "source": "FFTA"
   },
   {
@@ -6812,27 +6812,27 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-03-21--aleria-tir-3d-sud-corse-aleria",
+    "id": "ffta-2027-03-21-20270-aleria-tir-3d-sud-corse-aleria",
     "titre": "TIR 3D SUD CORSE à ALERIA",
     "ville": "ALERIA",
-    "cp": "",
+    "cp": "20270",
     "date_concours": "2027-03-21",
     "date_iso": "2027-03-21",
     "discipline": "3D",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 926.7,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/11228ee4e7d619.pdf",
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-03-21--le-port-tae-et-dre-le-port",
+    "id": "ffta-2027-03-21-09320-le-port-tae-et-dre-le-port",
     "titre": "TAE ET DRE à LE PORT",
     "ville": "LE PORT",
-    "cp": "",
+    "cp": "09320",
     "date_concours": "2027-03-21",
     "date_iso": "2027-03-21",
     "discipline": "TAE",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 666.4,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/27850",
     "source": "FFTA"
@@ -6968,14 +6968,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-03-27--enquin-lez-guinegatte-championnat-d-partementa",
+    "id": "ffta-2027-03-27-62145-enquin-lez-guinegatte-championnat-d-partementa",
     "titre": "CHAMPIONNAT DÉPARTEMENTAL NATURE 62 à ENQUIN LEZ GUINEGATTE",
     "ville": "ENQUIN LEZ GUINEGATTE",
-    "cp": "",
+    "cp": "62145",
     "date_concours": "2027-03-27",
     "date_iso": "2027-03-27",
     "discipline": "Nature",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 201.2,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/28370",
     "source": "FFTA"
@@ -7098,14 +7098,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-03-28--enquin-lez-guinegatte-championnat-d-partementa",
+    "id": "ffta-2027-03-28-62145-enquin-lez-guinegatte-championnat-d-partementa",
     "titre": "CHAMPIONNAT DÉPARTEMENTAL CAMPAGNE 62 à ENQUIN LEZ GUINEGATTE",
     "ville": "ENQUIN LEZ GUINEGATTE",
-    "cp": "",
+    "cp": "62145",
     "date_concours": "2027-03-28",
     "date_iso": "2027-03-28",
     "discipline": "Campagne",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 201.2,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/28371",
     "source": "FFTA"
@@ -7215,14 +7215,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-04-03--rennes-tae-groupe-regional-renn",
+    "id": "ffta-2027-04-03-35000-rennes-tae-groupe-regional-renn",
     "titre": "TAE GROUPE REGIONAL à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-04-03",
     "date_iso": "2027-04-03",
     "discipline": "TAE",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/28672",
     "source": "FFTA"
@@ -7670,14 +7670,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-04-09--rennes-tae-rennes",
+    "id": "ffta-2027-04-09-35000-rennes-tae-rennes",
     "titre": "TAE à RENNES",
     "ville": "RENNES",
-    "cp": "",
+    "cp": "35000",
     "date_concours": "2027-04-09",
     "date_iso": "2027-04-09",
     "discipline": "TAE",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 309.9,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/28677",
     "source": "FFTA"
