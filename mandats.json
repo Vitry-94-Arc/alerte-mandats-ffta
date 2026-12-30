@@ -1,5 +1,17 @@
 [
   {
+    "id": "e3477e22de1397de",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Draveil Salle à Draveil",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f6828f6bcb.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "1er janvier 2027",
+    "date_iso": "2027-01-01",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
     "id": "16b2b13573ee0c6995712b08b3310df8",
     "source": "FFTA Officiel (p.1)",
     "infos": "Tir à 18m | Individuel | 🧭 76.3 km de Vitry",
@@ -31,6 +43,102 @@
     ]
   },
   {
+    "id": "3b0db0e3fff2e998",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Para-tir | Salle Janvier Vedene à Vedene",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111ec541beb8a6.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
+    "id": "49d115129aa8c792",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir en Salle à Compiegne",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111c33651aeefd.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
+    "id": "4eead19e3f6fa1e3",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir A 18 M à Chateauneuf du Faou",
+    "a_mandat": true,
+    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-CHATEAUNEUF-DU-FAOU-2-et-3-janvier-2027.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
+    "id": "6ed9a6b804f4d210",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir A 18 M à Elancourt",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11176492bb6cbc.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
+    "id": "7a5490121796850d",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir à 18 M à Hardricourt | 18 M À Hardricourt",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111a13e12ca175.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
+    "id": "7ab6fc9c237c5108",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir à 18 M Pithiviers à Pithiviers",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11224e323c02e6.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
+    "id": "7ff3862b1a7cce8f",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir 18m à Dole à Dole",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11229f03f4e7d7.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
+    "id": "84f4e72aca5e6048",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m)",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111fd71449a309.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
     "id": "9d2d5a49595e931c0dc21a68719f47cb",
     "source": "FFTA Officiel (p.1)",
     "infos": "Tir à 18m | Individuel | 🧭 43.6 km de Vitry",
@@ -47,6 +155,57 @@
     ]
   },
   {
+    "id": "c4b04c91855fabea",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Para-tir | Salle Auros à Auros",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1120e8d2fe4e01.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
+    "id": "c5f1a3c8d3fb2f7b",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Para-tir",
+    "a_mandat": true,
+    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/11/Mandat-TIRA18M-TINTENIAC-2-et-3-janvier-2027.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "30/12/2026 00:02",
+    "sources": [
+      "TenTenTen"
+    ]
+  },
+  {
+    "id": "d07278236ea1b2f6",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir à 18m de Janvier à Mouans-sartoux",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f9885b270bb.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 janvier 2027",
+    "date_iso": "2027-01-02",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
+    "id": "035c9c0d2db97876",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir A 18 M à Meslay du Maine",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11237ce453ef65.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "03 janvier 2027",
+    "date_iso": "2027-01-03",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
     "id": "05812251ef5ae4204ad120bf9cb40f08",
     "source": "FFTA Officiel (p.1)",
     "infos": "Tir à 18m | Individuel | 🧭 31.5 km de Vitry",
@@ -60,6 +219,21 @@
     "distance_vitry_km": 31.5,
     "sources": [
       "FFTA Officiel (p.1)"
+    ]
+  },
+  {
+    "id": "299624dea9a2e37c",
+    "source": "TenTenTen",
+    "infos": "Tir Loisir & Jeunes",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111a13d4b77837.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "03 janvier 2027",
+    "date_iso": "2027-01-03",
+    "date_ajout": "30/12/2026 00:02",
+    "sources": [
+      "TenTenTen"
     ]
   },
   {
@@ -171,6 +345,30 @@
     ]
   },
   {
+    "id": "a6efa172f9562034",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Salle Luçon à Luçon",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111fd2b4ad12b4.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "03 janvier 2027",
+    "date_iso": "2027-01-03",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
+    "id": "e21cc960d5459bbb",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir en Salle à Compiegne",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11206d35db1685.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "03 janvier 2027",
+    "date_iso": "2027-01-03",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
     "id": "e6e0898908ea4de3",
     "source": "FFTA Officiel (p.1)",
     "infos": "Para-tir à l'arc à 18m | Individuel",
@@ -184,6 +382,18 @@
     "sources": [
       "FFTA Officiel (p.1)"
     ]
+  },
+  {
+    "id": "4687883b47a41266",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m)",
+    "a_mandat": false,
+    "url": "https://tententen-archery.com/competition/25641",
+    "cp": "",
+    "ville": "",
+    "date_concours": "03 janvier 2027",
+    "date_iso": "2027-01-03",
+    "date_ajout": "30/12/2026 00:02"
   },
   {
     "id": "39662fb8fc7f007def55d980944d7619",
@@ -201,6 +411,18 @@
     ]
   },
   {
+    "id": "8018109eecce3fd2",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Salle 1 Départ 11 Cibles A/b à Noyal sur Vilaine",
+    "a_mandat": true,
+    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-DOMLOUP-6-janvier-2027.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "06 janvier 2027",
+    "date_iso": "2027-01-06",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
     "id": "e04cf99c74876db3",
     "source": "FFTA Officiel (p.1)",
     "infos": "Tir à 18m | Individuel",
@@ -211,6 +433,18 @@
     "date_concours": "06 janvier 2027",
     "date_iso": "2027-01-06",
     "date_ajout": "28/12/2026 15:58"
+  },
+  {
+    "id": "985fc21507f9e1a6",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Para-tir | Tir A 18 M Ffsu à Rennes",
+    "a_mandat": true,
+    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-RENNES-7-janvier-2027.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "07 janvier 2027",
+    "date_iso": "2027-01-07",
+    "date_ajout": "30/12/2026 00:02"
   },
   {
     "id": "4644f159130a50a1",
@@ -226,6 +460,42 @@
     "sources": [
       "FFTA Officiel (p.1)"
     ]
+  },
+  {
+    "id": "1b2ce7f9ab7addef",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | 18m Janvier 2027 à Ruelle sur Touvre",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1123a67dc1b.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "08 janvier 2027",
+    "date_iso": "2027-01-08",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
+    "id": "c9649720fd2eb8ed",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m)",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f2b6486c22e.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "08 janvier 2027",
+    "date_iso": "2027-01-08",
+    "date_ajout": "30/12/2026 00:02"
+  },
+  {
+    "id": "97bb8ba43bd31bec",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir en Salle 18m à la Teste de Buch",
+    "a_mandat": false,
+    "url": "https://tententen-archery.com/competition/25723",
+    "cp": "",
+    "ville": "",
+    "date_concours": "08 janvier 2027",
+    "date_iso": "2027-01-08",
+    "date_ajout": "30/12/2026 00:02"
   },
   {
     "id": "cf0baa96a43abb01",
