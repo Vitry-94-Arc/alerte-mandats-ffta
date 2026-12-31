@@ -2446,6 +2446,117 @@
     "date_ajout": "28/12/2026 16:19"
   },
   {
+    "id": "d3e405525791a048",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Draveil Salle",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f6828f6bcb.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "1er mars 2027",
+    "date_iso": "2027-03-01",
+    "date_ajout": "31/12/2026 10:17"
+  },
+  {
+    "id": "083a0b3eaa0f893c",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir A 18 M à Elancourt",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11176492bb6cbc.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 mars 2027",
+    "date_iso": "2027-03-02",
+    "date_ajout": "31/12/2026 10:17"
+  },
+  {
+    "id": "1a31fb92342c3888",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir à 18 M Pithiviers",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11224e323c02e6.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 mars 2027",
+    "date_iso": "2027-03-02",
+    "date_ajout": "31/12/2026 10:17"
+  },
+  {
+    "id": "30a85a3f3bb8b3ba",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m)",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111fd71449a309.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 mars 2027",
+    "date_iso": "2027-03-02",
+    "date_ajout": "31/12/2026 10:17"
+  },
+  {
+    "id": "569ef75bdccec01a",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir 18m à Dole",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11229f03f4e7d7.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 mars 2027",
+    "date_iso": "2027-03-02",
+    "date_ajout": "31/12/2026 10:17"
+  },
+  {
+    "id": "90240642e03c0346",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Para-tir | Salle Auros",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1120e8d2fe4e01.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 mars 2027",
+    "date_iso": "2027-03-02",
+    "date_ajout": "31/12/2026 10:17",
+    "sources": [
+      "TenTenTen"
+    ]
+  },
+  {
+    "id": "d8d8ee001f47a511",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Para-tir | Salle Janvier Vedene",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111ec541beb8a6.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 mars 2027",
+    "date_iso": "2027-03-02",
+    "date_ajout": "31/12/2026 10:17"
+  },
+  {
+    "id": "f939c56eb8fb5539",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir à 18m de Janvier à Mouans-Sartoux",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f9885b270bb.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 mars 2027",
+    "date_iso": "2027-03-02",
+    "date_ajout": "31/12/2026 10:17"
+  },
+  {
+    "id": "fb8c66f40cbffe7f",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir A 18 M à Chateauneuf du Faou",
+    "a_mandat": true,
+    "url": "https://tiralarcbretagne.fr/wp-content/uploads/2026/12/Mandat-TIRA18M-CHATEAUNEUF-DU-FAOU-2-et-3-janvier-2027.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "02 mars 2027",
+    "date_iso": "2027-03-02",
+    "date_ajout": "31/12/2026 10:17"
+  },
+  {
     "id": "2711bd2104dd6ba6",
     "source": "CD 28 (Eure-et-Loir)",
     "infos": "SALLE",
