@@ -48,7 +48,7 @@
     "discipline": "18m",
     "distance_vitry_km": 137.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26271",
+    "url": "https://www.ffta.fr/index.php/epreuve/26271",
     "source": "FFTA"
   },
   {
@@ -61,7 +61,7 @@
     "discipline": "18m",
     "distance_vitry_km": 137.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26272",
+    "url": "https://www.ffta.fr/index.php/epreuve/26272",
     "source": "FFTA"
   },
   {
@@ -100,7 +100,7 @@
     "discipline": "18m",
     "distance_vitry_km": 462.7,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26826",
+    "url": "https://www.ffta.fr/index.php/epreuve/26826",
     "source": "FFTA"
   },
   {
@@ -113,7 +113,7 @@
     "discipline": "18m",
     "distance_vitry_km": 314.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26827",
+    "url": "https://www.ffta.fr/index.php/epreuve/26827",
     "source": "FFTA"
   },
   {
@@ -230,7 +230,7 @@
     "discipline": "18m",
     "distance_vitry_km": 297.2,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26829",
+    "url": "https://www.ffta.fr/index.php/epreuve/26829",
     "source": "FFTA"
   },
   {
@@ -243,7 +243,7 @@
     "discipline": "18m",
     "distance_vitry_km": 309.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26830",
+    "url": "https://www.ffta.fr/index.php/epreuve/26830",
     "source": "FFTA"
   },
   {
@@ -269,7 +269,7 @@
     "discipline": "18m",
     "distance_vitry_km": 540.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/25723",
+    "url": "https://www.ffta.fr/index.php/epreuve/25723",
     "source": "FFTA"
   },
   {
@@ -308,7 +308,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/28340",
+    "url": "https://www.ffta.fr/epreuve/28340",
     "source": "FFTA"
   },
   {
@@ -373,7 +373,7 @@
     "discipline": "18m",
     "distance_vitry_km": 395.7,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/25804",
+    "url": "https://www.ffta.fr/epreuve/25804",
     "source": "FFTA"
   },
   {
@@ -451,7 +451,7 @@
     "discipline": "18m",
     "distance_vitry_km": 254.8,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26151",
+    "url": "https://www.ffta.fr/epreuve/26151",
     "source": "FFTA"
   },
   {
@@ -464,7 +464,7 @@
     "discipline": "18m",
     "distance_vitry_km": 226.8,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26152",
+    "url": "https://www.ffta.fr/epreuve/26152",
     "source": "FFTA"
   },
   {
@@ -2479,7 +2479,7 @@
     "discipline": "3D",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/29611",
+    "url": "https://www.ffta.fr/index.php/epreuve/29611",
     "source": "FFTA"
   },
   {
@@ -2492,7 +2492,7 @@
     "discipline": "3D",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/29612",
+    "url": "https://www.ffta.fr/index.php/epreuve/29612",
     "source": "FFTA"
   },
   {
@@ -3198,16 +3198,16 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-23-39000-lons-le-saunier-2x18m-duels-janvier-2027",
-    "titre": "2X18M DUELS JANVIER 2027 à LONS LE SAUNIER",
+    "id": "ffta-2027-01-24-39000-lons-le-saunier-2x18m-janvier-2027-cd-39",
+    "titre": "2X18M  JANVIER 2027 CD 39 à LONS LE SAUNIER",
     "ville": "LONS LE SAUNIER",
     "cp": "39000",
-    "date_concours": "2027-01-23",
-    "date_iso": "2027-01-23",
+    "date_concours": "2027-01-24",
+    "date_iso": "2027-01-24",
     "discipline": "18m",
     "distance_vitry_km": 333.5,
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26961",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11276f21f37a92.pdf",
     "source": "FFTA"
   },
   {
@@ -3493,7 +3493,7 @@
     "discipline": "18m",
     "distance_vitry_km": 427.0,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27586",
+    "url": "https://www.ffta.fr/index.php/epreuve/27586",
     "source": "FFTA"
   },
   {
@@ -3506,7 +3506,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27684",
+    "url": "https://www.ffta.fr/epreuve/27684",
     "source": "FFTA"
   },
   {
@@ -3544,8 +3544,8 @@
     "date_iso": "2027-01-23",
     "discipline": "18m",
     "distance_vitry_km": 677.6,
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27882",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11276e35b73dc3.pdf",
     "source": "FFTA"
   },
   {
@@ -3558,7 +3558,7 @@
     "discipline": "18m",
     "distance_vitry_km": 677.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27883",
+    "url": "https://www.ffta.fr/epreuve/27883",
     "source": "FFTA"
   },
   {
@@ -3649,7 +3649,7 @@
     "discipline": "Beursault",
     "distance_vitry_km": 12.4,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/25704",
+    "url": "https://www.ffta.fr/epreuve/25704",
     "source": "FFTA"
   },
   {
@@ -3726,8 +3726,8 @@
     "date_iso": "2027-01-24",
     "discipline": "18m",
     "distance_vitry_km": 677.6,
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26710",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11276e45b839da.pdf",
     "source": "FFTA"
   },
   {
@@ -3757,19 +3757,6 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-01-24-39000-lons-le-saunier-2x18m-cd39-janvier-2027-",
-    "titre": "2X18M CD39 JANVIER 2027 à LONS LE SAUNIER",
-    "ville": "LONS LE SAUNIER",
-    "cp": "39000",
-    "date_concours": "2027-01-24",
-    "date_iso": "2027-01-24",
-    "discipline": "18m",
-    "distance_vitry_km": 333.5,
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26966",
-    "source": "FFTA"
-  },
-  {
     "id": "ffta-2027-01-24-97232-le-lamentin-tir-en-salle-n-6-le-lame",
     "titre": "TIR EN SALLE N°6 à LE LAMENTIN",
     "ville": "LE LAMENTIN",
@@ -3792,7 +3779,7 @@
     "discipline": "18m",
     "distance_vitry_km": 131.8,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27133",
+    "url": "https://www.ffta.fr/epreuve/27133",
     "source": "FFTA"
   },
   {
@@ -3857,7 +3844,7 @@
     "discipline": "Beursault",
     "distance_vitry_km": 218.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/28822",
+    "url": "https://www.ffta.fr/epreuve/28822",
     "source": "FFTA"
   },
   {
@@ -3896,7 +3883,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/25572",
+    "url": "https://www.ffta.fr/epreuve/25572",
     "source": "FFTA"
   },
   {
@@ -3948,7 +3935,7 @@
     "discipline": "18m",
     "distance_vitry_km": 664.5,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/25980",
+    "url": "https://www.ffta.fr/epreuve/25980",
     "source": "FFTA"
   },
   {
@@ -3961,7 +3948,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26060",
+    "url": "https://www.ffta.fr/epreuve/26060",
     "source": "FFTA"
   },
   {
@@ -3987,7 +3974,7 @@
     "discipline": "18m",
     "distance_vitry_km": 190.1,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26125",
+    "url": "https://www.ffta.fr/epreuve/26125",
     "source": "FFTA"
   },
   {
@@ -4052,7 +4039,7 @@
     "discipline": "18m",
     "distance_vitry_km": 118.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26308",
+    "url": "https://www.ffta.fr/epreuve/26308",
     "source": "FFTA"
   },
   {
@@ -4065,7 +4052,7 @@
     "discipline": "18m",
     "distance_vitry_km": 340.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26614",
+    "url": "https://www.ffta.fr/epreuve/26614",
     "source": "FFTA"
   },
   {
@@ -4078,7 +4065,7 @@
     "discipline": "18m",
     "distance_vitry_km": 606.7,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26711",
+    "url": "https://www.ffta.fr/epreuve/26711",
     "source": "FFTA"
   },
   {
@@ -4181,8 +4168,8 @@
     "date_iso": "2027-01-31",
     "discipline": "18m",
     "distance_vitry_km": 120.0,
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27253",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11275f0dc05bc.pdf",
     "source": "FFTA"
   },
   {
@@ -4195,7 +4182,7 @@
     "discipline": "18m",
     "distance_vitry_km": 98.7,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27254",
+    "url": "https://www.ffta.fr/epreuve/27254",
     "source": "FFTA"
   },
   {
@@ -4208,7 +4195,7 @@
     "discipline": "18m",
     "distance_vitry_km": 247.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27255",
+    "url": "https://www.ffta.fr/epreuve/27255",
     "source": "FFTA"
   },
   {
@@ -4247,7 +4234,7 @@
     "discipline": "18m",
     "distance_vitry_km": 209.4,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27420",
+    "url": "https://www.ffta.fr/epreuve/27420",
     "source": "FFTA"
   },
   {
@@ -4260,7 +4247,7 @@
     "discipline": "18m",
     "distance_vitry_km": 376.0,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27421",
+    "url": "https://www.ffta.fr/epreuve/27421",
     "source": "FFTA"
   },
   {
@@ -4286,7 +4273,7 @@
     "discipline": "18m",
     "distance_vitry_km": 257.5,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27424",
+    "url": "https://www.ffta.fr/epreuve/27424",
     "source": "FFTA"
   },
   {
@@ -4299,7 +4286,7 @@
     "discipline": "18m",
     "distance_vitry_km": 111.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27451",
+    "url": "https://www.ffta.fr/epreuve/27451",
     "source": "FFTA"
   },
   {
@@ -5447,14 +5434,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-02-21--roquebrune-sur-argent-championnat-regional-adu",
-    "titre": "CHAMPIONNAT REGIONAL ADULTES  SALLE à ROQUEBRUNE SUR ARGENT",
-    "ville": "ROQUEBRUNE SUR ARGENT",
-    "cp": "",
+    "id": "ffta-2027-02-21-83380-roquebrune-sur-argens-championnat-regional-adu",
+    "titre": "CHAMPIONNAT REGIONAL ADULTES  SALLE à ROQUEBRUNE SUR ARGENS",
+    "ville": "ROQUEBRUNE SUR ARGENS",
+    "cp": "83380",
     "date_concours": "2027-02-21",
     "date_iso": "2027-02-21",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 680.2,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26716",
     "source": "FFTA"
@@ -5473,14 +5460,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-02-21--meursault-championnat-regional-adu",
+    "id": "ffta-2027-02-21-21190-meursault-championnat-regional-adu",
     "titre": "CHAMPIONNAT REGIONAL ADULTES à MEURSAULT",
     "ville": "MEURSAULT",
-    "cp": "",
+    "cp": "21190",
     "date_concours": "2027-02-21",
     "date_iso": "2027-02-21",
     "discipline": "18m",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 269.0,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26975",
     "source": "FFTA"
@@ -5577,14 +5564,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-02-21--dumbea-tae-international-21-02-",
+    "id": "ffta-2027-02-21-98835-dumbea-tae-international-21-02-",
     "titre": "TAE INTERNATIONAL 21 02 2027 à DUMBEA",
     "ville": "DUMBEA",
-    "cp": "",
+    "cp": "98835",
     "date_concours": "2027-02-21",
     "date_iso": "2027-02-21",
     "discipline": "TAE",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 16735.5,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/28307",
     "source": "FFTA"
@@ -6275,7 +6262,7 @@
     "discipline": "18m",
     "distance_vitry_km": 583.7,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/27149",
+    "url": "https://www.ffta.fr/epreuve/27149",
     "source": "FFTA"
   },
   {
@@ -6344,14 +6331,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-03-14--dumbea-tae-i-et-n-14-03-2027-du",
+    "id": "ffta-2027-03-14-98835-dumbea-tae-i-et-n-14-03-2027-du",
     "titre": "TAE I ET N 14 03 2027 à DUMBEA",
     "ville": "DUMBEA",
-    "cp": "",
+    "cp": "98835",
     "date_concours": "2027-03-14",
     "date_iso": "2027-03-14",
     "discipline": "TAE",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 16735.5,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/28308",
     "source": "FFTA"
@@ -6526,14 +6513,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-03-21--guilers-championat-du-finistere-",
+    "id": "ffta-2027-03-21-29820-guilers-championat-du-finistere-",
     "titre": "CHAMPIONAT DU FINISTERE DE TIR NATURE à GUILERS",
     "ville": "GUILERS",
-    "cp": "",
+    "cp": "29820",
     "date_concours": "2027-03-21",
     "date_iso": "2027-03-21",
     "discipline": "Nature",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 512.7,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/26879",
     "source": "FFTA"
@@ -6851,14 +6838,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-03-21--ugine-tae-di-et-dn-ugine-ugine",
+    "id": "ffta-2027-03-21-73400-ugine-tae-di-et-dn-ugine-ugine",
     "titre": "TAE DI ET DN UGINE à UGINE",
     "ville": "UGINE",
-    "cp": "",
+    "cp": "73400",
     "date_concours": "2027-03-21",
     "date_iso": "2027-03-21",
     "discipline": "TAE",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 452.1,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/28666",
     "source": "FFTA"
@@ -7072,14 +7059,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-03-28--peillac-tir-en-campagne-peillac",
+    "id": "ffta-2027-03-28-56220-peillac-tir-en-campagne-peillac",
     "titre": "TIR EN CAMPAGNE à PEILLAC",
     "ville": "PEILLAC",
-    "cp": "",
+    "cp": "56220",
     "date_concours": "2027-03-28",
     "date_iso": "2027-03-28",
     "discipline": "Campagne",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 361.2,
     "a_mandat": true,
     "url": "https://extranet.ffta.fr/medias/documents_epreuves/1119ec34c06afc.pdf",
     "source": "FFTA"
@@ -7254,14 +7241,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-04-04--fontainebleau-tae-avril-2027-fontaineb",
+    "id": "ffta-2027-04-04-77300-fontainebleau-tae-avril-2027-fontaineb",
     "titre": "TAE AVRIL 2027 à FONTAINEBLEAU",
     "ville": "FONTAINEBLEAU",
-    "cp": "",
+    "cp": "77300",
     "date_concours": "2027-04-04",
     "date_iso": "2027-04-04",
     "discipline": "TAE",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 45.8,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/28930",
     "source": "FFTA"
@@ -7397,14 +7384,14 @@
     "source": "FFTA"
   },
   {
-    "id": "ffta-2027-04-04--dumbea-tae-international-04-04-",
+    "id": "ffta-2027-04-04-98835-dumbea-tae-international-04-04-",
     "titre": "TAE INTERNATIONAL 04 04 2027 à DUMBEA",
     "ville": "DUMBEA",
-    "cp": "",
+    "cp": "98835",
     "date_concours": "2027-04-04",
     "date_iso": "2027-04-04",
     "discipline": "TAE",
-    "distance_vitry_km": null,
+    "distance_vitry_km": 16735.5,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/28309",
     "source": "FFTA"
@@ -7679,7 +7666,7 @@
     "discipline": "TAE",
     "distance_vitry_km": 309.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28677",
+    "url": "https://www.ffta.fr/index.php/epreuve/28677",
     "source": "FFTA"
   },
   {
@@ -7757,7 +7744,7 @@
     "discipline": "TAE",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28379",
+    "url": "https://www.ffta.fr/index.php/epreuve/28379",
     "source": "FFTA"
   },
   {
@@ -8278,32 +8265,6 @@
     "distance_vitry_km": 149.7,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/29511",
-    "source": "FFTA"
-  },
-  {
-    "id": "ffta-2027-04-13-33115-la-teste-de-buch-tae-la-teste-de-buch",
-    "titre": "TAE à LA TESTE DE BUCH",
-    "ville": "LA TESTE DE BUCH",
-    "cp": "33115",
-    "date_concours": "2027-04-13",
-    "date_iso": "2027-04-13",
-    "discipline": "TAE",
-    "distance_vitry_km": 540.6,
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28466",
-    "source": "FFTA"
-  },
-  {
-    "id": "ffta-2027-04-14-01150-sainte-julie-cd01-tae-jeunes-ste-juli",
-    "titre": "CD01 TAE JEUNES STE JULIE à SAINTE JULIE",
-    "ville": "SAINTE JULIE",
-    "cp": "01150",
-    "date_concours": "2027-04-14",
-    "date_iso": "2027-04-14",
-    "discipline": "TAE",
-    "distance_vitry_km": 389.9,
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/29348",
     "source": "FFTA"
   }
 ]
