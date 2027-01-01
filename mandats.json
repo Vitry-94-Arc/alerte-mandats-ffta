@@ -3709,6 +3709,18 @@
     "date_ajout": "28/12/2026 16:19"
   },
   {
+    "id": "7f3a5586946238d3",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | 18m Janvier 2027 à Ruelle sur Touvre",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1123a67dc1b.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "08 septembre 2027",
+    "date_iso": "2027-09-08",
+    "date_ajout": "01/01/2027 00:05"
+  },
+  {
     "id": "18a122a3d0235796",
     "source": "CR Auvergne-Rhône-Alpes",
     "infos": "Individuel Loisirs débutants et confirmés 2028",
@@ -3755,6 +3767,30 @@
     "date_concours": "Du 25 au 26 septembre 2027",
     "date_iso": "2027-09-26",
     "date_ajout": "28/12/2026 16:19"
+  },
+  {
+    "id": "d5383c7dee5ea396",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m)",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f2b6486c22e.pdf",
+    "cp": "",
+    "ville": "",
+    "date_concours": "08 octobre 2027",
+    "date_iso": "2027-10-08",
+    "date_ajout": "01/01/2027 00:05"
+  },
+  {
+    "id": "333fddab0926bf47",
+    "source": "TenTenTen",
+    "infos": "Tir en Salle (18m) | Tir en Salle 18m à la Teste de Buch",
+    "a_mandat": false,
+    "url": "https://tententen-archery.com/competition/25723",
+    "cp": "",
+    "ville": "",
+    "date_concours": "08 octobre 2027",
+    "date_iso": "2027-10-08",
+    "date_ajout": "01/01/2027 00:05"
   },
   {
     "id": "00c198c9b531af24",
