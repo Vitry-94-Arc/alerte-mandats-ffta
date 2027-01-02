@@ -1,18 +1,5 @@
 [
   {
-    "id": "ffta-2027-01-03-91210-draveil-draveil-salle-draveil",
-    "titre": "DRAVEIL SALLE à DRAVEIL",
-    "ville": "DRAVEIL",
-    "cp": "91210",
-    "date_concours": "2027-01-03",
-    "date_iso": "2027-01-03",
-    "discipline": "18m",
-    "distance_vitry_km": 12.4,
-    "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/111f6828f6bcb.pdf",
-    "source": "FFTA"
-  },
-  {
     "id": "ffta-2027-01-03-33124-auros-concours-salle-auros-aur",
     "titre": "CONCOURS SALLE AUROS à AUROS",
     "ville": "AUROS",
@@ -48,7 +35,7 @@
     "discipline": "18m",
     "distance_vitry_km": 137.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26271",
+    "url": "https://www.ffta.fr/epreuve/26271",
     "source": "FFTA"
   },
   {
@@ -61,7 +48,7 @@
     "discipline": "18m",
     "distance_vitry_km": 137.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26272",
+    "url": "https://www.ffta.fr/epreuve/26272",
     "source": "FFTA"
   },
   {
@@ -100,7 +87,7 @@
     "discipline": "18m",
     "distance_vitry_km": 462.7,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26826",
+    "url": "https://www.ffta.fr/epreuve/26826",
     "source": "FFTA"
   },
   {
@@ -113,7 +100,7 @@
     "discipline": "18m",
     "distance_vitry_km": 314.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26827",
+    "url": "https://www.ffta.fr/epreuve/26827",
     "source": "FFTA"
   },
   {
@@ -230,7 +217,7 @@
     "discipline": "18m",
     "distance_vitry_km": 297.2,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26829",
+    "url": "https://www.ffta.fr/epreuve/26829",
     "source": "FFTA"
   },
   {
@@ -243,7 +230,7 @@
     "discipline": "18m",
     "distance_vitry_km": 309.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26830",
+    "url": "https://www.ffta.fr/epreuve/26830",
     "source": "FFTA"
   },
   {
@@ -269,7 +256,7 @@
     "discipline": "18m",
     "distance_vitry_km": 540.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/25723",
+    "url": "https://www.ffta.fr/epreuve/25723",
     "source": "FFTA"
   },
   {
@@ -776,7 +763,7 @@
     "discipline": "18m",
     "distance_vitry_km": 673.8,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/26694",
+    "url": "https://www.ffta.fr/epreuve/26694",
     "source": "FFTA"
   },
   {
@@ -1023,7 +1010,7 @@
     "discipline": "18m",
     "distance_vitry_km": 556.0,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27111",
+    "url": "https://www.ffta.fr/index.php/epreuve/27111",
     "source": "FFTA"
   },
   {
@@ -1075,7 +1062,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27237",
+    "url": "https://www.ffta.fr/index.php/epreuve/27237",
     "source": "FFTA"
   },
   {
@@ -1114,7 +1101,7 @@
     "discipline": "18m",
     "distance_vitry_km": 182.1,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27386",
+    "url": "https://www.ffta.fr/index.php/epreuve/27386",
     "source": "FFTA"
   },
   {
@@ -1153,7 +1140,7 @@
     "discipline": "25m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27391",
+    "url": "https://www.ffta.fr/index.php/epreuve/27391",
     "source": "FFTA"
   },
   {
@@ -1608,7 +1595,7 @@
     "discipline": "3D",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27794",
+    "url": "https://www.ffta.fr/index.php/epreuve/27794",
     "source": "FFTA"
   },
   {
@@ -2479,7 +2466,7 @@
     "discipline": "3D",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/29611",
+    "url": "https://www.ffta.fr/epreuve/29611",
     "source": "FFTA"
   },
   {
@@ -2492,7 +2479,7 @@
     "discipline": "3D",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/29612",
+    "url": "https://www.ffta.fr/epreuve/29612",
     "source": "FFTA"
   },
   {
@@ -2829,8 +2816,8 @@
     "date_iso": "2027-01-24",
     "discipline": "18m",
     "distance_vitry_km": null,
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/25660",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1127a3755e500.pdf",
     "source": "FFTA"
   },
   {
@@ -3363,7 +3350,7 @@
     "discipline": "18m",
     "distance_vitry_km": 276.7,
     "a_mandat": true,
-    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11241694944f25.pdf",
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/11279aa24e75ca.pdf",
     "source": "FFTA"
   },
   {
@@ -3506,7 +3493,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27684",
+    "url": "https://www.ffta.fr/index.php/epreuve/27684",
     "source": "FFTA"
   },
   {
@@ -3558,7 +3545,7 @@
     "discipline": "18m",
     "distance_vitry_km": 677.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27883",
+    "url": "https://www.ffta.fr/index.php/epreuve/27883",
     "source": "FFTA"
   },
   {
@@ -3571,7 +3558,7 @@
     "discipline": "18m",
     "distance_vitry_km": 237.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28448",
+    "url": "https://www.ffta.fr/index.php/epreuve/28448",
     "source": "FFTA"
   },
   {
@@ -3688,7 +3675,7 @@
     "discipline": "18m",
     "distance_vitry_km": 118.5,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26300",
+    "url": "https://www.ffta.fr/index.php/epreuve/26300",
     "source": "FFTA"
   },
   {
@@ -3701,7 +3688,7 @@
     "discipline": "18m",
     "distance_vitry_km": 265.8,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26301",
+    "url": "https://www.ffta.fr/index.php/epreuve/26301",
     "source": "FFTA"
   },
   {
@@ -3740,7 +3727,7 @@
     "discipline": "18m",
     "distance_vitry_km": 455.3,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26861",
+    "url": "https://www.ffta.fr/index.php/epreuve/26861",
     "source": "FFTA"
   },
   {
@@ -3753,7 +3740,7 @@
     "discipline": "18m",
     "distance_vitry_km": 290.8,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26965",
+    "url": "https://www.ffta.fr/index.php/epreuve/26965",
     "source": "FFTA"
   },
   {
@@ -3766,7 +3753,7 @@
     "discipline": "18m",
     "distance_vitry_km": 6850.2,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26986",
+    "url": "https://www.ffta.fr/index.php/epreuve/26986",
     "source": "FFTA"
   },
   {
@@ -3779,7 +3766,7 @@
     "discipline": "18m",
     "distance_vitry_km": 131.8,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27133",
+    "url": "https://www.ffta.fr/index.php/epreuve/27133",
     "source": "FFTA"
   },
   {
@@ -3818,7 +3805,7 @@
     "discipline": "18m",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27417",
+    "url": "https://www.ffta.fr/index.php/epreuve/27417",
     "source": "FFTA"
   },
   {
@@ -4611,7 +4598,7 @@
     "discipline": "18m",
     "distance_vitry_km": 593.4,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/27140",
+    "url": "https://www.ffta.fr/index.php/epreuve/27140",
     "source": "FFTA"
   },
   {
@@ -6717,7 +6704,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": 593.4,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/26719",
+    "url": "https://www.ffta.fr/index.php/epreuve/26719",
     "source": "FFTA"
   },
   {
@@ -7380,7 +7367,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": 200.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28199",
+    "url": "https://www.ffta.fr/index.php/epreuve/28199",
     "source": "FFTA"
   },
   {
@@ -7432,7 +7419,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": 629.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28453",
+    "url": "https://www.ffta.fr/index.php/epreuve/28453",
     "source": "FFTA"
   },
   {
@@ -7445,7 +7432,7 @@
     "discipline": "Nature",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28454",
+    "url": "https://www.ffta.fr/index.php/epreuve/28454",
     "source": "FFTA"
   },
   {
@@ -7484,7 +7471,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": 203.3,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28674",
+    "url": "https://www.ffta.fr/index.php/epreuve/28674",
     "source": "FFTA"
   },
   {
@@ -7510,7 +7497,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": 314.5,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28676",
+    "url": "https://www.ffta.fr/index.php/epreuve/28676",
     "source": "FFTA"
   },
   {
@@ -7666,7 +7653,7 @@
     "discipline": "TAE",
     "distance_vitry_km": 309.9,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/28677",
+    "url": "https://www.ffta.fr/epreuve/28677",
     "source": "FFTA"
   },
   {
@@ -7744,7 +7731,7 @@
     "discipline": "TAE",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/index.php/epreuve/28379",
+    "url": "https://www.ffta.fr/epreuve/28379",
     "source": "FFTA"
   },
   {
@@ -7822,7 +7809,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": 393.3,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28680",
+    "url": "https://www.ffta.fr/index.php/epreuve/28680",
     "source": "FFTA"
   },
   {
@@ -7887,7 +7874,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/29340",
+    "url": "https://www.ffta.fr/index.php/epreuve/29340",
     "source": "FFTA"
   },
   {
@@ -7913,7 +7900,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": 525.7,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/29342",
+    "url": "https://www.ffta.fr/index.php/epreuve/29342",
     "source": "FFTA"
   },
   {
@@ -7964,8 +7951,8 @@
     "date_iso": "2027-05-02",
     "discipline": "Beursault",
     "distance_vitry_km": 63.6,
-    "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/29592",
+    "a_mandat": true,
+    "url": "https://extranet.ffta.fr/medias/documents_epreuves/1127a7636ae2c7.pdf",
     "source": "FFTA"
   },
   {
@@ -8030,7 +8017,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": 337.8,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28465",
+    "url": "https://www.ffta.fr/index.php/epreuve/28465",
     "source": "FFTA"
   },
   {
@@ -8043,7 +8030,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28650",
+    "url": "https://www.ffta.fr/index.php/epreuve/28650",
     "source": "FFTA"
   },
   {
@@ -8056,7 +8043,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": 393.3,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/28681",
+    "url": "https://www.ffta.fr/index.php/epreuve/28681",
     "source": "FFTA"
   },
   {
@@ -8186,7 +8173,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": 277.6,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/29076",
+    "url": "https://www.ffta.fr/index.php/epreuve/29076",
     "source": "FFTA"
   },
   {
@@ -8199,7 +8186,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": 389.3,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/29345",
+    "url": "https://www.ffta.fr/index.php/epreuve/29345",
     "source": "FFTA"
   },
   {
@@ -8238,7 +8225,7 @@
     "discipline": "Campagne",
     "distance_vitry_km": null,
     "a_mandat": false,
-    "url": "https://www.ffta.fr/epreuve/29391",
+    "url": "https://www.ffta.fr/index.php/epreuve/29391",
     "source": "FFTA"
   },
   {
@@ -8265,6 +8252,19 @@
     "distance_vitry_km": 149.7,
     "a_mandat": false,
     "url": "https://www.ffta.fr/epreuve/29511",
+    "source": "FFTA"
+  },
+  {
+    "id": "ffta-2027-04-13-33115-la-teste-de-buch-tae-la-teste-de-buch",
+    "titre": "TAE à LA TESTE DE BUCH",
+    "ville": "LA TESTE DE BUCH",
+    "cp": "33115",
+    "date_concours": "2027-04-13",
+    "date_iso": "2027-04-13",
+    "discipline": "TAE",
+    "distance_vitry_km": 540.6,
+    "a_mandat": false,
+    "url": "https://www.ffta.fr/epreuve/28466",
     "source": "FFTA"
   }
 ]
